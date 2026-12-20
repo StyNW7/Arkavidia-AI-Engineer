@@ -1,0 +1,54 @@
+{
+  "trained": "XGBoost",
+  "operational": "Frekuensi",
+  "features": {
+    "Frekuensi": [
+      "log_frequency",
+      "log_recency"
+    ],
+    "XGBoost": [
+      "log_frequency",
+      "log_recency",
+      "recent_90_count",
+      "mean_lead_days",
+      "same_format_count",
+      "same_format_ratio",
+      "title_similarity_max",
+      "target_format"
+    ]
+  },
+  "formats": {
+    "Webinar / Digital Talks": "webinar",
+    "Workshop": "workshop",
+    "Hands-on Workshop": "workshop",
+    "AI Clinic / Business Consultation": "clinic",
+    "Panel Discussion / Talkshow": "panel",
+    "Panel Discussion": "panel",
+    "Learning Session": "learning"
+  },
+  "days": 40,
+  "fit_until": "2026-03-07",
+  "m1_protocol_sha16": "6e2bcb09c23041be",
+  "source": {
+    "workbook_sha256": "f1ed3e4b26219fbdd4b914de2386de98684dae8ad7d546b97c35d96fd36b1b26",
+    "workbook_matches_m1": true,
+    "snapshot_sha256": "e00e09dfca264ca40aa45ff9d89d8b4221a8552aa0b3525e4f6e9fbaec1ec6ad",
+    "snapshot_matches_m1": true
+  },
+  "replay_identical_to_m1": true,
+  "env": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pymupdf": "2.1",
+    "faiss-cpu": "1.16.1",
+    "rank_bm25": "0.2.2",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.14.1",
+    "anthropic": "2.23.0",
+    "fastapi": "0.168.3",
+    "openpyxl": "3.1.5",
+    "joblib": "1.6.0"
+  }
+}

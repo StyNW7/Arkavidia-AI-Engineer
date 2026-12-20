@@ -1,0 +1,11 @@
+versi,peringkat,chunk,dokumen,bagian,mendukung_format_workshop,alasan
+kueri mentah (dense),1,D06-079,tor,3. Format Program,True,"menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, hands-on, interaktif)"
+kueri mentah (dense),2,D07-087,tor,3. Format Program,True,"menyebut ['workshop'] dan menjelaskan karakteristik (praktik, hands-on)"
+kueri mentah (dense),3,D06-080,tor,3. Format Program,False,"tidak menjelaskan format workshop (nama: ['ai connect'], penjelas: ['pembelajaran'])"
+kueri mentah (dense),4,D07-094,tor,4. Digital Talks: AI Coding: Build Your Best ,False,"tidak menjelaskan format workshop (nama: ['ai connect'], penjelas: ['interaktif'])"
+kueri mentah (dense),5,D06-076,tor,Deskripsi Kegiatan,False,"tidak menjelaskan format workshop (nama: ['ai connect'], penjelas: -)"
+kueri facet format (pipeline),1,D08-097,program_types,2. Jenis Event / Program,True,"menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, hands-on, aplikatif)"
+kueri facet format (pipeline),2,D08-099,program_types,2. Jenis Event / Program,True,"menyebut ['ai connect'] dan menjelaskan karakteristik (aplikatif, pembelajaran)"
+kueri facet format (pipeline),3,D06-078,tor,3. Format Program,True,"menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, interaktif)"
+kueri facet format (pipeline),4,D07-086,tor,3. Format Program,False,"tidak menjelaskan format workshop (nama: ['workshop'], penjelas: ['interaktif'])"
+kueri facet format (pipeline),5,D08-096,program_types,1. Tujuan Dokumen,False,"tidak menjelaskan format workshop (nama: ['ai connect'], penjelas: -)"

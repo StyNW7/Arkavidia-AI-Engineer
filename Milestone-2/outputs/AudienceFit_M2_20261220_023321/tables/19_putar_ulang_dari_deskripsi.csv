@@ -1,0 +1,7 @@
+event,format_benar,format_peta,format_cocok,topik_benar,topik_peta,topik_cocok,judul_kerja,tanggal_cocok,hits_m1_terstruktur,hits_dari_deskripsi,hits_frekuensi,pendaftar_dalam_cakupan
+Q3E01,workshop,workshop,True,"5.3 (+5.4, 8.4)",8.4,True,AI Implementation & Adoption,True,9,2,11,38
+Q3E02,webinar,webinar,True,"8.1 (+5.2, 5.3)",8.1,True,AI Opportunity Discovery,True,9,9,10,40
+Q3E03,panel,panel,True,"8.2 (+5.2, 8.3)",8.2,True,AI Product Ideation,True,8,9,8,42
+Q3E04,workshop,workshop,True,"4.1 (+4.4, 8.3)",4.1,True,AI-Assisted Coding,True,7,5,7,38
+Q3E05,clinic,clinic,True,"5.4 (+5.2, 8.4)",5.4,True,AI for Growth & Decision Support,True,7,7,8,33
+Q3E06,clinic,clinic,True,"5.4 (+5.2, 8.4)",5.4,True,AI for Growth & Decision Support,True,5,5,6,35

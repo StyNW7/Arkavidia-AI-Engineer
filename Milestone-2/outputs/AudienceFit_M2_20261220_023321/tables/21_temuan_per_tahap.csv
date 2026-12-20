@@ -1,0 +1,10 @@
+tahap,temuan,dampak,perbaikan yang diuji,bukti setelah perbaikan
+Retrieval,Kueri mentah 'workshop di Bandung…' menarik chunk ToR yang menyebut Bandung/AI Coding; definisi format di Program Types tidak masuk 3 besar.,Precision@3 kueri mentah 0.31,Dekomposisi per facet + routing jenis dokumen + uji dukungan,"Precision@3 0.94, lolos uji 100 %"
+Retrieval,Kueri batasan gabungan (profesi/keahlian/kehadiran) melewatkan FAQ 'registration vs attendance'.,G12 tanpa rujukan kehadiran,Kueri & uji dukungan khusus per atribut (LIMIT_QUERIES),G12 menemukan FAQ #12
+Retrieval,"Skor cosine e5 terkompresi: kueri blockchain tetap ~0,80.",Ambang skor tidak dapat membedakan,Uji dukungan literal + deteksi istilah di luar kosakata korpus,S4: 0 rujukan dikutip untuk blockchain/NFT
+Pemetaan,"Kemiripan embedding ke 35 child topic tidak tegas (selisih top-1 vs top-2 ≈ 0,002–0,01).",Topik salah/acak bila dipaksakan,"Leksikon dua bahasa → Taxonomy; rantai segmen → contoh event; embedding hanya z ≥ 3,5",Topik benar 6/6 pada putar ulang
+Pemetaan,Format tidak disebut untuk pelaku usaha (S2).,Model butuh format,Asumsi berbasis Targeting Guideline (3/3 contoh = clinic) + pertanyaan konfirmasi,Status ready_with_assumptions
+Pemetaan,Format di luar data latih (hackathon) atau istilah dokumen (seminar).,Risiko kategori dipaksakan,Istilah dokumen → kategori yang didukung dengan rujukan; format asing → klarifikasi,S5 webinar [pemetaan_dokumen]; S6 klarifikasi
+Model,XGBoost M1 dan aturan Frekuensi berbeda tajam pada S2 (irisan 20 besar 7/20).,Penyelenggara bisa salah membaca skor sebagai kepastian,Kontrak M1 dipertahankan; peringkat operasional & faktor TreeSHAP ditampilkan,Tidak ada perubahan model
+Model,Judul kerja dari taksonomi menggantikan judul asli.,Temuan @20 37 vs 45 (input persis),Judul eksplisit dalam tanda kutip diutamakan,Dicatat sebagai keterbatasan pemetaan
+Generation,"Keluaran bermasalah menyebut profesi, angka fiktif, dan urutan tertukar (uji fixture).",5 temuan guardrail,Prompt beraturan + validasi urutan/rujukan/klaim/angka,Alasan diganti template berbasis fakta

@@ -1,0 +1,6 @@
+kondisi,skenario,status,respons sistem,akibat pada hasil
+Input ambigu / luas,S3,needs_clarification,"Format belum disebut. Pilih: Workshop, Webinar / Digital Talks, AI Clinic / Business Consultation, Panel Discussion / Talkshow, Learning Session. | Topik utama belum jelas. Sebutkan tema acara (mis. AI coding, konten kreator, AI untuk bisnis, etika AI).",Ranking Frekuensi sementara; asumsi tanggal & judul ditampilkan
+Format tidak didukung model,S6,needs_clarification,'Hackathon' tidak ada di label data latih maupun Program Types,Format tidak dipaksakan; topik & segmen tetap dipetakan
+"Atribut tidak tercatat (profesi, keahlian, kehadiran)",S4,needs_clarification,"profesi/jabatan individu, tingkat keahlian, kehadiran (hanya registrasi yang tercatat)",Dinyatakan tidak dapat diterapkan dengan rujukan FAQ/Strategy
+Retrieval tidak menemukan rujukan relevan,S4,needs_clarification,"istilah ['blockchain', 'kolektor', 'seni', 'kurator']: 0 dari 6 chunk teratas lolos",Tidak ada rujukan yang dikutip untuk topik tersebut
+Lokasi diminta tetapi bukan fitur,S1/S4,-,domisili tercatat dipakai sebagai penanda,Urutan model tidak berubah; kebijakan flag/filter dicatat

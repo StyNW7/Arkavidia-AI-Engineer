@@ -1,0 +1,61 @@
+gold,facet,system,hit3,mrr,prec3,support3,top1
+G01,format,"A: kueri mentah, dense",True,0.5,0.6666666666666666,0.6666666666666666,tor · 4. Digital Talks: AI Coding: Build
+G01,format,"B: kueri facet, dense",True,1.0,1.0,0.6666666666666666,program_types · 2. Jenis Event / Program
+G01,format,"C: kueri facet, hibrida + routing",True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G01,format,E: B + uji dukungan,True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G01,format,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G02,format,"A: kueri mentah, dense",True,0.5,0.3333333333333333,0.3333333333333333,profile · Company Profile (versi teks)
+G02,format,"B: kueri facet, dense",True,1.0,0.6666666666666666,0.3333333333333333,program_types · 2. Jenis Event / Program
+G02,format,"C: kueri facet, hibrida + routing",True,1.0,1.0,0.3333333333333333,tor · 3. Format Program
+G02,format,E: B + uji dukungan,True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G02,format,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G03,format,"A: kueri mentah, dense",True,1.0,1.0,0.0,tor · 4. Format Acara > F. AI & The Futu
+G03,format,"B: kueri facet, dense",True,1.0,1.0,0.6666666666666666,program_types · 2. Jenis Event / Program
+G03,format,"C: kueri facet, hibrida + routing",True,1.0,1.0,0.6666666666666666,program_types · 2. Jenis Event / Program
+G03,format,E: B + uji dukungan,True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G03,format,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G04,format,"A: kueri mentah, dense",True,1.0,1.0,0.0,tor · 4. Format Acara > E. Demystifying 
+G04,format,"B: kueri facet, dense",True,1.0,1.0,0.3333333333333333,program_types · 2. Jenis Event / Program
+G04,format,"C: kueri facet, hibrida + routing",True,1.0,1.0,0.3333333333333333,program_types · 2. Jenis Event / Program
+G04,format,E: B + uji dukungan,True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G04,format,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,program_types · 2. Jenis Event / Program
+G05,audience,"A: kueri mentah, dense",False,0.0,0.0,0.3333333333333333,tor · 4. Digital Talks: AI Coding: Build
+G05,audience,"B: kueri facet, dense",True,1.0,1.0,0.6666666666666666,targeting · 2. Kategori Audience
+G05,audience,"C: kueri facet, hibrida + routing",True,1.0,0.6666666666666666,0.3333333333333333,targeting · 2. Kategori Audience
+G05,audience,E: B + uji dukungan,True,1.0,1.0,1.0,strategy · 7. Target Audience sebagai Input E
+G05,audience,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,targeting · 4. Contoh Pemetaan Target Event
+G06,audience,"A: kueri mentah, dense",False,0.16666666666666666,0.0,0.3333333333333333,profile · Company Profile (versi teks)
+G06,audience,"B: kueri facet, dense",True,1.0,1.0,0.6666666666666666,targeting · 2. Kategori Audience
+G06,audience,"C: kueri facet, hibrida + routing",True,1.0,0.6666666666666666,0.3333333333333333,targeting · 2. Kategori Audience
+G06,audience,E: B + uji dukungan,True,1.0,1.0,1.0,targeting · 4. Contoh Pemetaan Target Event
+G06,audience,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,targeting · 4. Contoh Pemetaan Target Event
+G07,audience,"A: kueri mentah, dense",False,0.0,0.0,0.0,tor · 3. Format Program
+G07,audience,"B: kueri facet, dense",True,1.0,1.0,1.0,targeting · 2. Kategori Audience
+G07,audience,"C: kueri facet, hibrida + routing",True,1.0,0.6666666666666666,0.6666666666666666,targeting · 2. Kategori Audience
+G07,audience,E: B + uji dukungan,True,1.0,1.0,1.0,targeting · 2. Kategori Audience
+G07,audience,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,targeting · 2. Kategori Audience
+G08,topic,"A: kueri mentah, dense",True,0.5,0.3333333333333333,0.6666666666666666,tor · 3. Format Program
+G08,topic,"B: kueri facet, dense",True,1.0,0.3333333333333333,0.6666666666666666,taxonomy · 2. Taxonomy Topik AI
+G08,topic,"C: kueri facet, hibrida + routing",True,1.0,0.6666666666666666,1.0,taxonomy · 2. Taxonomy Topik AI
+G08,topic,E: B + uji dukungan,True,1.0,0.6666666666666666,1.0,taxonomy · 2. Taxonomy Topik AI
+G08,topic,D: C + uji dukungan (pipeline),True,1.0,0.6666666666666666,1.0,taxonomy · 2. Taxonomy Topik AI
+G09,topic,"A: kueri mentah, dense",False,0.25,0.0,0.6666666666666666,tor · 3. Format Program
+G09,topic,"B: kueri facet, dense",True,1.0,0.6666666666666666,1.0,taxonomy · 5. Pemetaan Event Telkom AI Connec
+G09,topic,"C: kueri facet, hibrida + routing",True,1.0,1.0,1.0,taxonomy · 5. Pemetaan Event Telkom AI Connec
+G09,topic,E: B + uji dukungan,True,1.0,0.6666666666666666,1.0,taxonomy · 5. Pemetaan Event Telkom AI Connec
+G09,topic,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,taxonomy · 5. Pemetaan Event Telkom AI Connec
+G10,location,"A: kueri mentah, dense",True,0.5,0.3333333333333333,0.6666666666666666,tor · 4. Digital Talks: AI Coding: Build
+G10,location,"B: kueri facet, dense",True,1.0,0.3333333333333333,0.3333333333333333,strategy · 7. Target Audience sebagai Input E
+G10,location,"C: kueri facet, hibrida + routing",True,1.0,0.6666666666666666,0.6666666666666666,strategy · 7. Target Audience sebagai Input E
+G10,location,E: B + uji dukungan,True,1.0,0.5,1.0,strategy · 7. Target Audience sebagai Input E
+G10,location,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,strategy · 7. Target Audience sebagai Input E
+G11,limitation,"A: kueri mentah, dense",False,0.0,0.0,0.3333333333333333,tor · 4. Format Acara > C. Grow with GPT
+G11,limitation,"B: kueri facet, dense",True,1.0,0.6666666666666666,1.0,faq · 7. Apakah sistem boleh menyimpulka
+G11,limitation,"C: kueri facet, hibrida + routing",True,1.0,0.6666666666666666,0.6666666666666666,faq · 7. Apakah sistem boleh menyimpulka
+G11,limitation,E: B + uji dukungan,True,1.0,0.6666666666666666,1.0,faq · 7. Apakah sistem boleh menyimpulka
+G11,limitation,D: C + uji dukungan (pipeline),True,1.0,0.6666666666666666,1.0,faq · 7. Apakah sistem boleh menyimpulka
+G12,limitation,"A: kueri mentah, dense",False,0.0,0.0,0.0,strategy · 4. Mengapa “Pernah Hadir” Tidak Ot
+G12,limitation,"B: kueri facet, dense",True,1.0,1.0,0.3333333333333333,faq · 12. Apa bedanya registration denga
+G12,limitation,"C: kueri facet, hibrida + routing",True,1.0,1.0,0.3333333333333333,faq · 12. Apa bedanya registration denga
+G12,limitation,E: B + uji dukungan,True,1.0,1.0,1.0,faq · 12. Apa bedanya registration denga
+G12,limitation,D: C + uji dukungan (pipeline),True,1.0,1.0,1.0,faq · 12. Apa bedanya registration denga

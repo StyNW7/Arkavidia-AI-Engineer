@@ -1,0 +1,10 @@
+{
+  "reference_date": "2026-12-20",
+  "default_top_k": 20,
+  "k_chunks": 3,
+  "n_explain": 10,
+  "location_policy": "flag",
+  "use_llm": true,
+  "llm_model": "claude-opus-5-5",
+  "llm_effort": "medium"
+}

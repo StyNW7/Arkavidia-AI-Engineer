@@ -1,0 +1,18 @@
+{
+  "index_version": "idx-b0a0743374cb",
+  "embed_model": "intfloat/multilingual-e5-base",
+  "dim": 768,
+  "n_chunks": 127,
+  "chunking": {
+    "max_chars": 900,
+    "min_chars": 220,
+    "overlap_sentences": 1
+  },
+  "retrieval": {
+    "rrf_k": 60,
+    "route_boost": 0.5
+  },
+  "index_type": "faiss.IndexFlatIP",
+  "lexical": "BM25Okapi",
+  "created_utc": "20261220_023321"
+}

@@ -1,0 +1,10 @@
+field,type,values,model_use,missing
+event_format,kategori,workshop | webinar | clinic | panel | learning,"YA: target_format (one-hot), same_format_count, same_format_ratio","Disimpulkan dari dokumen sebagai asumsi; bila tidak bisa, minta klarifikasi dan tampilkan ranking operasional (Frekuensi) yang tidak memakai format."
+event_title,teks,bebas; judul baru diperbolehkan,YA: title_similarity_max (Jaccard kata judul),Nama child topic taksonomi; bila topik tidak diketahui dipakai judul netral 'AI Connect Event' sehingga kemiripan judul ≈ 0.
+event_date,tanggal ISO,> akhir periode latih (2026-03-07) + 40 hari,"YA: batas H-40 menentukan riwayat yang terlihat, recency, aktivitas 90 hari","Tanggal acuan + 60 hari (asumsi, dicatat)."
+top_k,bilangan bulat,≥ 1 (bawaan 20 = kuota utama M1),TIDAK (hanya jumlah kandidat yang ditampilkan),20
+topic,kode taksonomi child,35 child topic (1.1 … 9.4),TIDAK langsung; membentuk judul dan bukti kedekatan topik riwayat,tidak_diketahui; tidak ada bukti topik pada penjelasan.
+audience_segment,kategori (multi),Student | Creator | Developer / Technical | Business Owner | Professional,"TIDAK; konteks target, dasar inferensi format/topik",tidak_diketahui
+location,kota,nama kota,TIDAK (M1 mengeluarkan lokasi dari fitur); kebijakan cakupan flag/filter domisili,tanpa batasan lokasi
+delivery_mode,kategori,online | offline,TIDAK,tidak_diketahui
+unsupported_constraints,daftar,"profesi, jabatan, keahlian, kehadiran, usia, …",TIDAK; tidak tercatat di data,-

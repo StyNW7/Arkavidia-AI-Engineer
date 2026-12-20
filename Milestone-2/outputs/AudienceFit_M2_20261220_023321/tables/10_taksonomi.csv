@@ -1,0 +1,36 @@
+code,name,parent_code,parent,scope
+1.1,AI Concepts & Capabilities,1,AI Fundamentals & Literacy,"Konsep dasar AI, cara kerja AI/ML, kemampuan dan keterbatasan AI."
+1.2,Everyday AI & AI Literacy,1,AI Fundamentals & Literacy,"Pemanfaatan AI untuk kebutuhan umum, pemahaman praktis, dan pengenalan penggunaan AI."
+1.3,AI Trends & Future Directions,1,AI Fundamentals & Literacy,"Perkembangan AI, tren teknologi, peluang dan implikasi perkembangan AI."
+2.1,Large Language Models & GPT,2,Generative AI & AI Interaction,"LLM, GPT, chatbot, dan penggunaan model bahasa untuk berbagai kebutuhan."
+2.2,Prompt Engineering & AI Interaction,2,Generative AI & AI Interaction,"Prompting, teknik berinteraksi dengan model, context design, dan iterative prompting."
+2.3,Multimodal & Generative AI,2,Generative AI & AI Interaction,"Generasi atau pemrosesan teks, gambar, audio, video, dan kombinasi modalitas."
+2.4,Generative AI Applications,2,Generative AI & AI Interaction,"Penerapan GenAI untuk pekerjaan, pembelajaran, layanan, dan proses bisnis."
+3.1,AI for Content Ideation,3,AI for Creativity & Content,"Pengembangan ide, brainstorming, riset awal, dan creative ideation dengan AI."
+3.2,AI-Assisted Content Production,3,AI for Creativity & Content,Pembuatan dan penyuntingan konten dengan bantuan AI.
+3.3,AI for Creative Workflows,3,AI for Creativity & Content,Integrasi AI ke dalam alur kerja kreatif untuk meningkatkan efisiensi.
+3.4,AI & Creator Economy,3,AI for Creativity & Content,"Pemanfaatan AI untuk produktivitas, monetisasi, dan keberlanjutan pekerjaan creator."
+4.1,AI-Assisted Coding,4,AI for Software & Technical Development,"Coding dengan bantuan AI, code generation, debugging, dan software development."
+4.2,AI Application Development,4,AI for Software & Technical Development,Pengembangan aplikasi atau fitur yang memanfaatkan model AI.
+4.3,AI Agents & Automation,4,AI for Software & Technical Development,"Agentic workflow, task automation, orchestration, dan integrasi AI dengan tools."
+4.4,AI Product & Technical Prototyping,4,AI for Software & Technical Development,"Pembuatan prototype, MVP, dan solusi teknis berbasis AI."
+5.1,AI for Workplace Productivity,5,AI for Business & Productivity,"Pemanfaatan AI untuk efisiensi pekerjaan, knowledge work, dan produktivitas individu/tim."
+5.2,AI Business Use Cases,5,AI for Business & Productivity,Identifikasi dan penerapan use case AI untuk permasalahan bisnis.
+5.3,AI Strategy & Transformation,5,AI for Business & Productivity,"Strategi adopsi AI, transformasi proses, dan integrasi AI dalam organisasi."
+5.4,AI for Growth & Decision Support,5,AI for Business & Productivity,"Pemanfaatan AI untuk pertumbuhan, analisis, rekomendasi, dan dukungan keputusan."
+6.1,AI-Powered Careers & Skills,6,"AI, Careers & Future of Work",Keterampilan dan peran kerja yang berkembang seiring adopsi AI.
+6.2,AI & Future of Work,6,"AI, Careers & Future of Work","Dampak AI terhadap pekerjaan, cara bekerja, dan organisasi."
+6.3,AI for Professional Development,6,"AI, Careers & Future of Work",Pemanfaatan AI untuk peningkatan kemampuan dan produktivitas profesional.
+6.4,AI & Gig Economy,6,"AI, Careers & Future of Work","AI dalam konteks pekerjaan independen, freelance, dan ekonomi gig."
+7.1,AI Ethics & Responsible Use,7,Responsible AI & Society,"Etika, responsible AI, dan prinsip penggunaan AI secara bertanggung jawab."
+7.2,Human-Centered AI,7,Responsible AI & Society,"Hubungan manusia-AI, human value, dan desain penggunaan AI yang berpusat pada manusia."
+7.3,"AI Safety, Privacy & Fairness",7,Responsible AI & Society,"Risiko, keamanan, privasi, fairness, bias, dan perlindungan pengguna."
+7.4,AI & Society,7,Responsible AI & Society,"Dampak AI terhadap masyarakat, budaya, pendidikan, dan kehidupan sehari-hari."
+8.1,AI Opportunity Discovery,8,"AI Innovation, Entrepreneurship & Implementation","Identifikasi peluang, permasalahan, dan use case potensial yang dapat diselesaikan dengan AI."
+8.2,AI Product Ideation,8,"AI Innovation, Entrepreneurship & Implementation",Pengembangan ide produk/layanan berbasis AI dan validasi awal.
+8.3,AI Entrepreneurship & Startup,8,"AI Innovation, Entrepreneurship & Implementation","Pemanfaatan AI untuk membangun, mengembangkan, dan menskalakan bisnis atau startup."
+8.4,AI Implementation & Adoption,8,"AI Innovation, Entrepreneurship & Implementation","Implementasi, integrasi, change management, dan adopsi solusi AI."
+9.1,Data Foundations for AI,9,AI Data & Analytics,"Data preparation, data quality, feature concepts, dan fondasi data untuk AI."
+9.2,AI & Predictive Analytics,9,AI Data & Analytics,"Prediksi, forecasting, dan pemodelan berbasis data."
+9.3,AI for Decision Intelligence,9,AI Data & Analytics,Pemanfaatan AI dan analitik untuk mendukung pengambilan keputusan.
+9.4,Applied AI Experimentation,9,AI Data & Analytics,"Eksperimen, evaluasi, dan iterasi penerapan model AI."

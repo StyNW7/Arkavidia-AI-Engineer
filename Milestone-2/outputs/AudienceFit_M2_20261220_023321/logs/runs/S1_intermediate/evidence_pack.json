@@ -1,0 +1,617 @@
+{
+  "input": "Kami ingin mengadakan workshop di Bandung pada 20 Februari 2027 untuk audience teknis yang tertarik dengan praktik AI.",
+  "status": "ready_with_assumptions",
+  "target": {
+    "audience_segment": {
+      "value": "Developer / Technical",
+      "source": "eksplisit",
+      "evidence": "kata pada input -> segmen Developer / Technical"
+    },
+    "event_format": {
+      "value": "Workshop",
+      "source": "eksplisit",
+      "evidence": "'workshop' -> workshop (label sama dengan data latih)"
+    },
+    "topic": {
+      "value": "4.1 AI-Assisted Coding",
+      "source": "asumsi",
+      "evidence": "Targeting Guideline: contoh event segmen Developer / Technical -> Taxonomy primary topic {'4.1': 1}"
+    },
+    "event_title": {
+      "value": "AI-Assisted Coding",
+      "source": "asumsi",
+      "evidence": "nama child topic 4.1 sebagai judul kerja"
+    },
+    "event_date": {
+      "value": "2027-02-20",
+      "source": "eksplisit",
+      "evidence": "20 februari 2027"
+    },
+    "top_k": {
+      "value": "20",
+      "source": "asumsi",
+      "evidence": "kuota bawaan M1 = 20"
+    },
+    "location": {
+      "value": "Bandung",
+      "source": "eksplisit",
+      "evidence": "kota 'Bandung' pada input"
+    },
+    "delivery_mode": {
+      "value": "-",
+      "source": "tidak_diketahui",
+      "evidence": "tidak disebut"
+    },
+    "unsupported_constraints": {
+      "value": "-",
+      "source": "tidak_diketahui",
+      "evidence": "-"
+    }
+  },
+  "assumptions": [
+    "Topik diasumsikan 4.1 AI-Assisted Coding dari contoh event segmen Developer / Technical."
+  ],
+  "clarifications": [],
+  "unsupported": [],
+  "unknown_terms": [],
+  "references": [
+    {
+      "chunk_id": "D02-028",
+      "facet": "audience",
+      "citation": "[D02-028] Audience Targetting Guideline_Telkom AI Connect Program · 4. Contoh Pemetaan Target Event · hlm. 3",
+      "support": "mendefinisikan segmen Developer / Technical (kategori, indikasi relevansi)",
+      "text": "4. Contoh Pemetaan Target Event Contoh Target Kategori Utama Indikasi Relevansi Developer / Technical di Bandung Developer / Technical Prioritaskan audience dengan pola partisipasi pada event coding, technical workshop, startup, atau topik teknologi terapan. Lokasi hanya digunakan apabila tersedia sebagai data yang valid. Creator yang ingin meningkatkan produktivitas dengan AI Creator + Professional Cari audience dengan riwayat keterlibatan pada creative AI, content production, creator economy, atau productivity-oriented events. Business owner yang ingin menerapkan AI untuk pertumbuhan bisnis Business Owner Cari audience dengan riwayat pada AI Clinic, business problem solving, growth, moneti"
+    },
+    {
+      "chunk_id": "D01-012",
+      "facet": "audience",
+      "citation": "[D01-012] Audience Invitation Strategy Guideline_Telkom AI Connect Program · 7. Target Audience sebagai Input Event · hlm. 4–5",
+      "support": "mendefinisikan segmen Developer / Technical (segmen, kebutuhan)",
+      "text": "7. Target Audience sebagai Input Event Target audience dapat dinyatakan secara deskriptif, misalnya “Developer / Technical di Bandung”. Pernyataan tersebut diperlakukan sebagai target profile, bukan sebagai bukti bahwa historical guest tertentu benar-benar memiliki profesi tersebut. Komponen input Cara dipahami Audience segment Misalnya Developer / Technical, Creator, Business Owner, Student, atau Professional. Geography Misalnya Bandung; digunakan hanya bila data lokasi yang relevan dan dapat dipercaya memang tersedia. Topic / interest Tema atau kebutuhan yang ingin dilayani oleh event. Program context Jenis kegiatan dan karakter event, misalnya workshop atau Digital Talks. Catatan data Pad"
+    },
+    {
+      "chunk_id": "D02-025",
+      "facet": "audience",
+      "citation": "[D02-025] Audience Targetting Guideline_Telkom AI Connect Program · 2. Kategori Audience · hlm. 1–2",
+      "support": "mendefinisikan segmen Developer / Technical (cenderung tertarik)",
+      "text": "Creative AI; AI for Content Ideation; AI-Assisted Content Production; Creator Economy. Developer / Technical Individu dengan minat atau aktivitas yang berkaitan dengan pengembangan teknologi, pemrograman, engineering, atau solusi teknis. Cenderung tertarik pada coding, AI application development, technical implementation, prototyping, automation, dan pembangunan produk berbasis teknologi. AI Coding; Build Your Best Startup; technical workshops; hands-on AI sessions. Business Owner Pemilik usaha, founder, atau individu yang berfokus pada pengembangan dan pengelolaan bisnis. Cenderung tertarik pada penerapan AI untuk efisiensi operasional, pemecahan masalah bisnis, pertumbuhan, monetisasi, dan"
+    },
+    {
+      "chunk_id": "D08-097",
+      "facet": "format",
+      "citation": "[D08-097] Program Types Guideline_Telkom AI Connect Program · 2. Jenis Event / Program · hlm. 1–2",
+      "support": "menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, hands-on, aplikatif)",
+      "text": "2. Jenis Event / Program Nama Event / Program Jenis kegiatan Pengertian / karakteristik utama Contoh event Digital Talks Seminar atau Webinar Kegiatan edukatif, umumnya berbentuk webinar/online, untuk menyampaikan pengetahuan dan wawasan mengenai AI, kreativitas, creator economy, etika dan tanggung jawab AI, serta kesiapan talenta digital. Digital Talks: Everyday AI – How to Work Smarter, Not Harder; Creative AI – Turning Prompts into Possibilities; Ethical & Responsible AI – Using AI Without Losing Human Value. AI Connect Workshop Kegiatan pembelajaran yang interaktif dan aplikatif, dengan fokus pada praktik, diskusi, latihan, dan penerapan konsep. Beberapa kegiatan AI Connect: From Zero to"
+    },
+    {
+      "chunk_id": "D08-099",
+      "facet": "format",
+      "citation": "[D08-099] Program Types Guideline_Telkom AI Connect Program · 2. Jenis Event / Program · hlm. 1–2",
+      "support": "menyebut ['ai connect'] dan menjelaskan karakteristik (aplikatif, pembelajaran)",
+      "text": "Catatan: 2. Karakteristik Program Lintas Format Rangkaian Telkom AI Connect menggunakan beberapa format dengan tujuan dan pola interaksi yang berbeda. Digital Talks berorientasi pada edukasi dan awareness; AI Connect berorientasi pada pembelajaran aplikatif; AI Clinic for Business berorientasi pada konsultasi dan pemecahan masalah bisnis; sedangkan Panel Discussion / Talkshow berorientasi pada pertukaran insight dari berbagai perspektif."
+    },
+    {
+      "chunk_id": "D06-078",
+      "facet": "format",
+      "citation": "[D06-078] INT_ ToR AI Connect Bandung · 3. Format Program · hlm. 3–4",
+      "support": "menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, interaktif)",
+      "text": "3. Format Program AI Connect: From Zero to Idea – AI for Content Ideation & Creative Thinking Kegiatan berbentuk workshop interaktif yang berfokus pada pengembangan ide konten menggunakan AI sebagai creative partner. Peserta diajak memahami peran AI dalam proses kreatif, menemukan niche dan audiens, serta menyusun ide konten yang terstruktur melalui sesi praktik dan diskusi. AI Clinic for Business: Solving Real Business Problems with AI Program coaching clinic intensif yang ditujukan bagi UMKM dan pelaku usaha kreatif. Kegiatan difokuskan pada pembahasan permasalahan nyata bisnis peserta, pemanfaatan AI untuk efisiensi produksi konten, serta penguatan branding dan daya saing usaha."
+    },
+    {
+      "chunk_id": "D04-034",
+      "facet": "topic",
+      "citation": "[D04-034] Event Topic Taxonomy_Telkom AI Connect Program · 2. Taxonomy Topik AI · hlm. 1–4",
+      "support": "memuat kode 4.1",
+      "text": "3. AI for Creativity & Content 3.1 AI for Content Ideation Pengembangan ide, brainstorming, riset awal, dan creative ideation dengan AI. 3.2 AI-Assisted Content Production Pembuatan dan penyuntingan konten dengan bantuan AI. 3.3 AI for Creative Workflows Integrasi AI ke dalam alur kerja kreatif untuk meningkatkan efisiensi. 3.4 AI & Creator Economy Pemanfaatan AI untuk produktivitas, monetisasi, dan keberlanjutan pekerjaan creator. 4. AI for Software & Technical Development 4.1 AI-Assisted Coding Coding dengan bantuan AI, code generation, debugging, dan software development. 4.2 AI Application Development Pengembangan aplikasi atau fitur yang memanfaatkan model AI. 4.3 AI Agents & Automation"
+    },
+    {
+      "chunk_id": "D07-087",
+      "facet": "topic",
+      "citation": "[D07-087] INT_ ToR How AI Fits You (Q3 Event) (3) · 3. Format Program · hlm. 3",
+      "support": "memuat 2/2 kata nama topik",
+      "text": "Digital Talks: AI Forum: Where Innovation Meets Business Panel discussion bersama startup AI dan pelaku industri mengenai implementasi AI, peluang bisnis, tantangan adopsi, serta perkembangan AI di berbagai sektor industri. Digital Talks: AI Coding: Build Your Best Startup Hands-on workshop bersama EasternStack untuk mempraktikkan AI-assisted coding menggunakan Qoder dan Mule Run sebagai produk dari Alibaba Cloud dalam pengembangan produk startup. AI Clinic for Business: Tech for Growth: Build Smarter Solutions Coaching clinic yang berfokus pada implementasi teknologi dan AI untuk product development, validasi solusi, serta pengembangan use case sesuai kebutuhan bisnis startup."
+    },
+    {
+      "chunk_id": "D04-048",
+      "facet": "topic",
+      "citation": "[D04-048] Event Topic Taxonomy_Telkom AI Connect Program · 5. Pemetaan Event Telkom AI Connect ke Taxonomy · hlm. 5–8",
+      "support": "memuat kode 4.1",
+      "text": "Q3E03 Digital Talks: AI Forum – Where Innovation Meets Business 8.2 AI Product Ideation 5.2 AI Business Use Cases; 8.3 AI Entrepreneurship & Startup Pertemuan antara inovasi dan kebutuhan bisnis, termasuk eksplorasi ide dan peluang. Q3E04 Digital Talks: AI Coding – Build Your Best Startup 4.1 AI-Assisted Coding 4.4 AI Product & Technical Prototyping; 8.3 AI Entrepreneurship & Startup Workshop teknis yang menghubungkan coding berbantuan AI dengan pembangunan startup. Q3E05 AI Clinic for Business: Tech for Growth – Build Smarter Solutions 5.4 AI for Growth & Decision Support 5.2 AI Business Use Cases; 8.4 AI Implementation & Adoption Penerapan teknologi untuk menyelesaikan kebutuhan pertumbuha"
+    },
+    {
+      "chunk_id": "D05-061",
+      "facet": "location",
+      "citation": "[D05-061] FAQ Knowledge Base_Telkom AI Connect Program · 8. Bagaimana lokasi dapat digunakan? · hlm. 3",
+      "support": "menjelaskan aturan penggunaan lokasi",
+      "text": "8. Bagaimana lokasi dapat digunakan? Lokasi dapat menjadi fitur tambahan apabila tersedia sebagai data yang konsisten, akurat, city-level, dan telah disetujui untuk penggunaan case. Data event registration yang digunakan untuk mahasiswa tidak boleh diasumsikan memiliki lokasi apabila field tersebut tidak tersedia. Jika lokasi tidak tersedia secara andal, sistem sebaiknya mengandalkan sinyal lain daripada mengarang atau menebak lokasi."
+    }
+  ],
+  "model": {
+    "primary_method": "XGBoost",
+    "provisional": false,
+    "cutoff": "2027-01-11",
+    "n_candidates": 253,
+    "top_k": 20,
+    "location_policy": "flag",
+    "score_meaning": "skor = urutan relatif dalam event ini (predict_proba XGBoost atau jumlah event untuk aturan Frekuensi), bukan peluang kehadiran"
+  },
+  "candidates": [
+    {
+      "candidate_id": "G0025",
+      "rank": 1,
+      "model_rank": 1,
+      "score": 0.3035,
+      "percentile": 1.0,
+      "operational_rank": 45,
+      "prior_count": 6,
+      "recency_days": 160,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "same_format_events": [
+        "Q1E04",
+        "Q3E04"
+      ],
+      "topic_same_child_events": [
+        "Q3E04"
+      ],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E01",
+        "Q1E04",
+        "Q1E05",
+        "Q1E06",
+        "Q1E07",
+        "Q3E04"
+      ],
+      "top_factors": [
+        {
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.4731
+        },
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2373
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.2295
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": true
+    },
+    {
+      "candidate_id": "G0200",
+      "rank": 2,
+      "model_rank": 2,
+      "score": 0.2541,
+      "percentile": 0.996,
+      "operational_rank": 139,
+      "prior_count": 2,
+      "recency_days": 145,
+      "recent_90_count": 0,
+      "same_format_count": 0,
+      "same_format_events": [],
+      "topic_same_child_events": [],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q3E03",
+        "Q3E05"
+      ],
+      "top_factors": [
+        {
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.4792
+        },
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2422
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.2003
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": true
+    },
+    {
+      "candidate_id": "G0010",
+      "rank": 3,
+      "model_rank": 3,
+      "score": 0.2541,
+      "percentile": 0.992,
+      "operational_rank": 167,
+      "prior_count": 2,
+      "recency_days": 352,
+      "recent_90_count": 0,
+      "same_format_count": 0,
+      "same_format_events": [],
+      "topic_same_child_events": [],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E03",
+        "Q1E07"
+      ],
+      "top_factors": [
+        {
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.4792
+        },
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2422
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.2003
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": false
+    },
+    {
+      "candidate_id": "G0008",
+      "rank": 4,
+      "model_rank": 4,
+      "score": 0.251,
+      "percentile": 0.988,
+      "operational_rank": 2,
+      "prior_count": 14,
+      "recency_days": 143,
+      "recent_90_count": 0,
+      "same_format_count": 4,
+      "same_format_events": [
+        "Q1E01",
+        "Q1E04",
+        "Q3E01",
+        "Q3E04"
+      ],
+      "topic_same_child_events": [
+        "Q3E04"
+      ],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E01",
+        "Q4E03",
+        "Q4E06",
+        "Q1E01",
+        "Q1E03",
+        "Q1E04",
+        "Q1E05",
+        "Q1E06",
+        "Q1E07",
+        "Q1E08",
+        "Q3E01",
+        "Q3E02",
+        "Q3E03",
+        "Q3E04"
+      ],
+      "top_factors": [
+        {
+          "label": "Jumlah event berformat sama",
+          "contribution": 0.2503
+        },
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": false
+    },
+    {
+      "candidate_id": "G0004",
+      "rank": 5,
+      "model_rank": 5,
+      "score": 0.251,
+      "percentile": 0.984,
+      "operational_rank": 3,
+      "prior_count": 13,
+      "recency_days": 121,
+      "recent_90_count": 0,
+      "same_format_count": 4,
+      "same_format_events": [
+        "Q1E01",
+        "Q1E04",
+        "Q3E01",
+        "Q3E04"
+      ],
+      "topic_same_child_events": [
+        "Q3E04"
+      ],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E01",
+        "Q4E02",
+        "Q4E05",
+        "Q4E06",
+        "Q1E01",
+        "Q1E02",
+        "Q1E04",
+        "Q1E06",
+        "Q1E07",
+        "Q3E01",
+        "Q3E03",
+        "Q3E04",
+        "Q3E05"
+      ],
+      "top_factors": [
+        {
+          "label": "Jumlah event berformat sama",
+          "contribution": 0.2503
+        },
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": false
+    },
+    {
+      "candidate_id": "G0007",
+      "rank": 6,
+      "model_rank": 6,
+      "score": 0.251,
+      "percentile": 0.98,
+      "operational_rank": 4,
+      "prior_count": 13,
+      "recency_days": 126,
+      "recent_90_count": 0,
+      "same_format_count": 4,
+      "same_format_events": [
+        "Q1E01",
+        "Q1E04",
+        "Q3E01",
+        "Q3E04"
+      ],
+      "topic_same_child_events": [
+        "Q3E04"
+      ],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E01",
+        "Q4E03",
+        "Q4E05",
+        "Q1E02",
+        "Q1E01",
+        "Q1E03",
+        "Q1E04",
+        "Q1E08",
+        "Q3E01",
+        "Q3E02",
+        "Q3E03",
+        "Q3E04",
+        "Q3E06"
+      ],
+      "top_factors": [
+        {
+          "label": "Jumlah event berformat sama",
+          "contribution": 0.2503
+        },
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": false
+    },
+    {
+      "candidate_id": "G0003",
+      "rank": 7,
+      "model_rank": 7,
+      "score": 0.2165,
+      "percentile": 0.976,
+      "operational_rank": 5,
+      "prior_count": 12,
+      "recency_days": 128,
+      "recent_90_count": 0,
+      "same_format_count": 3,
+      "same_format_events": [
+        "Q1E04",
+        "Q3E01",
+        "Q3E04"
+      ],
+      "topic_same_child_events": [
+        "Q3E04"
+      ],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E01",
+        "Q4E02",
+        "Q4E03",
+        "Q4E05",
+        "Q4E06",
+        "Q1E03",
+        "Q1E04",
+        "Q3E01",
+        "Q3E02",
+        "Q3E04",
+        "Q3E05",
+        "Q3E06"
+      ],
+      "top_factors": [
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": false
+    },
+    {
+      "candidate_id": "G0005",
+      "rank": 8,
+      "model_rank": 8,
+      "score": 0.2165,
+      "percentile": 0.972,
+      "operational_rank": 6,
+      "prior_count": 12,
+      "recency_days": 135,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "same_format_events": [
+        "Q1E01",
+        "Q3E04"
+      ],
+      "topic_same_child_events": [
+        "Q3E04"
+      ],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E01",
+        "Q4E04",
+        "Q4E05",
+        "Q4E06",
+        "Q1E01",
+        "Q1E03",
+        "Q1E05",
+        "Q1E07",
+        "Q1E08",
+        "Q3E03",
+        "Q3E04",
+        "Q3E06"
+      ],
+      "top_factors": [
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": true
+    },
+    {
+      "candidate_id": "G0002",
+      "rank": 9,
+      "model_rank": 9,
+      "score": 0.2165,
+      "percentile": 0.968,
+      "operational_rank": 7,
+      "prior_count": 12,
+      "recency_days": 147,
+      "recent_90_count": 0,
+      "same_format_count": 3,
+      "same_format_events": [
+        "Q1E01",
+        "Q1E04",
+        "Q3E01"
+      ],
+      "topic_same_child_events": [],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E02",
+        "Q1E01",
+        "Q1E02",
+        "Q1E03",
+        "Q1E04",
+        "Q1E05",
+        "Q1E06",
+        "Q1E08",
+        "Q3E01",
+        "Q3E02",
+        "Q3E03",
+        "Q3E05"
+      ],
+      "top_factors": [
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": false
+    },
+    {
+      "candidate_id": "G0031",
+      "rank": 10,
+      "model_rank": 10,
+      "score": 0.2165,
+      "percentile": 0.964,
+      "operational_rank": 9,
+      "prior_count": 10,
+      "recency_days": 124,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "same_format_events": [
+        "Q1E01",
+        "Q1E04"
+      ],
+      "topic_same_child_events": [],
+      "topic_same_parent_events": [],
+      "history_events": [
+        "Q4E01",
+        "Q4E02",
+        "Q4E06",
+        "Q1E01",
+        "Q1E04",
+        "Q1E05",
+        "Q1E08",
+        "Q3E02",
+        "Q3E03",
+        "Q3E05"
+      ],
+      "top_factors": [
+        {
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        }
+      ],
+      "limited_history": false,
+      "domicile_match": false
+    }
+  ],
+  "data_limits": [
+    "Data hanya mencatat registrasi (bukan kehadiran, minat, atau dampak undangan).",
+    "Profesi, jabatan, tingkat keahlian, dan atribut pribadi tidak tercatat; segmen target adalah profil event, bukan label kandidat.",
+    "Skor adalah urutan relatif dalam satu event, bukan peluang kehadiran.",
+    "Kandidat hanya peserta historis dengan ≥ 1 registrasi sebelum batas H-40; peserta baru di luar cakupan.",
+    "Seluruh identitas kandidat adalah ID sintetis (data simulasi)."
+  ]
+}

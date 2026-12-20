@@ -1,0 +1,311 @@
+{
+  "raw": {
+    "target_summary": "Target dipahami sebagai Workshop, topik 4.1 AI-Assisted Coding, segmen Developer / Technical, lokasi Bandung, tanggal 2027-02-20 (batas H-40 2027-01-11). Ranking memakai XGBoost atas 253 kandidat historis; 10 teratas dijelaskan.",
+    "assumptions_and_gaps": [
+      "Topik diasumsikan 4.1 AI-Assisted Coding dari contoh event segmen Developer / Technical."
+    ],
+    "candidates": [
+      {
+        "candidate_id": "G0025",
+        "rank": 1,
+        "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 6 event, registrasi terakhir 160 hari sebelum batas; 2 berformat Workshop (Q1E04, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0200",
+        "rank": 2,
+        "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 145 hari sebelum batas; belum ada riwayat format Workshop. Domisili tercatat sesuai lokasi target.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0010",
+        "rank": 3,
+        "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 352 hari sebelum batas; belum ada riwayat format Workshop.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0008",
+        "rank": 4,
+        "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 14 event, registrasi terakhir 143 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0004",
+        "rank": 5,
+        "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 13 event, registrasi terakhir 121 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0007",
+        "rank": 6,
+        "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.22). Riwayat tercatat: 13 event, registrasi terakhir 126 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0003",
+        "rank": 7,
+        "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 128 hari sebelum batas; 3 berformat Workshop (Q1E04, Q3E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0005",
+        "rank": 8,
+        "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 135 hari sebelum batas; 2 berformat Workshop (Q1E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0002",
+        "rank": 9,
+        "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 147 hari sebelum batas; 3 berformat Workshop (Q1E01, Q1E04, Q3E01).",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      },
+      {
+        "candidate_id": "G0031",
+        "rank": 10,
+        "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 10 event, registrasi terakhir 124 hari sebelum batas; 2 berformat Workshop (Q1E01, Q1E04).",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ]
+      }
+    ],
+    "references_used": [
+      {
+        "chunk_id": "D02-028",
+        "why": "[audience] mendefinisikan segmen Developer / Technical (kategori, indikasi relevansi)"
+      },
+      {
+        "chunk_id": "D01-012",
+        "why": "[audience] mendefinisikan segmen Developer / Technical (segmen, kebutuhan)"
+      },
+      {
+        "chunk_id": "D02-025",
+        "why": "[audience] mendefinisikan segmen Developer / Technical (cenderung tertarik)"
+      },
+      {
+        "chunk_id": "D08-097",
+        "why": "[format] menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, hands-on, aplikatif)"
+      },
+      {
+        "chunk_id": "D08-099",
+        "why": "[format] menyebut ['ai connect'] dan menjelaskan karakteristik (aplikatif, pembelajaran)"
+      },
+      {
+        "chunk_id": "D06-078",
+        "why": "[format] menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, interaktif)"
+      },
+      {
+        "chunk_id": "D04-034",
+        "why": "[topic] memuat kode 4.1"
+      },
+      {
+        "chunk_id": "D07-087",
+        "why": "[topic] memuat 2/2 kata nama topik"
+      },
+      {
+        "chunk_id": "D04-048",
+        "why": "[topic] memuat kode 4.1"
+      },
+      {
+        "chunk_id": "D05-061",
+        "why": "[location] menjelaskan aturan penggunaan lokasi"
+      }
+    ],
+    "limitations": [
+      "Data hanya mencatat registrasi (bukan kehadiran, minat, atau dampak undangan).",
+      "Profesi, jabatan, tingkat keahlian, dan atribut pribadi tidak tercatat; segmen target adalah profil event, bukan label kandidat.",
+      "Skor adalah urutan relatif dalam satu event, bukan peluang kehadiran.",
+      "Lokasi bukan fitur model M1; domisili tercatat hanya dipakai sebagai penanda/filter cakupan."
+    ],
+    "clarification_questions": []
+  },
+  "final": {
+    "target_summary": "Target dipahami sebagai Workshop, topik 4.1 AI-Assisted Coding, segmen Developer / Technical, lokasi Bandung, tanggal 2027-02-20 (batas H-40 2027-01-11). Ranking memakai XGBoost atas 253 kandidat historis; 10 teratas dijelaskan.",
+    "assumptions_and_gaps": [
+      "Topik diasumsikan 4.1 AI-Assisted Coding dari contoh event segmen Developer / Technical."
+    ],
+    "candidates": [
+      {
+        "candidate_id": "G0025",
+        "rank": 1,
+        "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 6 event, registrasi terakhir 160 hari sebelum batas; 2 berformat Workshop (Q1E04, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0200",
+        "rank": 2,
+        "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 145 hari sebelum batas; belum ada riwayat format Workshop. Domisili tercatat sesuai lokasi target.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0010",
+        "rank": 3,
+        "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 352 hari sebelum batas; belum ada riwayat format Workshop.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0008",
+        "rank": 4,
+        "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 14 event, registrasi terakhir 143 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0004",
+        "rank": 5,
+        "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 13 event, registrasi terakhir 121 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0007",
+        "rank": 6,
+        "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.22). Riwayat tercatat: 13 event, registrasi terakhir 126 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0003",
+        "rank": 7,
+        "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 128 hari sebelum batas; 3 berformat Workshop (Q1E04, Q3E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0005",
+        "rank": 8,
+        "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 135 hari sebelum batas; 2 berformat Workshop (Q1E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0002",
+        "rank": 9,
+        "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 147 hari sebelum batas; 3 berformat Workshop (Q1E01, Q1E04, Q3E01).",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      },
+      {
+        "candidate_id": "G0031",
+        "rank": 10,
+        "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 10 event, registrasi terakhir 124 hari sebelum batas; 2 berformat Workshop (Q1E01, Q1E04).",
+        "reference_ids": [
+          "D08-097",
+          "D04-034"
+        ],
+        "source": "template"
+      }
+    ],
+    "references_used": [
+      {
+        "chunk_id": "D02-028",
+        "why": "[audience] mendefinisikan segmen Developer / Technical (kategori, indikasi relevansi)"
+      },
+      {
+        "chunk_id": "D01-012",
+        "why": "[audience] mendefinisikan segmen Developer / Technical (segmen, kebutuhan)"
+      },
+      {
+        "chunk_id": "D02-025",
+        "why": "[audience] mendefinisikan segmen Developer / Technical (cenderung tertarik)"
+      },
+      {
+        "chunk_id": "D08-097",
+        "why": "[format] menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, hands-on, aplikatif)"
+      },
+      {
+        "chunk_id": "D08-099",
+        "why": "[format] menyebut ['ai connect'] dan menjelaskan karakteristik (aplikatif, pembelajaran)"
+      },
+      {
+        "chunk_id": "D06-078",
+        "why": "[format] menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, interaktif)"
+      },
+      {
+        "chunk_id": "D04-034",
+        "why": "[topic] memuat kode 4.1"
+      },
+      {
+        "chunk_id": "D07-087",
+        "why": "[topic] memuat 2/2 kata nama topik"
+      },
+      {
+        "chunk_id": "D04-048",
+        "why": "[topic] memuat kode 4.1"
+      },
+      {
+        "chunk_id": "D05-061",
+        "why": "[location] menjelaskan aturan penggunaan lokasi"
+      }
+    ],
+    "limitations": [
+      "Data hanya mencatat registrasi (bukan kehadiran, minat, atau dampak undangan).",
+      "Profesi, jabatan, tingkat keahlian, dan atribut pribadi tidak tercatat; segmen target adalah profil event, bukan label kandidat.",
+      "Skor adalah urutan relatif dalam satu event, bukan peluang kehadiran.",
+      "Lokasi bukan fitur model M1; domisili tercatat hanya dipakai sebagai penanda/filter cakupan."
+    ],
+    "clarification_questions": []
+  },
+  "issues": [],
+  "meta": {
+    "mode": "template",
+    "error": null
+  }
+}

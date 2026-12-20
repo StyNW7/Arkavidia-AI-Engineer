@@ -1,0 +1,6 @@
+pemeriksaan,lulus,keterangan
+Karakteristik sama dijalankan dua kali,True,urutan & skor identik
+Pipeline dimuat ulang dari artefak Drive,True,SHA paket fd4a2deef50bcdf3
+Input persis M1 = putar ulang uji M1 (6 acara),True,diuji dengan assert pada §12.2 (atol 1e-12)
+Laporan uji M1 terulang (50 / 45 temuan),True,"[{'method': 'Frekuensi', 'hits': 50}, {'method': 'XGBoost', 'hits': 45}]"
+Generation tidak mengubah urutan (semua skenario),True,dibandingkan dengan ranking model
