@@ -1,0 +1,812 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T13:00:00Z",
+  "title": "Design System: Audience Fit",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828380",
+          "#a5a5a2",
+          "#c9cac5",
+          "#ffffff"
+        ]
+      },
+      "platform-ground": {
+        "role": "neutral",
+        "displayName": "Platform Ground",
+        "canonical": "#f3f4ef",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828380",
+          "#a5a5a2",
+          "#c9cac5",
+          "#eeefea"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail",
+        "canonical": "#e9ebe4",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828380",
+          "#a5a5a2",
+          "#c9cec4",
+          "#e9ebe4"
+        ]
+      },
+      "line-1": {
+        "role": "neutral",
+        "displayName": "Line 1 (hairline)",
+        "canonical": "#dcdfd6",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828380",
+          "#a5a5a2",
+          "#c9cec4",
+          "#dcdfd6"
+        ]
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "Line 2 (input border)",
+        "canonical": "#c9cec4",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828380",
+          "#a5a5a2",
+          "#c9cec4",
+          "#eeefea"
+        ]
+      },
+      "cabin-navy": {
+        "role": "primary",
+        "displayName": "Cabin Navy",
+        "canonical": "#15233b",
+        "tonalRamp": [
+          "#020a1d",
+          "#17253d",
+          "#354259",
+          "#556277",
+          "#788396",
+          "#9ca6b6",
+          "#c2cad7",
+          "#e9eff9"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#34425a",
+        "tonalRamp": [
+          "#020a1d",
+          "#17253d",
+          "#354259",
+          "#556277",
+          "#788396",
+          "#9ca6b6",
+          "#c2cad7",
+          "#e9eff9"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#4b576b",
+        "tonalRamp": [
+          "#020a1d",
+          "#17253d",
+          "#354259",
+          "#556277",
+          "#788396",
+          "#9ca6b6",
+          "#c2cad7",
+          "#e9eff9"
+        ]
+      },
+      "ink-4": {
+        "role": "neutral",
+        "displayName": "Ink 4",
+        "canonical": "#646e80",
+        "tonalRamp": [
+          "#020a1d",
+          "#17253d",
+          "#354259",
+          "#556277",
+          "#788396",
+          "#9ca6b6",
+          "#c2cad7",
+          "#e9eff9"
+        ]
+      },
+      "cabin-raised": {
+        "role": "primary",
+        "displayName": "Cabin Raised",
+        "canonical": "#22324f",
+        "tonalRamp": [
+          "#020a1d",
+          "#17253d",
+          "#354259",
+          "#556277",
+          "#788396",
+          "#9ca6b6",
+          "#c2cad7",
+          "#e9eff9"
+        ]
+      },
+      "cabin-muted-text": {
+        "role": "primary",
+        "displayName": "Cabin Muted Text",
+        "canonical": "#b8c3d6",
+        "tonalRamp": [
+          "#020a1d",
+          "#17253d",
+          "#354259",
+          "#556277",
+          "#788396",
+          "#9ca6b6",
+          "#c2cad7",
+          "#e9eff9"
+        ]
+      },
+      "cabin-ring": {
+        "role": "primary",
+        "displayName": "Cabin Ring",
+        "canonical": "#3b4d6e",
+        "tonalRamp": [
+          "#020a1d",
+          "#17253d",
+          "#354259",
+          "#556277",
+          "#788396",
+          "#9ca6b6",
+          "#c2cad7",
+          "#e9eff9"
+        ]
+      },
+      "live-signal": {
+        "role": "status",
+        "displayName": "Live Signal",
+        "canonical": "#4fd08f",
+        "tonalRamp": [
+          "#001207",
+          "#00311a",
+          "#00552f",
+          "#1a7a4c",
+          "#3fa36e",
+          "#4fd08f",
+          "#9ce6bd",
+          "#ddf9e8"
+        ]
+      },
+      "line-deskripsi-slate": {
+        "role": "secondary",
+        "displayName": "Deskripsi Slate",
+        "canonical": "#56627a",
+        "tonalRamp": [
+          "#070b13",
+          "#1e2532",
+          "#394254",
+          "#556179",
+          "#788397",
+          "#9da5b7",
+          "#c3c9d6",
+          "#eaeff7"
+        ]
+      },
+      "line-retrieval-teal": {
+        "role": "secondary",
+        "displayName": "Retrieval Teal",
+        "canonical": "#00957f",
+        "tonalRamp": [
+          "#000f0b",
+          "#002d25",
+          "#004e41",
+          "#007260",
+          "#119781",
+          "#61b8a4",
+          "#97d9c8",
+          "#ccfaee"
+        ]
+      },
+      "line-retrieval-ink": {
+        "role": "secondary",
+        "displayName": "Retrieval Ink",
+        "canonical": "#00695a",
+        "tonalRamp": [
+          "#000f0b",
+          "#002d25",
+          "#004e41",
+          "#007260",
+          "#119781",
+          "#61b8a4",
+          "#97d9c8",
+          "#ccfaee"
+        ]
+      },
+      "line-retrieval-tint": {
+        "role": "secondary",
+        "displayName": "Retrieval Tint",
+        "canonical": "#e3f4f0",
+        "tonalRamp": [
+          "#000f0b",
+          "#002d25",
+          "#004e41",
+          "#007260",
+          "#119781",
+          "#61b8a4",
+          "#97d9c8",
+          "#ccfaee"
+        ]
+      },
+      "line-pemetaan-ochre": {
+        "role": "secondary",
+        "displayName": "Pemetaan Ochre",
+        "canonical": "#b87700",
+        "tonalRamp": [
+          "#150800",
+          "#371f00",
+          "#5d3900",
+          "#865500",
+          "#b27300",
+          "#d1984e",
+          "#efc086",
+          "#ffe8bc"
+        ]
+      },
+      "line-pemetaan-ink": {
+        "role": "secondary",
+        "displayName": "Pemetaan Ink",
+        "canonical": "#7c5000",
+        "tonalRamp": [
+          "#150800",
+          "#371f00",
+          "#5d3900",
+          "#865500",
+          "#b27300",
+          "#d1984e",
+          "#efc086",
+          "#ffe8bc"
+        ]
+      },
+      "line-pemetaan-tint": {
+        "role": "secondary",
+        "displayName": "Pemetaan Tint",
+        "canonical": "#fbf0d9",
+        "tonalRamp": [
+          "#150800",
+          "#371f00",
+          "#5d3900",
+          "#865500",
+          "#b27300",
+          "#d1984e",
+          "#efc086",
+          "#ffe8bc"
+        ]
+      },
+      "line-model-blue": {
+        "role": "secondary",
+        "displayName": "Model Blue",
+        "canonical": "#2f5fd0",
+        "tonalRamp": [
+          "#010629",
+          "#081f58",
+          "#183a8b",
+          "#2b58c3",
+          "#507ddf",
+          "#7da3f2",
+          "#acc9ff",
+          "#dcefff"
+        ]
+      },
+      "line-model-ink": {
+        "role": "secondary",
+        "displayName": "Model Ink",
+        "canonical": "#2349a8",
+        "tonalRamp": [
+          "#010629",
+          "#081f58",
+          "#183a8b",
+          "#2b58c3",
+          "#507ddf",
+          "#7da3f2",
+          "#acc9ff",
+          "#dcefff"
+        ]
+      },
+      "line-model-tint": {
+        "role": "secondary",
+        "displayName": "Model Tint",
+        "canonical": "#e6edfb",
+        "tonalRamp": [
+          "#010629",
+          "#081f58",
+          "#183a8b",
+          "#2b58c3",
+          "#507ddf",
+          "#7da3f2",
+          "#acc9ff",
+          "#dcefff"
+        ]
+      },
+      "line-penjelasan-plum": {
+        "role": "secondary",
+        "displayName": "Penjelasan Plum",
+        "canonical": "#b03a7a",
+        "tonalRamp": [
+          "#1b010e",
+          "#420c2b",
+          "#6e1e4a",
+          "#9d326c",
+          "#c1598e",
+          "#db86ae",
+          "#f3b4d0",
+          "#ffe2f3"
+        ]
+      },
+      "line-penjelasan-ink": {
+        "role": "secondary",
+        "displayName": "Penjelasan Ink",
+        "canonical": "#8a2b5f",
+        "tonalRamp": [
+          "#1b010e",
+          "#420c2b",
+          "#6e1e4a",
+          "#9d326c",
+          "#c1598e",
+          "#db86ae",
+          "#f3b4d0",
+          "#ffe2f3"
+        ]
+      },
+      "line-penjelasan-tint": {
+        "role": "secondary",
+        "displayName": "Penjelasan Tint",
+        "canonical": "#f8e6ef",
+        "tonalRamp": [
+          "#1b010e",
+          "#420c2b",
+          "#6e1e4a",
+          "#9d326c",
+          "#c1598e",
+          "#db86ae",
+          "#f3b4d0",
+          "#ffe2f3"
+        ]
+      },
+      "selected-tint": {
+        "role": "primary",
+        "displayName": "Selected Tint",
+        "canonical": "#e9eefb",
+        "tonalRamp": [
+          "#010629",
+          "#081f58",
+          "#183a8b",
+          "#2b58c3",
+          "#507ddf",
+          "#7da3f2",
+          "#acc9ff",
+          "#e9eefb"
+        ]
+      },
+      "status-ok": {
+        "role": "status",
+        "displayName": "Siap Green",
+        "canonical": "#1e7b4f",
+        "tonalRamp": [
+          "#001005",
+          "#002e18",
+          "#084f30",
+          "#1a7349",
+          "#4d936c",
+          "#7eb393",
+          "#add4bc",
+          "#ddf6e6"
+        ]
+      },
+      "status-ok-tint": {
+        "role": "status",
+        "displayName": "Siap Tint",
+        "canonical": "#e2f3e9",
+        "tonalRamp": [
+          "#001005",
+          "#002e18",
+          "#084f30",
+          "#1a7349",
+          "#4d936c",
+          "#7eb393",
+          "#add4bc",
+          "#ddf6e6"
+        ]
+      },
+      "status-warn": {
+        "role": "status",
+        "displayName": "Asumsi Amber",
+        "canonical": "#8f5c00",
+        "tonalRamp": [
+          "#160700",
+          "#381e00",
+          "#5d3900",
+          "#865500",
+          "#a5783d",
+          "#c29e71",
+          "#e0c4a3",
+          "#fdebd7"
+        ]
+      },
+      "status-warn-tint": {
+        "role": "status",
+        "displayName": "Asumsi Tint",
+        "canonical": "#fcf1d8",
+        "tonalRamp": [
+          "#160700",
+          "#381e00",
+          "#5d3900",
+          "#865500",
+          "#a5783d",
+          "#c29e71",
+          "#e0c4a3",
+          "#fdebd7"
+        ]
+      },
+      "status-stop": {
+        "role": "status",
+        "displayName": "Klarifikasi Red",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#240000",
+          "#4f0000",
+          "#7e0b05",
+          "#b12217",
+          "#cd5849",
+          "#e68778",
+          "#fdb4a8",
+          "#ffe2d9"
+        ]
+      },
+      "status-stop-tint": {
+        "role": "status",
+        "displayName": "Klarifikasi Tint",
+        "canonical": "#fde8e6",
+        "tonalRamp": [
+          "#240000",
+          "#4f0000",
+          "#7e0b05",
+          "#b12217",
+          "#cd5849",
+          "#e68778",
+          "#fdb4a8",
+          "#ffe2d9"
+        ]
+      },
+      "factor-positive": {
+        "role": "data",
+        "displayName": "Positive Blue",
+        "canonical": "#2f5fd0",
+        "tonalRamp": [
+          "#010629",
+          "#081f58",
+          "#183a8b",
+          "#2b58c3",
+          "#507ddf",
+          "#7da3f2",
+          "#acc9ff",
+          "#dcefff"
+        ]
+      },
+      "factor-negative": {
+        "role": "data",
+        "displayName": "Negative Rust",
+        "canonical": "#b4532a",
+        "tonalRamp": [
+          "#190501",
+          "#3f1706",
+          "#6a2d13",
+          "#994521",
+          "#c06642",
+          "#da9074",
+          "#f3baa5",
+          "#ffe5d8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title of the Evaluasi and Korpus views only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Stage section heads beside the stage ring; 1.45rem from sm, 1.25rem below."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel subheads and the primary button label."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Section intros, explanations and chunk text at 72 to 78ch."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Captions, table cells, helper text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Names a field or block inside a panel; never a kicker above a heading."
+      },
+      "table-head": {
+        "displayName": "Table Head",
+        "purpose": "Uppercase column headers in data tables."
+      },
+      "mono-id": {
+        "displayName": "Mono ID",
+        "purpose": "Chunk chips, scenario IDs, participant IDs and table figures."
+      },
+      "mono-figure": {
+        "displayName": "Mono Figure",
+        "purpose": "Selected candidate ID and rank in the candidate panel."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ring-selected-row",
+        "value": "inset 0 0 0 2px var(--color-ink)",
+        "purpose": "Selected ranking row."
+      },
+      {
+        "name": "ring-selected-button",
+        "value": "inset 0 0 0 1px var(--color-ink)",
+        "purpose": "Selected scenario button, paired with a navy border."
+      },
+      {
+        "name": "sticky-divider",
+        "value": "0 1px 0 var(--color-line-1)",
+        "purpose": "Sticky table header bottom edge."
+      },
+      {
+        "name": "drawer",
+        "value": "0 0 0 1px var(--color-line-1), -24px 0 60px -20px rgba(21,35,59,.35)",
+        "purpose": "Chunk drawer dialog, the only lifted surface."
+      },
+      {
+        "name": "halo-health-dot",
+        "value": "0 0 0 2px #fff (note) / 0 0 0 2.5px #fff (stop)",
+        "purpose": "White halo separating the route strip health dot from the station ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All entrance motion: route draw, station pop, drawer slide."
+      },
+      {
+        "name": "route-draw",
+        "value": "clip-path inset(0 100% 0 0) to inset(0), 700ms ease-out-expo, one sweep over the whole rail layer",
+        "purpose": "Route strip rail draws left to right when a new result arrives."
+      },
+      {
+        "name": "station-in",
+        "value": "scale .72 to 1, no opacity change, 360ms ease-out-expo, staggered 60ms per station",
+        "purpose": "Stations settle onto the line as it draws."
+      },
+      {
+        "name": "pulse-dot",
+        "value": "opacity 1 to .35, 1.4s ease-in-out infinite",
+        "purpose": "Station rings while the pipeline runs."
+      },
+      {
+        "name": "shimmer",
+        "value": "background-position sweep, 1.3s linear infinite",
+        "purpose": "Skeleton placeholders."
+      },
+      {
+        "name": "sheet-in",
+        "value": "translateX(32px) to 0 with opacity, 260ms ease-out-expo",
+        "purpose": "Chunk drawer entrance."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none",
+        "purpose": "All of the above are disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single run action (Cari kandidat): full-width navy, 48px.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg>Cari kandidat</button>",
+      "css": ".ds-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; border: 0; border-radius: 10px; background: #15233b; color: #fff; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; transition: background-color .15s, transform .15s; } .ds-btn-primary:hover { background: #34425a; } .ds-btn-primary:active { transform: scale(.99); } .ds-btn-primary:focus-visible { outline: 2.5px solid #2f5fd0; outline-offset: 2px; } .ds-btn-primary:disabled { background: #c9cec4; color: #4b576b; cursor: not-allowed; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Small secondary action, e.g. example prompts.",
+      "html": "<button class=\"ds-btn-quiet\">Contoh 1</button>",
+      "css": ".ds-btn-quiet { border: 1px solid #dcdfd6; background: #fff; color: #4b576b; border-radius: 6px; padding: 4px 8px; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; font-size: .76rem; font-weight: 600; cursor: pointer; } .ds-btn-quiet:hover { border-color: #c9cec4; color: #15233b; } .ds-btn-quiet:focus-visible { outline: 2.5px solid #2f5fd0; outline-offset: 2px; } .ds-btn-quiet:active { background: #f3f4ef; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-option-active",
+      "description": "Location policy picker; active option is a navy pill.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-opt is-on\" role=\"radio\" aria-checked=\"true\">Tandai</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">Saring</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">Abaikan</button></div>",
+      "css": ".ds-seg { display: grid; grid-template-columns: repeat(3, 1fr); height: 40px; width: 260px; padding: 3px; border: 1.5px solid #c9cec4; border-radius: 8px; background: #fff; box-sizing: border-box; } .ds-seg-opt { border: 0; border-radius: 6px; background: transparent; color: #34425a; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; font-size: .8rem; font-weight: 600; cursor: pointer; transition: background-color .15s; } .ds-seg-opt:hover { background: #f3f4ef; } .ds-seg-opt.is-on { background: #15233b; color: #fff; } .ds-seg-opt:focus-visible { outline: 2px solid #2f5fd0; } .ds-seg-opt:active { transform: scale(.98); }"
+    },
+    {
+      "name": "Description Input",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Event description textarea; navy border on focus, blue caret.",
+      "html": "<label class=\"ds-label\" for=\"ds-desc\">Deskripsi target event</label><textarea id=\"ds-desc\" class=\"ds-input\" rows=\"4\" placeholder=\"Contoh: Workshop AI coding di Bandung pada 20 Februari 2027 untuk developer, kuota 25 undangan.\"></textarea>",
+      "css": ".ds-label { display: block; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4b576b; } .ds-input { margin-top: 8px; width: 100%; box-sizing: border-box; border: 1.5px solid #c9cec4; border-radius: 10px; background: #fff; padding: 12px 14px; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; font-size: .98rem; line-height: 1.625; color: #15233b; caret-color: #2f5fd0; resize: vertical; } .ds-input::placeholder { color: #646e80; } .ds-input:hover { border-color: #646e80; } .ds-input:focus, .ds-input:focus-visible { border-color: #15233b; outline: none; } .ds-input:active { border-color: #15233b; }"
+    },
+    {
+      "name": "Chunk Chip",
+      "kind": "chip",
+      "refersTo": "chip-chunk",
+      "description": "Mono chunk ID that opens the source passage.",
+      "html": "<button class=\"ds-chip\">TOR-03-c2</button> <button class=\"ds-chip ds-chip-muted\">FAQ-01-c1</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 3px 6px; line-height: 1; border: 1px solid #9fd8cd; border-radius: 6px; background: #e3f4f0; color: #00695a; font-family: 'Overpass Mono', ui-monospace, monospace; font-size: .78rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; } .ds-chip:hover { border-color: #00957f; background: #d2eee8; } .ds-chip:focus-visible { outline: 2.5px solid #2f5fd0; outline-offset: 2px; } .ds-chip:active { background: #c4e8e0; } .ds-chip-muted { border-color: #dcdfd6; background: #f3f4ef; color: #4b576b; } .ds-chip-muted:hover { border-color: #c9cec4; background: #f3f4ef; color: #15233b; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Run status: icon + label + colour, never colour alone.",
+      "html": "<span class=\"ds-status ds-ok\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.8 10A10 10 0 1 1 17 3.3\"/><path d=\"m9 11 3 3L22 4\"/></svg>Siap</span> <span class=\"ds-status ds-warn\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg>Siap dengan asumsi</span> <span class=\"ds-status ds-stop\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>Perlu klarifikasi</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 6px; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; font-size: .75rem; font-weight: 700; } .ds-ok { color: #1e7b4f; background: #e2f3e9; } .ds-warn { color: #8f5c00; background: #fcf1d8; } .ds-stop { color: #b42318; background: #fde8e6; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat station-board panel: white, hairline border, 14px radius, no shadow.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-panel-label\">Rujukan yang dipakai</p><p class=\"ds-panel-body\">Definisi format pada Program Types / ToR.</p></div>",
+      "css": ".ds-panel { background: #fff; border: 1px solid #dcdfd6; border-radius: 14px; padding: 20px; max-width: 420px; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; color: #15233b; } .ds-panel-label { margin: 0 0 8px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4b576b; } .ds-panel-body { margin: 0; font-size: .94rem; line-height: 1.625; color: #34425a; }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Navy cabin bar with brand mark, page nav (white underline on active) and a neutral API pill with a live dot.",
+      "html": "<header class=\"ds-top\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"7\" fill=\"#22324f\"/><path d=\"M5 19h22\" stroke=\"#00957F\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M16 19h11\" stroke=\"#2F5FD0\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"8.5\" cy=\"19\" r=\"3.4\" fill=\"#fff\" stroke=\"#00957F\" stroke-width=\"2.2\"/><circle cx=\"16\" cy=\"19\" r=\"3.4\" fill=\"#fff\" stroke=\"#B87700\" stroke-width=\"2.2\"/><circle cx=\"23.5\" cy=\"19\" r=\"3.4\" fill=\"#fff\" stroke=\"#2F5FD0\" stroke-width=\"2.2\"/></svg><span class=\"ds-top-name\">Audience Fit</span><nav class=\"ds-top-nav\"><a href=\"#\" class=\"ds-top-link is-on\" aria-current=\"page\">Rekomendasi</a><a href=\"#\" class=\"ds-top-link\">Evaluasi</a><a href=\"#\" class=\"ds-top-link\">Korpus &amp; kontrak</a></nav><span class=\"ds-top-pill\"><span class=\"ds-live\" aria-hidden=\"true\"></span>API langsung</span></header>",
+      "css": ".ds-top { display: flex; align-items: stretch; gap: 16px; height: 60px; padding: 0 24px; background: #15233b; color: #fff; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; } .ds-top > svg { align-self: center; } .ds-top-name { align-self: center; font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; } .ds-top-nav { display: flex; gap: 4px; margin-left: 16px; } .ds-top-link { position: relative; display: flex; align-items: center; padding: 0 12px; color: #b8c3d6; text-decoration: none; font-size: .88rem; font-weight: 600; transition: color .15s; } .ds-top-link:hover { color: #fff; } .ds-top-link:focus-visible { outline: 2.5px solid #2f5fd0; outline-offset: -2px; } .ds-top-link:active { color: #fff; } .ds-top-link.is-on { color: #fff; } .ds-top-link.is-on::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: #fff; } .ds-top-pill { align-self: center; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 9999px; background: #22324f; box-shadow: 0 0 0 1px #3b4d6e; color: #fff; font-size: .78rem; font-weight: 600; } .ds-live { width: 8px; height: 8px; border-radius: 9999px; background: #4fd08f; }"
+    },
+    {
+      "name": "Stage Section",
+      "kind": "custom",
+      "refersTo": "stage-ring",
+      "description": "Signature: section head with a 30px stage ring in the gutter and a 6px rail in the stage hue running down to the next section.",
+      "html": "<div class=\"ds-stages\"><section class=\"ds-stage\" style=\"--c:#56627a\"><span class=\"ds-rail\"></span><span class=\"ds-ring\"></span><h2>Ringkasan target dan hasil</h2><span class=\"ds-tag\">Hanya penjelasan</span><p>Status, nilai yang dibaca model, dan lima kandidat teratas.</p></section><section class=\"ds-stage\" style=\"--c:#00957f\"><span class=\"ds-rail\"></span><span class=\"ds-ring\"></span><h2>Retrieval</h2><span class=\"ds-tag\">Hanya penjelasan</span><p>Rujukan korpus per facet.</p></section><section class=\"ds-stage is-last\" style=\"--c:#b87700\"><span class=\"ds-ring\"></span><h2>Pemetaan</h2><span class=\"ds-tag ds-tag-model\">Mengubah input model</span></section></div>",
+      "css": ".ds-stages { display: flex; flex-direction: column; gap: 40px; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; color: #15233b; } .ds-stage { position: relative; padding-left: 48px; } .ds-rail { position: absolute; top: 30px; bottom: -38px; left: 12px; width: 6px; border-radius: 9999px; background: var(--c); } .ds-ring { position: absolute; top: 0; left: 0; width: 30px; height: 30px; box-sizing: border-box; border-radius: 9999px; border: 7px solid var(--c); background: #fff; } .ds-stage h2 { display: inline; margin: 0 12px 0 0; font-size: 1.45rem; line-height: 1.25; font-weight: 800; letter-spacing: -.015em; } .ds-tag { display: inline-block; vertical-align: 4px; padding: 2px 6px; border-radius: 4px; background: #e9ebe4; color: #4b576b; font-size: .7rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; } .ds-tag-model { background: #e6edfb; color: #2349a8; } .ds-stage p { margin: 6px 0 0; max-width: 72ch; font-size: .94rem; line-height: 1.625; color: #4b576b; }"
+    },
+    {
+      "name": "Route Strip",
+      "kind": "custom",
+      "refersTo": "station",
+      "description": "Signature: the run as a six-station line map on one continuous rail; each segment takes its destination station's hue.",
+      "html": "<ol class=\"ds-route\"><li class=\"ds-stn\" style=\"--c:#56627a;--n:#00957f\"><a href=\"#\"><span class=\"ds-dot\"></span><b>Deskripsi</b><small>18 kata</small></a></li><li class=\"ds-stn\" style=\"--c:#00957f;--n:#b87700\"><a href=\"#\"><span class=\"ds-dot\"></span><b>Retrieval</b><small>9/12 chunk lolos</small></a></li><li class=\"ds-stn\" style=\"--c:#b87700;--n:#2f5fd0\"><a href=\"#\"><span class=\"ds-dot\"><span class=\"ds-health ds-health-warn\"></span></span><b>Pemetaan</b><small>1 asumsi</small></a></li><li class=\"ds-stn is-active\" style=\"--c:#2f5fd0;--n:#2f5fd0\"><a href=\"#\" aria-current=\"step\"><span class=\"ds-dot\"></span><b>Input model</b><small>format workshop</small></a></li><li class=\"ds-stn\" style=\"--c:#2f5fd0;--n:#b03a7a\"><a href=\"#\"><span class=\"ds-dot\"><span class=\"ds-health ds-health-stop\"></span></span><b>Ranking M1</b><small>XGBoost · 25 kandidat</small></a></li><li class=\"ds-stn\" style=\"--c:#b03a7a\"><a href=\"#\"><span class=\"ds-dot\"></span><b>Penjelasan</b><small>template · 0 temuan</small></a></li></ol>",
+      "css": ".ds-route { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 20px 24px 16px; list-style: none; background: #fff; border: 1px solid #dcdfd6; border-radius: 14px; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; color: #15233b; } .ds-stn { position: relative; text-align: center; } .ds-stn::before, .ds-stn::after { content: ''; position: absolute; top: 13px; height: 7px; width: 50%; } .ds-stn::before { left: 0; background: var(--c); } .ds-stn::after { right: 0; background: var(--n, transparent); } .ds-stn:first-child::before { display: none; } .ds-stn a { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; color: inherit; text-decoration: none; border-radius: 8px; padding: 0 4px; } .ds-dot { display: block; width: 33px; height: 33px; box-sizing: border-box; border-radius: 9999px; border: 7px solid var(--c); background: #fff; transition: transform .2s, background-color .2s; } .ds-stn a:hover .ds-dot { transform: scale(1.1); } .ds-stn a:active .ds-dot { transform: scale(1.04); } .ds-stn a:focus-visible { outline: 2.5px solid #2f5fd0; outline-offset: 4px; } .ds-stn.is-active .ds-dot { background: var(--c); } .ds-stn b { margin-top: 8px; font-size: .86rem; font-weight: 800; line-height: 1.25; } .ds-stn small { margin-top: 2px; font-size: .78rem; color: #4b576b; font-variant-numeric: tabular-nums; } .ds-dot { position: relative; } .ds-health { position: absolute; top: -8px; right: -10px; width: 15px; height: 15px; box-sizing: border-box; border-radius: 9999px; } .ds-health-warn { background: #fff; border: 3.5px solid #15233b; box-shadow: 0 0 0 2px #fff; } .ds-health-stop { background: #b42318; box-shadow: 0 0 0 2.5px #fff; }"
+    },
+    {
+      "name": "Provenance Glyph Legend",
+      "kind": "custom",
+      "refersTo": "provenance-glyph",
+      "description": "Station symbols for where a value came from, always labelled.",
+      "html": "<div class=\"ds-prov\"><span><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"#15233b\"/></svg>Eksplisit</span><span><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"#fff\" stroke=\"#00957f\" stroke-width=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"1.9\" fill=\"#00957f\"/></svg>Pemetaan dokumen</span><span><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"#fff\" stroke=\"#b87700\" stroke-width=\"2.6\" stroke-dasharray=\"3.2 2.2\"/></svg>Asumsi</span><span><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"5\" fill=\"none\" stroke=\"#646e80\" stroke-width=\"1.6\" stroke-dasharray=\"1.4 2.2\"/></svg>Tidak diketahui</span></div>",
+      "css": ".ds-prov { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: Overpass, ui-sans-serif, system-ui, sans-serif; } .ds-prov span { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; color: #34425a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Line You Can Ride Back",
+    "overview": "Every recommendation run is drawn as a KRL/MRT line diagram: six stations from the organizer's Indonesian sentence to the explanation, each one a place you can stop and inspect. The interface borrows the commuter-rail signage vocabulary rather than the SaaS dashboard: a navy cabin bar, a pale platform-grey ground, white panels like station boards, and one saturated line hue per pipeline stage, applied identically wherever that stage appears (route strip, the vertical stage rail that runs down the page, section rings, chips, meters).\n\nColour therefore carries meaning, not mood. A hue tells you which stage a fact came from; a status colour tells you whether the run can be trusted, and it never appears without an icon and a word. Provenance is spoken in station glyphs (filled stop, interchange ring, dashed ring, hollow ring) so that \"where did this value come from\" is legible at a glance. The build rejects numbers that float without a source, decorative gradients, and card grids of vanity metrics.\n\nThe surface is dense but calm: tables and evidence lists sit on flat white panels with hairline borders, figures are set in Overpass Mono with tabular numerals, and motion is limited to the line being drawn left to right when a new result arrives.",
+    "keyCharacteristics": [
+      "One line hue per pipeline stage, reused identically across every component.",
+      "Flat station-board panels on a platform-grey ground; navy cabin bar on top.",
+      "Provenance shown as station glyphs, status always as icon + label + colour.",
+      "Overpass signage sans everywhere; Overpass Mono only for IDs, scores and chunk IDs.",
+      "The route strip (horizontal) and the stage rail (vertical) are the signature components: the same line, seen across and then ridden down."
+    ],
+    "rules": [
+      {
+        "name": "The One Line, One Stage Rule",
+        "body": "A stage hue appears only where that stage is being shown, and it is the same hue in the route strip, the stage ring and rail, and any chip or meter of that stage. Never use a line hue as decoration, and keep stage hues out of the navy bar (its active nav underline is white).",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "Status green, amber and red always travel with a lucide icon and a written label (Siap, Siap dengan asumsi, Perlu klarifikasi). A coloured dot alone is allowed only where its label is supplied by `title` and `aria-label` next to a labelled row.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy Selection Rule",
+        "body": "The selected thing is marked with a Cabin Navy ring (2px inset on a ranking row, 1px inset plus navy border on a scenario button) over the selected tint (#e9eefb). Crimson is not used for selection; red belongs to status only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Machine Rule",
+        "body": "Overpass Mono is reserved for values produced by the data or the pipeline (IDs, ranks, scores, counts in tables, code). Human prose and labels are never mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that may be compared in a column or across runs gets `tabular-nums` (the `.tnum` utility).",
+        "section": "typography"
+      },
+      {
+        "name": "The Station Board Rule",
+        "body": "Panels never cast shadows; if something needs to feel lifted, it is a dialog.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every pipeline stage exactly its line hue from `@theme` (`--color-st-*`) and reuse it unchanged in the route strip, section ring and that stage's chips and meters.",
+      "Do pair every status colour (#1e7b4f, #8f5c00, #b42318) with a lucide icon and a written Indonesian label.",
+      "Do mark selection with a Cabin Navy ring over #e9eefb, and focus with the 2.5px Model Blue outline offset 2px.",
+      "Do set IDs, ranks, scores and chunk IDs in Overpass Mono with tabular numerals, and everything else in Overpass.",
+      "Do keep panels flat (1px #dcdfd6 border, 14px radius, no shadow) on the #f3f4ef ground.",
+      "Do show where a value came from with the four provenance glyphs and their legend.",
+      "Do mark LLM-written text with Sparkles and template text with FileText, and never use Sparkles as decoration.",
+      "Do run each stage section's 6px rail in its stage hue from its 30px ring to the next section.",
+      "Do turn off route-draw, station-in, pulse, shimmer and drawer slide under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't use a stage hue as decoration, a background wash, or for a stage it does not belong to.",
+      "Don't use red or crimson for selection or emphasis; red means \"perlu klarifikasi\" or an error only.",
+      "Don't reintroduce violet for Penjelasan; plum (#b03a7a) is the CVD-safe choice against model blue.",
+      "Don't add drop shadows or elevated cards; the only lifted surface is the chunk drawer dialog.",
+      "Don't put an uppercase label above a section headline or a hero value as a kicker; the Label style names fields and blocks inside a panel, and qualifiers like \"sintetis\" sit beside the value as a tag.",
+      "Don't put stage hues or status colours in the navy bar; it stays neutral (white, #b8c3d6, #22324f, #3b4d6e) apart from the Live Signal dot.",
+      "Don't let a number appear without a visible source: a chunk chip, a provenance glyph, or a table header that names it.",
+      "Don't use Telkom branding; the product is Audience Fit, a case-study prototype."
+    ]
+  }
+}

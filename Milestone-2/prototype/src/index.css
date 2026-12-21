@@ -1,0 +1,170 @@
+@import "@fontsource/overpass/400.css";
+@import "@fontsource/overpass/600.css";
+@import "@fontsource/overpass/700.css";
+@import "@fontsource/overpass/800.css";
+@import "@fontsource/overpass-mono/400.css";
+@import "@fontsource/overpass-mono/600.css";
+@import "tailwindcss";
+
+/* Titik tengah Overpass terlalu rapat ke kanan; pakai glyph sistem hanya untuk U+00B7. */
+@font-face {
+  font-family: "SepDot";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial");
+  unicode-range: U+00B7;
+}
+
+/* Dunia visual: peta jalur kereta (KRL/MRT). Setiap tahap pipeline memiliki satu warna jalur. */
+@theme {
+  --font-sans: "SepDot", "Overpass", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, monospace;
+
+  /* Satu ramp netral (diwarnai dari navy kabin). */
+  --color-paper: #ffffff;
+  --color-ground: #f3f4ef;
+  --color-rail: #e9ebe4;
+  --color-line-1: #dcdfd6;
+  --color-line-2: #c9cec4;
+  --color-ink: #15233b;
+  --color-ink-2: #34425a;
+  --color-ink-3: #4b576b;
+  --color-ink-4: #646e80;
+
+  /* Warna jalur per tahap (divalidasi CVD & kontras). */
+  --color-st-desc: #56627a;
+  --color-st-retr: #00957f;
+  --color-st-map: #b87700;
+  --color-st-model: #2f5fd0;
+  --color-st-expl: #b03a7a;
+
+  /* Versi gelap untuk teks di atas tint. */
+  --color-st-retr-ink: #00695a;
+  --color-st-map-ink: #7c5000;
+  --color-st-model-ink: #2349a8;
+  --color-st-expl-ink: #8a2b5f;
+
+  --color-st-retr-tint: #e3f4f0;
+  --color-st-map-tint: #fbf0d9;
+  --color-st-model-tint: #e6edfb;
+  --color-st-expl-tint: #f8e6ef;
+
+  /* Status (selalu bersama ikon + label). */
+  --color-ok: #1e7b4f;
+  --color-ok-tint: #e2f3e9;
+  --color-warn: #8f5c00;
+  --color-warn-tint: #fcf1d8;
+  --color-stop: #b42318;
+  --color-stop-tint: #fde8e6;
+
+  /* Pasangan divergen faktor model. */
+  --color-pos: #2f5fd0;
+  --color-neg: #b4532a;
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: #cfe0fb;
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-st-model);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  textarea {
+    caret-color: var(--color-st-model);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-2) transparent;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line-1);
+    border-radius: 14px;
+  }
+  .label-caps {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  .chip-id {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+}
+
+/* Gerak khas: jalur digambar dari kiri ke kanan saat hasil baru masuk. */
+@keyframes route-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes station-in {
+  from { transform: scale(0.72); }
+  to { transform: scale(1); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+.route-draw {
+  animation: route-draw 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.station-in {
+  animation: station-in 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-rail) 0, #f6f7f3 120px, var(--color-rail) 240px);
+  background-size: 800px 100%;
+  animation: shimmer 1.3s linear infinite;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-draw, .station-in, .pulse-dot, .skeleton {
+    animation: none !important;
+  }
+}
+
+dialog::backdrop {
+  background: rgba(21, 35, 59, 0.34);
+}
+dialog[open] {
+  animation: sheet-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes sheet-in {
+  from { transform: translateX(32px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation: none; }
+}
