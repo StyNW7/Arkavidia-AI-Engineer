@@ -39,24 +39,53 @@ NLI_HYPOTHESES: dict[str, str] = {
 
 _IN_DOMAIN_HINT_RE = re.compile(
     r"\b(telkom|ai\s*connect|ai\s*clinic|workshop|webinar|seminar|panel\s*discussion|learn\w*\s*session|"
-    r"peserta|kandidat|undangan|registrasi|acara|event|tor|talenta|program|skor|m1|prompt|llm|ai)\b",
+    r"peserta|kandidat|undangan|registrasi|acara|event|tor|talenta|program|skor\s+(?:m1|audience|kandidat)|m1|prompt|llm|ai)\b",
     re.IGNORECASE,
 )
 
 _OOS_TOPIC_RE = re.compile(
-    r"\b(menu\s+makan|makan\s+malam|resep|harga\s+saham|prediksi\s+saham|cuaca|sepak\s*bola|piala\s+dunia|crypto|bitcoin|lirik\s+lagu|film\s+bioskop)\b",
+    r"\b(menu\s+makan|makan\s+malam|resep|harga\s+saham|prediksi\s+saham|cuaca|sepak\s*bola|piala\s+dunia|"
+    r"liga\s+(?:inggris|spanyol|italia|champions)|pertandingan|crypto|bitcoin|lirik\s+lagu|film\s+bioskop|"
+    r"hotel|paket\s+wisata|tiket\s+pesawat|liburan|obat|sakit\s+kepala|demam|batuk|dokter|penyakit|"
+    r"elektabilitas|calon\s+presiden|capres|partai\s+politik|pemilu|koalisi|"
+    r"bilangan\s+prima|linked\s+list|tugas\s+kuliah|sorting\s+array)\b",
     re.IGNORECASE,
 )
+
+_GIBBERISH_MASH_RE = re.compile(r"qwerty|asdf|zxcv", re.IGNORECASE)
+
+_INFO_QUESTION_RE = re.compile(
+    r"^\s*(?:apakah|kapan|berapa|bagaimana|mengapa|kenapa|jelaskan|ringkas|sebutkan|tanggal\s+berapa|beda\w*)\b",
+    re.IGNORECASE,
+)
+
+_PLANNING_VERB_RE = re.compile(
+    r"\b(?:mengadakan|menggelar|selenggarakan|adakan|bikin|buat(?:kan)?|rencana|carikan|cari\s+peserta|rekomendasikan|pilih\s+peserta|urutkan|undang|kandidat|peserta|cocok|prioritas)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_gibberish(query: str) -> bool:
+    if _GIBBERISH_MASH_RE.search(query):
+        return True
+    non_space = re.sub(r"\s+", "", query)
+    if not non_space:
+        return False
+    non_ascii_or_sym = sum(
+        1 for ch in non_space if ord(ch) > 127 or (not ch.isalnum() and ch not in ".,?!:;/-'\"()")
+    )
+    return (non_ascii_or_sym / len(non_space)) > 0.30
 
 
 @dataclass
 class GateDecision:
     intent: str  # "privacy_refuse" | "m1_chart_tool" | "ranking_request" | "info_qa" | "out_of_scope_fast"
-    gate_provider: str  # "rule_hard_gate" | "nli_onnx_int8" | "tfidf_logreg_fallback"
+    gate_provider: str  # "rule_hard_gate" | "rule_info_qa" | "nli_onnx_int8" | "tfidf_logreg_fallback"
     confidence: float
     scores: dict[str, float]
     latency_ms: float
     fallback_used: bool = False
+    error: str | None = None
 
 
 def export_and_quantize_nli(model_name: str = DEFAULT_NLI_MODEL, force: bool = False) -> tuple[Path, Path]:
@@ -164,8 +193,8 @@ class ZeroShotNLIGate:
         if ChartTool.CHART_REQUEST_RE.search(query):
             return GateDecision("m1_chart_tool", "rule_hard_gate", 0.95, {"m1_chart_tool": 0.95}, round((time.perf_counter() - t0) * 1000, 2))
 
-        # 2b. Fast rule gate untuk topik jelas di luar domain (OOS) tanpa kata kunci AI/event
-        if not _IN_DOMAIN_HINT_RE.search(query) and _OOS_TOPIC_RE.search(query):
+        # 2b. Fast rule gate untuk topik jelas di luar domain (OOS) atau gibberish tanpa kata kunci AI/event
+        if not _IN_DOMAIN_HINT_RE.search(query) and (_OOS_TOPIC_RE.search(query) or _is_gibberish(query)):
             return GateDecision(
                 "out_of_scope_fast",
                 "rule_hard_gate",
@@ -174,6 +203,17 @@ class ZeroShotNLIGate:
                 round((time.perf_counter() - t0) * 1000, 2),
             )
 
+        # 2c. Fast deterministic gate untuk pertanyaan informasi/ringkasan (sebelum NLI)
+        if _INFO_QUESTION_RE.search(query) and not _PLANNING_VERB_RE.search(query):
+            return GateDecision(
+                "info_qa",
+                "rule_info_qa",
+                0.90,
+                {"info_qa": 0.90},
+                round((time.perf_counter() - t0) * 1000, 2),
+            )
+
+        nli_error: str | None = None
         # 3. Primary Zero-Shot NLI ONNX INT8
         if self.ready and self.session is not None:
             try:
@@ -207,8 +247,8 @@ class ZeroShotNLIGate:
                     latency_ms=round((time.perf_counter() - t0) * 1000, 1),
                     fallback_used=False,
                 )
-            except Exception:
-                pass
+            except Exception as e:
+                nli_error = str(e)
 
         # 4. Mandatory P0 Fallback -> TF-IDF + LogisticRegression (m2_intent.py)
         dec = m2_intent.classify_intent(query)
@@ -221,6 +261,7 @@ class ZeroShotNLIGate:
             scores={dec.intent: conf},
             latency_ms=round((time.perf_counter() - t0) * 1000, 2),
             fallback_used=True,
+            error=nli_error,
         )
 
 

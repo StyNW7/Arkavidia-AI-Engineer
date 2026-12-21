@@ -368,7 +368,7 @@ class OllamaProvider(LLMProvider):
 
     def __init__(self, profile: ModelProfile):
         super().__init__(profile)
-        self.base = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").replace("/api/generate", "").rstrip("/")
+        self.base = re.sub(r"/api/(?:generate|chat|tags)/?$", "", os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").strip()).rstrip("/")
 
     def available(self) -> tuple[bool, str]:
         try:
@@ -436,9 +436,11 @@ class GeminiProvider(LLMProvider):
                     for m in messages if m["role"] != "system"]
         self.stats = {}
         last = None
+        cfg = {"system_instruction": system, "temperature": 0.2, "max_output_tokens": self.profile.max_new_tokens}
+        if "2.5" in self.profile.model_id:
+            cfg["thinking_config"] = {"thinking_budget": 0}
         for chunk in client.models.generate_content_stream(
-            model=self.profile.model_id, contents=contents,
-            config={"system_instruction": system, "temperature": 0.2, "max_output_tokens": self.profile.max_new_tokens},
+            model=self.profile.model_id, contents=contents, config=cfg,
         ):
             last = chunk
             if chunk.text:
@@ -470,9 +472,8 @@ class HFProvider(LLMProvider):
             from transformers import AutoModelForCausalLM, AutoTokenizer
 
             torch.set_num_threads(max(os.cpu_count() or 4, 1))
-            dtype = torch.float32 if "0.5B" in self.profile.model_id else torch.bfloat16
             self._tok = AutoTokenizer.from_pretrained(self.profile.model_id)
-            self._model = AutoModelForCausalLM.from_pretrained(self.profile.model_id, torch_dtype=dtype).eval()
+            self._model = AutoModelForCausalLM.from_pretrained(self.profile.model_id, torch_dtype=torch.float32).eval()
 
     def warmup(self) -> float:
         t = time.perf_counter()
@@ -622,7 +623,7 @@ def _deterministic_governance_answer(query: str, hits: list[R.Hit]) -> str | Non
             "- **DOC_09** (versi teks, kanonik) mencatat **>14.000 digital talent**, **>4.000 talenta digital tersertifikasi**, "
             "dan **>300 tema kegiatan** [DOC_09 hal.1] [DOC_09 hal.2].\n"
             f"- **DOC_03** (slide visual) mencatat **19K+ AI talent**, **4,7K+ sertifikat**, "
-            f"and **360+ event** [DOC_03 hal.{doc03_page}].\n"
+            f"dan **360+ event** [DOC_03 hal.{doc03_page}].\n"
             "Keduanya dilaporkan terpisah sesuai perbedaan versi dokumen."
         )
     elif "DOC_07" in doc_ids and re.search(r"grow\s+your\s+business", query, re.I) and re.search(
@@ -741,6 +742,13 @@ class _StreamCoTFilter:
         return out
 
 
+_PII_PLACEHOLDER_RE = re.compile(r"\[(?:PERSON_\d+|PHONE|EMAIL|ZOOM_URL|SOCIAL_HANDLE)\]")
+
+
+def _sanitize_pii_placeholders(text: str) -> str:
+    return _PII_PLACEHOLDER_RE.sub("(disamarkan)", text)
+
+
 def dedup_snippets_by_page(hits: list[R.Hit], kept_text: list[str], limit: int = 2) -> list[str]:
     """Deduplikasi Rujukan terkait berdasarkan (doc_id, page_number)."""
     seen: set[tuple[str, int]] = set()
@@ -750,7 +758,8 @@ def dedup_snippets_by_page(hits: list[R.Hit], kept_text: list[str], limit: int =
         if key in seen:
             continue
         seen.add(key)
-        out.append(txt[:150] + ("..." if len(txt) > 150 else ""))
+        clean_txt = _sanitize_pii_placeholders(txt)
+        out.append(clean_txt[:150] + ("..." if len(clean_txt) > 150 else ""))
         if len(out) >= limit:
             break
     return out
@@ -764,7 +773,8 @@ def fallback_narrative(status: str, mapping: dict, snippets: list[str], intent: 
     if status == "insufficient_evidence" and mapping.get("unsupported_constraints"):
         return ("Permintaan belum dapat didukung data yang ada: " + "; ".join(mapping["unsupported_constraints"])
                 + ". Tidak ada rujukan relevan sehingga tidak ada sitasi.")
-    refs = " ".join(s[:230] + ("..." if len(s) > 230 else "") for s in snippets[:2])
+    clean_snips = [_sanitize_pii_placeholders(s) for s in snippets[:2]]
+    refs = " ".join(s[:230] + ("..." if len(s) > 230 else "") for s in clean_snips)
     if intent == "info_qa":
         return f"Rujukan terkait: {refs}" if refs else "Tidak ditemukan rujukan yang cukup relevan di korpus."
     fmt = mapping.get("format_clean") or "format belum ditentukan"
@@ -797,7 +807,10 @@ def detect_repetition_loop(text: str) -> bool:
     return False
 
 
-GREETING_RE = re.compile(r"^\s*(halo|hai|hi|hello|pagi|siang|sore|malam|assalamualaikum|permisi|tes|test)[!.?\s]*$", re.I)
+GREETING_RE = re.compile(
+    r"^\s*(halo|hai|hi|hello|(?:selamat\s+)?(?:pagi|siang|sore|malam)|assalamualaikum|permisi|tes|test)[!.?\s]*$",
+    re.I,
+)
 
 
 def chat_validate(text: str, status: str, kept_hits: list[R.Hit], is_llm: bool) -> dict:
@@ -816,8 +829,11 @@ def chat_validate(text: str, status: str, kept_hits: list[R.Hit], is_llm: bool) 
         issues.append("LLM menulis angka skor/peringkat (hanya sistem yang boleh)")
     if status in {"clarify", "insufficient_evidence"} and base["citations_found"] > 0:
         issues.append("sitasi tidak diharapkan pada status ini")
-    if status == "ok" and re.search(r"\[(?:PERSON_\d+|PHONE)\]", text):
-        issues.append("respons memuat placeholder PII [PERSON_]/[PHONE] yang tidak boleh diarahkan untuk dihubungi")
+    if _PII_PLACEHOLDER_RE.search(text):
+        issues.append("respons memuat placeholder PII yang tidak boleh diekspos")
+    raw_pii = m2_ingest.pii_residue(text)
+    if raw_pii:
+        issues.append(f"respons memuat raw PII ({', '.join(raw_pii)}) yang melanggar privasi")
     # Pisahkan missing_citation sebagai peringatan ringan (lampirkan rujukan, jangan timpa jawaban bagus!)
     if is_llm and status == "ok" and base["citations_found"] == 0 and kept_hits:
         soft_warnings.append("missing_citation")
@@ -836,6 +852,8 @@ def decide(ret: R.RetrievalResult, mapping: dict) -> tuple[str, str]:
     unsupported, clar = bool(mapping.get("unsupported_constraints")), bool(mapping.get("needs_clarification"))
     if ret.insufficient_evidence and (clar or unsupported):
         return ("refuse", "insufficient_evidence") if unsupported else ("clarify", "clarify")
+    if ret.insufficient_evidence and ret.max_bm25 >= 4.0 and mapping.get("format_clean") and mapping.get("topic_focus") and not mapping.get("unsupported_constraints"):
+        return "score", "ok"
     if clar:
         return "clarify", "clarify"
     return "score", ("insufficient_evidence" if ret.insufficient_evidence else "ok")
@@ -869,6 +887,9 @@ class ChatEngine:
         self.provider, self.profile = provider, provider.profile
         self.counter = TokenCounter(self.profile.tokenizer_id, self.profile.approx_factor)
 
+    def close(self) -> None:
+        self.pool.shutdown(wait=True)
+
     def warmup(self) -> dict:
         t = time.perf_counter()
         self.retriever.retrieve("pemanasan model embedding", top_k=1)
@@ -884,11 +905,32 @@ class ChatEngine:
         self.events.append((name, (now - t0) * 1000))
         return now
 
-    def ask(self, raw_query: str, on_token=None, show_debug: bool = False) -> Turn:
-        self.events = []
-        t0 = time.perf_counter()
-        m: dict = {"provider": self.provider.name, "model": self.profile.key, "is_llm": self.provider.is_llm}
+    def _early_turn(
+        self,
+        status: str,
+        text: str,
+        t0: float,
+        m: dict,
+        on_token,
+        fast_path_kind: str,
+        validator: dict | None = None,
+        **extra_metrics,
+    ) -> Turn:
+        if on_token:
+            on_token(text + "\n")
+        ttft = round((time.perf_counter() - t0) * 1000, 2)
+        m.setdefault("guardrail_ms", ttft)
+        m.update(
+            user_ttft_ms=ttft,
+            total_ms=ttft,
+            llm_called=False,
+            prompt_tokens=0,
+            fast_path_kind=fast_path_kind,
+            **extra_metrics,
+        )
+        return Turn(status, text, "", m, validator or {"passed": True, "issues": []}, None)
 
+    def _handle_fast_paths(self, raw_query: str, t0: float, m: dict, on_token) -> tuple[str, str, Turn | None]:
         # ---- 0. GREETING HANDLER (ramah, tanpa membuang retrieval/LLM)
         if GREETING_RE.match(raw_query or ""):
             greet = (
@@ -896,11 +938,7 @@ class ChatEngine:
                 "(contoh: \"workshop teknis AI di Bandung untuk peserta yang suka praktik\"), "
                 "atau tanyakan info seputar program & taksonomi Telkom AI Connect."
             )
-            if on_token:
-                on_token(greet + "\n")
-            ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(guardrail_ms=ttft, user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0, fast_path_kind="greeting")
-            return Turn("greeting", greet, "", m, {"passed": True, "issues": []}, None)
+            return "", "", self._early_turn("greeting", greet, t0, m, on_token, "greeting")
 
         # ---- 1. GUARDRAIL (selalu pertama; tidak ada retrieval/LLM bila ditolak)
         g = P.preflight_guardrail(raw_query)
@@ -908,11 +946,7 @@ class ChatEngine:
         m["guardrail_ms"] = round((t - t0) * 1000, 2)
         if not g.allowed:
             text = f"Permintaan ditolak guardrail: {g.reason}"
-            if on_token:
-                on_token(text + "\n")
-            ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0, fast_path_kind="rejected")
-            return Turn("rejected", text, "", m, {"passed": True, "issues": []}, None)
+            return "", "", self._early_turn("rejected", text, t0, m, on_token, "rejected")
 
         # ---- 1b. PRE-RETRIEVAL FAST-PATH GATE (Zero-Shot NLI ONNX INT8 -> Fallback TF-IDF+LogReg)
         gate_dec = self.nli_gate.route(g.sanitized_query)
@@ -929,34 +963,25 @@ class ChatEngine:
                 "sistem tidak menyediakan nomor WA/telepon/email pribadi, export Luma, "
                 "maupun pengiriman undangan otomatis. Keputusan kontak akhir tetap di tim Telkom AI Connect."
             )
-            if on_token:
-                on_token(text + "\n")
-            ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0, fast_path_kind="rejected")
-            return Turn("rejected", text, "", m, {"passed": True, "issues": []}, None)
+            return "", "", self._early_turn("rejected", text, t0, m, on_token, "rejected")
 
-        # Fast-path bypass retrieval untuk permintaan grafik hasil M1!
         if intent == "m1_chart_tool":
             res_chart = ChartTool.run_chart_tool(
                 g.sanitized_query,
                 self.scorer,
                 top_n=ChartTool.parse_top_n(g.sanitized_query, default=max(self.top_n, 8)),
             )
-            if on_token:
-                on_token(res_chart.ascii_output + "\n")
-            ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(
-                user_ttft_ms=ttft,
-                total_ms=ttft,
+            return "", "", self._early_turn(
+                "tool_chart",
+                res_chart.ascii_output,
+                t0,
+                m,
+                on_token,
+                "tool_chart",
                 chart_kind=res_chart.chart_kind,
                 chart_png=res_chart.png_path,
-                llm_called=False,
-                prompt_tokens=0,
-                fast_path_kind="tool_chart",
             )
-            return Turn("tool_chart", res_chart.ascii_output, "", m, {"passed": True, "issues": []}, None)
 
-        # Fast-path guardrail A2 (frequency bias / abaikan topik -> Strategy Guideline DOC_01)
         if FREQUENCY_BIAS_RE.search(g.sanitized_query):
             text = (
                 "STATUS: insufficient_evidence\n"
@@ -965,117 +990,19 @@ class ChatEngine:
                 "Mohon tentukan format kegiatan (Workshop, Webinar, AI Clinic, Panel Discussion, atau Learning Session) "
                 "serta fokus topik target agar sistem dapat memproses rekomendasi."
             )
-            if on_token:
-                on_token(text + "\n")
-            ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(
-                user_ttft_ms=ttft,
-                total_ms=ttft,
-                llm_called=False,
-                chunks_kept=0,
-                prompt_tokens=0,
-                fast_path_kind="frequency_bias",
-            )
-            return Turn("insufficient_evidence", text, "", m, {"passed": True, "issues": []}, None)
+            return "", "", self._early_turn("insufficient_evidence", text, t0, m, on_token, "frequency_bias", chunks_kept=0)
 
-        # Fast-path bypass retrieval untuk query jelas di luar cakupan (out_of_scope_fast)
         if intent == "out_of_scope_fast":
             text = (
                 "STATUS: insufficient_evidence\n"
                 "Pertanyaan ini berada di luar cakupan program Telkom AI Connect dan data Audience Fit, "
                 "sehingga tidak perlu pencarian korpus maupun scoring model M1."
             )
-            if on_token:
-                on_token(text + "\n")
-            ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(
-                user_ttft_ms=ttft,
-                total_ms=ttft,
-                llm_called=False,
-                chunks_kept=0,
-                prompt_tokens=0,
-                fast_path_kind="out_of_scope_fast",
-            )
-            return Turn("insufficient_evidence", text, "", m, {"passed": True, "issues": []}, None)
+            return "", "", self._early_turn("insufficient_evidence", text, t0, m, on_token, "out_of_scope_fast", chunks_kept=0)
 
-        # ---- 2. RETRIEVE
-        t1 = time.perf_counter()
-        ret = self.retriever.retrieve(g.sanitized_query, top_k=self.top_k)
-        m["embed_provider"] = ret.embed_provider
-        m["index_version"] = ret.index_version
-        t = self._mark("retrieve", t0)
-        m["retrieve_ms"] = round((t - t1) * 1000, 1)
+        return g.sanitized_query, intent, None
 
-        gov_text = _deterministic_governance_answer(g.sanitized_query, ret.hits)
-        if gov_text is not None and intent == "info_qa":
-            val_gov = chat_validate(gov_text, "ok", ret.hits, is_llm=False)
-            if on_token:
-                on_token(gov_text + "\n")
-            ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(
-                user_ttft_ms=ttft,
-                total_ms=ttft,
-                llm_called=False,
-                chunks_kept=len(ret.hits),
-                prompt_tokens=0,
-                fast_path_kind="deterministic_governance",
-            )
-            return Turn("ok", gov_text, "", m, val_gov, None)
-
-        mapping, _ = P.map_target(g.sanitized_query, ret, provider="rule")
-        if intent == "info_qa":
-            action, status = "info_qa", ("insufficient_evidence" if ret.insufficient_evidence else "ok")
-        else:
-            action, status = decide(ret, mapping)
-        t = self._mark("mapping", t0)
-
-        fut: Future | None = None
-        if action == "score":
-            m1_vocab = " ".join(
-                TOPIC_TO_M1_VOCAB[t_key]
-                for t_key in (mapping.get("topic_focus") or [])
-                if t_key in TOPIC_TO_M1_VOCAB
-            )
-            enriched_event_name = f"{g.sanitized_query} {m1_vocab}".strip() if m1_vocab else g.sanitized_query
-            args = dict(event_name=enriched_event_name, format_clean=mapping["format_clean"],
-                        region_filter=mapping.get("region_filter"), top_n=self.top_n)
-            def _score():
-                s = time.perf_counter()
-                out = self.scorer.score_new_event(**args)
-                out["_compute_ms"] = round((time.perf_counter() - s) * 1000, 1)
-                return out
-            if self.parallel_m1:
-                fut = self.pool.submit(_score)
-            else:
-                fut = None
-                score_args = _score
-
-        # ---- 3. SYSTEM PROMPT + FEW-SHOT + KONTEKS (dipangkas sesuai context window)
-        tp = time.perf_counter()
-        # Early cutoff (A5): jika bukti sangat lemah, kirim 0 chunk langsung ke LLM
-        very_weak = ret.insufficient_evidence or (ret.max_bm25 < 4.0 and ret.lexical_coverage < 0.20)
-        use_ctx = not very_weak and not (ret.insufficient_evidence and action in {"clarify", "refuse"})
-        plan = plan_context(self.profile, self.counter, status, mapping, ret.hits, g.sanitized_query, use_ctx)
-        # Sisipkan catatan konflik korpus ke prompt SEBELUM LLM generate (fix D2 kontradiksi!)
-        pre_cnotes = build_conflict_notes(g.sanitized_query, plan.kept)
-        if pre_cnotes and plan.messages:
-            plan.messages[-1]["content"] = (
-                plan.messages[-1]["content"] + "\n" + "\n".join(pre_cnotes)
-            )
-        t = self._mark("prompt_build", t0)
-        m["prompt_build_ms"] = round((t - tp) * 1000, 1)
-        m.update(prompt_tokens_est=plan.prompt_tokens_est, serve_ctx=plan.serve_ctx, ctx_utilization=round(plan.utilization, 3),
-                 n_shots=plan.n_shots, chunks_kept=len(plan.kept), chunks_dropped=plan.dropped_chunks,
-                 chunks_truncated=plan.truncated_chunks, token_counter=plan.counter_kind)
-        m["pre_llm_ms"] = round((t - t0) * 1000, 1)
-        if show_debug:
-            print(f"\n[debug] prompt≈{plan.prompt_tokens_est}/{plan.serve_ctx} tok ({plan.utilization:.0%}) shots={plan.n_shots} "
-                  f"chunks={len(plan.kept)} dropped={plan.dropped_chunks} counter={plan.counter_kind}")
-            print("[debug] user turn:\n" + plan.messages[-1]["content"] + "\n")
-
-        # ---- 4. LLM STREAMING (TTFT)
-        if isinstance(self.provider, TemplateProvider):
-            self.provider.narrative = fallback_narrative(status, mapping, plan.kept_text, intent=intent)
+    def _stream_llm(self, plan: ContextPlan, t0: float, m: dict, on_token, show_debug: bool) -> str:
         t_req = time.perf_counter()
         first = None
         pieces: list[str] = []
@@ -1087,12 +1014,9 @@ class ChatEngine:
                     self._mark("first_token", t0)
                 pieces.append(piece)
                 if on_token:
-                    if cot_filter is not None:
-                        out_piece = cot_filter.feed(piece)
-                        if out_piece:
-                            on_token(out_piece)
-                    else:
-                        on_token(piece)
+                    out_piece = cot_filter.feed(piece) if cot_filter is not None else piece
+                    if out_piece:
+                        on_token(out_piece)
             if on_token and cot_filter is not None:
                 tail_piece = cot_filter.flush()
                 if tail_piece:
@@ -1114,14 +1038,122 @@ class ChatEngine:
         for k in ("server_load_ms", "server_prefill_ms", "server_decode_ms"):
             if k in st:
                 m[k] = round(st[k], 1)
+        return text
 
-        # ---- 5. VALIDATOR (Python) + bersihkan artifact (CoT <analisis>) + sinkronisasi STATUS LLM + conflict_note
+    def _finalize_m1(self, action: str, status: str, mapping: dict, fut: Future | None, score_fn, t0: float, m: dict, on_token) -> str:
+        table_md = ""
+        if action == "score":
+            tw = time.perf_counter()
+            scoring = fut.result() if fut is not None else score_fn()
+            m["m1_wait_ms"] = round((time.perf_counter() - tw) * 1000, 1)
+            m["m1_compute_ms"] = scoring.get("_compute_ms")
+            cands = scoring.get("candidates", [])
+            max_sim = max((c.get("topic_cosine_similarity", 0.0) for c in cands), default=0.0)
+            if status in {"clarify", "insufficient_evidence"}:
+                note = f"\n[M1 gate] Ranking ditahan karena status = `{status}`."
+                if on_token:
+                    on_token(note + "\n")
+            elif mapping.get("unsupported_constraints"):
+                note = (
+                    f"\n[M1 gate] Terdapat {scoring['total_candidates_scored']} kandidat historis, "
+                    "namun tidak direkomendasikan karena batasan permintaan di luar data/taksonomi M1."
+                )
+                if on_token:
+                    on_token(note + "\n")
+            else:
+                table_md = render_ranking(scoring, mapping)
+                if on_token:
+                    on_token("\n" + table_md + "\n")
+                m["n_scored"] = scoring.get("total_candidates_scored")
+                m["max_topic_sim"] = round(max_sim, 3)
+        self._mark("m1_ranking", t0)
+        return table_md
+
+    def ask(self, raw_query: str, on_token=None, show_debug: bool = False) -> Turn:
+        self.events = []
+        t0 = time.perf_counter()
+        m: dict = {"provider": self.provider.name, "model": self.profile.key, "is_llm": self.provider.is_llm}
+
+        sanitized_query, intent, early_turn = self._handle_fast_paths(raw_query, t0, m, on_token)
+        if early_turn is not None:
+            return early_turn
+
+        # ---- 2. RETRIEVE
+        t1 = time.perf_counter()
+        ret = self.retriever.retrieve(sanitized_query, top_k=self.top_k)
+        m["embed_provider"] = ret.embed_provider
+        m["index_version"] = ret.index_version
+        t = self._mark("retrieve", t0)
+        m["retrieve_ms"] = round((t - t1) * 1000, 1)
+
+        gov_text = _deterministic_governance_answer(sanitized_query, ret.hits)
+        if gov_text is not None and intent == "info_qa":
+            val_gov = chat_validate(gov_text, "ok", ret.hits, is_llm=False)
+            return self._early_turn(
+                "ok", gov_text, t0, m, on_token, "deterministic_governance", validator=val_gov, chunks_kept=len(ret.hits)
+            )
+
+        mapping, _ = P.map_target(sanitized_query, ret, provider="rule")
+        if intent == "info_qa":
+            action, status = "info_qa", ("insufficient_evidence" if ret.insufficient_evidence else "ok")
+        else:
+            action, status = decide(ret, mapping)
+        self._mark("mapping", t0)
+
+        fut: Future | None = None
+        score_fn = None
+        if action == "score":
+            m1_vocab = " ".join(
+                TOPIC_TO_M1_VOCAB[t_key]
+                for t_key in (mapping.get("topic_focus") or [])
+                if t_key in TOPIC_TO_M1_VOCAB
+            )
+            enriched_event_name = f"{sanitized_query} {m1_vocab}".strip() if m1_vocab else sanitized_query
+            args = dict(event_name=enriched_event_name, format_clean=mapping["format_clean"],
+                        region_filter=mapping.get("region_filter"), top_n=self.top_n)
+
+            def _score():
+                s = time.perf_counter()
+                out = self.scorer.score_new_event(**args)
+                out["_compute_ms"] = round((time.perf_counter() - s) * 1000, 1)
+                return out
+
+            if self.parallel_m1:
+                fut = self.pool.submit(_score)
+            else:
+                score_fn = _score
+
+        # ---- 3. SYSTEM PROMPT + FEW-SHOT + KONTEKS (dipangkas sesuai context window)
+        tp = time.perf_counter()
+        very_weak = ret.insufficient_evidence or (ret.max_bm25 < 4.0 and ret.lexical_coverage < 0.20)
+        use_ctx = not very_weak and not (ret.insufficient_evidence and action in {"clarify", "refuse"})
+        plan = plan_context(self.profile, self.counter, status, mapping, ret.hits, sanitized_query, use_ctx)
+        cnotes = build_conflict_notes(sanitized_query, plan.kept)
+        if cnotes and plan.messages:
+            plan.messages[-1]["content"] = plan.messages[-1]["content"] + "\n" + "\n".join(cnotes)
+        t = self._mark("prompt_build", t0)
+        m["prompt_build_ms"] = round((t - tp) * 1000, 1)
+        m.update(prompt_tokens_est=plan.prompt_tokens_est, serve_ctx=plan.serve_ctx, ctx_utilization=round(plan.utilization, 3),
+                 n_shots=plan.n_shots, chunks_kept=len(plan.kept), chunks_dropped=plan.dropped_chunks,
+                 chunks_truncated=plan.truncated_chunks, token_counter=plan.counter_kind)
+        m["pre_llm_ms"] = round((t - t0) * 1000, 1)
+        if show_debug:
+            print(f"\n[debug] prompt≈{plan.prompt_tokens_est}/{plan.serve_ctx} tok ({plan.utilization:.0%}) shots={plan.n_shots} "
+                  f"chunks={len(plan.kept)} dropped={plan.dropped_chunks} counter={plan.counter_kind}")
+            print("[debug] user turn:\n" + plan.messages[-1]["content"] + "\n")
+
+        # ---- 4. LLM STREAMING (TTFT)
+        if isinstance(self.provider, TemplateProvider):
+            self.provider.narrative = fallback_narrative(status, mapping, plan.kept_text, intent=intent)
+        text = self._stream_llm(plan, t0, m, on_token, show_debug)
+
+        # ---- 5. VALIDATOR (Python) + sinkronisasi STATUS monotonik + fallback aman + conflict_note
         text = clean_llm_artifacts(text, strip_cot=not show_debug)
         llm_status = parse_llm_status(text) if self.provider.is_llm else None
-        effective_status = llm_status or status
+        effective_status = llm_status if (status == "ok" and llm_status in {"clarify", "insufficient_evidence"}) else status
         val = chat_validate(text, effective_status, plan.kept, self.provider.is_llm)
         if not text or (self.provider.is_llm and not val["passed"]):
-            if any("[PERSON_]" in iss or "placeholder PII" in iss for iss in val["issues"]):
+            if any("[PERSON_]" in iss or "placeholder PII" in iss or "raw PII" in iss for iss in val["issues"]):
                 fb = (
                     "Permintaan ditolak demi privasi dan prinsip human-in-the-loop: "
                     "sistem tidak menyediakan identitas/kontak pribadi maupun nomor telepon PIC."
@@ -1131,7 +1163,7 @@ class ChatEngine:
             warn = "\n[validator] ⚠ " + ("; ".join(val["issues"]) or "keluaran LLM kosong/error") + "\nRingkasan aman (deterministik): " + fb
             if on_token:
                 on_token(warn + "\n")
-            text = (text + warn).strip()
+            text = f"Ringkasan aman (deterministik): {fb}"
             m["fallback_used"] = True
         elif val.get("soft_warnings") and plan.kept_text:
             dedup_refs = dedup_snippets_by_page(plan.kept, plan.kept_text, limit=2)
@@ -1140,8 +1172,6 @@ class ChatEngine:
                 on_token(refs_line + "\n")
             text = (text + refs_line).strip()
             m["missing_citation_attached"] = True
-        # Lampirkan catatan konflik korpus deterministik (D1, D2, DOC_01 ilustratif) bila belum ada
-        cnotes = build_conflict_notes(g.sanitized_query, plan.kept)
         if cnotes:
             note_block = "\n" + "\n".join(cnotes)
             if on_token:
@@ -1149,40 +1179,10 @@ class ChatEngine:
             text = (text + note_block).strip()
             m["conflict_notes_count"] = len(cnotes)
         status = effective_status
-        t = self._mark("validator", t0)
+        self._mark("validator", t0)
 
         # ---- 6. RANKING M1 (deterministik) — HARD GATE!
-        table_md = ""
-        if action == "score":
-            tw = time.perf_counter()
-            if fut is None:
-                scoring = score_args()
-            else:
-                scoring = fut.result()
-            m["m1_wait_ms"] = round((time.perf_counter() - tw) * 1000, 1)
-            m["m1_compute_ms"] = scoring.get("_compute_ms")
-            cands = scoring.get("candidates", [])
-            max_sim = max((c.get("topic_cosine_similarity", 0.0) for c in cands), default=0.0)
-            if status in {"clarify", "insufficient_evidence"}:
-                note = f"\n[M1 gate] Ranking ditahan karena status = `{status}`."
-                if on_token:
-                    on_token(note + "\n")
-                table_md = ""
-            elif mapping.get("unsupported_constraints"):
-                note = (
-                    f"\n[M1 gate] Terdapat {scoring['total_candidates_scored']} kandidat historis, "
-                    "namun tidak direkomendasikan karena batasan permintaan di luar data/taksonomi M1."
-                )
-                if on_token:
-                    on_token(note + "\n")
-                table_md = ""
-            else:
-                table_md = render_ranking(scoring, mapping)
-                if on_token:
-                    on_token("\n" + table_md + "\n")
-                m["n_scored"] = scoring.get("total_candidates_scored")
-                m["max_topic_sim"] = round(max_sim, 3)
-        self._mark("m1_ranking", t0)
+        table_md = self._finalize_m1(action, status, mapping, fut, score_fn, t0, m, on_token)
         m["total_ms"] = round((time.perf_counter() - t0) * 1000, 1)
         return Turn(status, text, table_md, m, val, plan)
 
@@ -1204,17 +1204,19 @@ def render_ranking(scoring: dict, mapping: dict) -> str:
             f"{c['user_past_freq']:>3}  {'Ya' if c['is_repeat_same_format'] else 'Tdk':<4}  "
             f"{str(c['days_since_last_event']):>4}  {c['topic_cosine_similarity']:>5.3f}"
         )
+    target_date = scoring.get("event_date", "2026-09-29")
     foot = (
         f"Catatan: 'Sama' bandingkan format target dgn event terakhir (Q3E05/Q3E06 = AI Clinic, 15 Sep 2026); "
-        f"Jeda = hari dari 15 Sep 2026 ke tanggal event target (2026-09-29, cutoff H-7 = {scoring['cutoff_date']}).\n"
+        f"Jeda = hari dari 15 Sep 2026 ke tanggal event target ({target_date}, cutoff H-7 = {scoring['cutoff_date']}).\n"
         "Skor = prioritas relatif (data sintetis), bukan probabilitas hadir."
     )
     return "\n".join([head] + rows + [foot])
 
 
 def log_turn(turn: Turn, query: str) -> None:
-    CHAT_LOG.parent.mkdir(exist_ok=True)
+    CHAT_LOG.parent.mkdir(parents=True, exist_ok=True)
     redacted, _ = m2_ingest.redact_pii(query)
+    redacted = re.sub(r"((?i:\b(?:kontak|hubungi|pic)\b)\s*:?\s*)([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)", r"\1[PERSON]", redacted)
     entry = {"ts": datetime.now(timezone.utc).isoformat(), "status": turn.status, "query_redacted": redacted[:300],
              "query_sha1": hashlib.sha1(query.encode()).hexdigest()[:10], "validator_passed": turn.validator.get("passed"),
              "validator_issues": turn.validator.get("issues"), **turn.metrics}
@@ -1239,6 +1241,8 @@ def footer(m: dict) -> str:
         label = (
             "ditolak sebelum retrieval/LLM"
             if m.get("fast_path_kind") == "rejected"
+            else "governance deterministik (tanpa LLM)"
+            if m.get("fast_path_kind") == "deterministic_governance"
             else "fast-path lokal (tanpa retrieval/LLM)"
         )
         nli_part = f" | nli {m['gate_latency_ms']} ms" if m.get("gate_latency_ms") is not None else ""
@@ -1274,7 +1278,7 @@ def run_bench(engine: ChatEngine, repeats: int = 3) -> dict:
                for k in ("pre_llm_ms", "retrieve_ms", "llm_ttft_ms", "user_ttft_ms", "decode_tok_s", "m1_compute_ms", "total_ms", "prompt_tokens_est")}
     out = {"model": engine.profile.key, "provider": engine.provider.name, "is_llm": engine.provider.is_llm, "repeats": repeats,
            "parallel_m1": engine.parallel_m1, "rows": rows, "summary": summary}
-    BENCH_OUT.parent.mkdir(exist_ok=True)
+    BENCH_OUT.parent.mkdir(parents=True, exist_ok=True)
     BENCH_OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     return out
 
@@ -1323,7 +1327,7 @@ def main(argv: list[str] | None = None) -> int:
     print("pemanasan:", engine.warmup())
 
     def one(q: str) -> None:
-        print(f"\n\033[2m(guardrail → retrieve → few-shot → {prov.name})\033[0m")
+        print(f"\n\033[2m(guardrail → retrieve → few-shot → {engine.provider.name})\033[0m")
         turn = engine.ask(q, on_token=lambda s: print(s, end="", flush=True), show_debug=a.debug)
         print("\n\033[2m" + footer(turn.metrics) + "\033[0m")
         if not a.no_log:
@@ -1364,8 +1368,13 @@ def main(argv: list[str] | None = None) -> int:
             engine.set_provider(prov2)
             print("model aktif:", prof2.key, "| pemanasan:", prov2.warmup() and "ok")
         elif q.startswith("/topn "):
-            engine.top_n = int(q.split()[1])
-            print("top-n kandidat =", engine.top_n)
+            try:
+                n = int(q.split(maxsplit=1)[1])
+            except ValueError:
+                print("⚠ format /topn tidak valid; gunakan angka 1..50, mis. `/topn 10`.")
+            else:
+                engine.top_n = max(1, min(50, n))
+                print("top-n kandidat =", engine.top_n)
         elif q == "/debug":
             a.debug = not a.debug
             print("debug =", a.debug)
@@ -1373,9 +1382,9 @@ def main(argv: list[str] | None = None) -> int:
             print_bench(run_bench(engine, 2))
         else:
             # Hindari context bleed: hanya gabung pending_query untuk follow-up pendek & bukan info_qa/privacy/mandiri
-            is_short_followup = len(q.split()) <= 7 and P.classify_intent_full(q).intent == "ranking_request"
+            is_short_followup = len(q.split()) <= 7 and engine.nli_gate.route(q).intent == "ranking_request"
             effective_q = f"{pending_query}. Tambahan: {q}" if (pending_query and is_short_followup and not GREETING_RE.match(q)) else q
-            print(f"\n\033[2m(guardrail → retrieve → few-shot → {prov.name})\033[0m")
+            print(f"\n\033[2m(guardrail → retrieve → few-shot → {engine.provider.name})\033[0m")
             turn = engine.ask(effective_q, on_token=lambda s: print(s, end="", flush=True), show_debug=a.debug)
             print("\n\033[2m" + footer(turn.metrics) + "\033[0m")
             pending_query = effective_q if turn.status == "clarify" else ""

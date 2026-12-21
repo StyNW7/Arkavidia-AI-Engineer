@@ -135,7 +135,9 @@ def parse_person(value: str) -> dict | None:
         else:  # tanpa peran -> kemungkinan organisasi / nama panggung: jangan redact, antre review
             return {"name": v, "role": "", "ambiguous": True}
     toks = name.split()
-    if not (1 <= len(toks) <= 5) or not all(NAME_TOKEN_RE.match(t) for t in toks):
+    if len(toks) == 1 and NAME_TOKEN_RE.match(toks[0]):
+        return {"name": name, "role": role, "ambiguous": True}
+    if not (2 <= len(toks) <= 5) or not all(NAME_TOKEN_RE.match(t) for t in toks):
         return None
     return {"name": name, "role": role, "ambiguous": False}
 
@@ -193,6 +195,7 @@ class PersonRegistry:
 
     def __init__(self) -> None:
         self.names: dict[str, str] = {}  # nama_normal -> [PERSON_nn]
+        self._compiled: list[tuple[re.Pattern, str]] | None = None
 
     @staticmethod
     def _key(n: str) -> str:
@@ -205,16 +208,28 @@ class PersonRegistry:
         for other, pid in self.names.items():
             if difflib.SequenceMatcher(None, k, other).ratio() >= 0.92:
                 self.names[k] = pid
+                self._compiled = None
                 return pid
         pid = f"[PERSON_{len(set(self.names.values())) + 1:02d}]"
         self.names[k] = pid
+        self._compiled = None
         return pid
+
+    def _patterns(self) -> list[tuple[re.Pattern, str]]:
+        if self._compiled is None:
+            self._compiled = [
+                (
+                    re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, key.split())) + r"(?!\w)", re.I),
+                    self.names[key],
+                )
+                for key in sorted(self.names, key=len, reverse=True)
+            ]
+        return self._compiled
 
     def apply(self, text: str) -> tuple[str, int]:
         n = 0
-        for key in sorted(self.names, key=len, reverse=True):
-            pat = re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, key.split())) + r"(?!\w)", re.I)
-            text, c = pat.subn(self.names[key], text)
+        for pat, pid in self._patterns():
+            text, c = pat.subn(pid, text)
             n += c
         return text, n
 
@@ -514,7 +529,6 @@ def extract_events(doc_id: str, lines: list[tuple[int, str]]) -> list[dict]:
         m = DATE_RE.search(ln)
         if not m:
             continue
-        back = i
         title_parts: list[str] = []
         label_style = re.match(r"^Tanggal\s*:", ln) is not None
         if label_style and last_heading is not None:
@@ -796,7 +810,7 @@ def load_vlm_slides(cache: Path = VLM_CACHE, pdf_path: Path | None = None, force
         d = json.loads(r.text)
         d.update(page=i, provenance={"method": "gemini_vlm", "model": os.environ.get("VLM_MODEL", "gemini-2.5-flash")})
         slides.append(d)
-    cache.parent.mkdir(exist_ok=True)
+    cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps({"slides": slides}, ensure_ascii=False, indent=2), encoding="utf-8")
     return slides
 
@@ -904,7 +918,6 @@ def run(out_dir: Path = OUT_DIR, write: bool = True, use_m1_link: bool = True) -
 
     # --- pass 1: kumpulkan nama orang lintas dokumen -> registry pseudonim konsisten
     texts = [(d.meta["doc_id"], ln.page, ln.text) for d in parsed.values() for ln in d.lines]
-    texts = [(i, p, t) for (i, p, t) in texts]
     by_page: dict[tuple[str, int], list[str]] = defaultdict(list)
     for i, p, t in texts:
         by_page[(i, p)].append(t)
@@ -1080,7 +1093,7 @@ def build_manifest(chunks: list[dict], audit: list[dict], conflicts: list[dict])
 
 
 def write_outputs(res: dict, out_dir: Path) -> None:
-    out_dir.mkdir(exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     with (out_dir / "corpus_chunks.jsonl").open("w", encoding="utf-8") as f:
         for c in res["chunks"]:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")

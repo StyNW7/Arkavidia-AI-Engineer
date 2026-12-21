@@ -16,8 +16,6 @@ import joblib
 import numpy as np
 import pandas as pd
 
-warnings.filterwarnings("ignore")
-
 ROOT = Path(__file__).resolve().parent.parent
 M1_ROOT = ROOT.parent / "path-project-Milestone1"
 M1_SRC = M1_ROOT / "src"
@@ -64,7 +62,9 @@ def export_m1_metadata(out_path: Path = META_OUT) -> dict[str, Any]:
         sys.path.insert(0, str(M1_SRC))
     import pipeline_utils as pu
 
-    bundle = joblib.load(M1_BUNDLE)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        bundle = joblib.load(M1_BUNDLE)
     events_raw, regs_raw = pu.load_excel_dataset(M1_DATA)
     events, regs = pu.clean_events_and_regs(events_raw, regs_raw)
 
@@ -81,14 +81,9 @@ def export_m1_metadata(out_path: Path = META_OUT) -> dict[str, Any]:
     merged = q3_fe[["event_id", "user_id", "pred"]].merge(ref[["event_id", "user_id", "score_prod"]], on=["event_id", "user_id"])
     max_diff = float(np.abs(merged["pred"] - merged["score_prod"]).max())
 
-    static_charts: dict[str, dict[str, Any]] = {}
-    for key, info in STATIC_CHART_CATALOG.items():
-        p = M1_ARTIFACTS / info["file"]
-        static_charts[key] = {
-            **info,
-            "path": str(p),
-            "exists": p.exists(),
-        }
+    static_charts: dict[str, dict[str, Any]] = {
+        key: dict(info) for key, info in STATIC_CHART_CATALOG.items()
+    }
 
     meta: dict[str, Any] = {
         "model_id": f"C_Pruned_6TPP_5seed_CatBoost ({M1_BUNDLE.name})",
@@ -126,12 +121,21 @@ def export_m1_metadata(out_path: Path = META_OUT) -> dict[str, Any]:
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    return _resolve_static_charts(meta)
+
+
+def _resolve_static_charts(meta: dict[str, Any]) -> dict[str, Any]:
+    for info in meta.get("static_charts", {}).values():
+        if "file" in info:
+            p = M1_ARTIFACTS / info["file"]
+            info["path"] = str(p)
+            info["exists"] = p.exists()
     return meta
 
 
 def load_m1_metadata(path: Path = META_OUT) -> dict[str, Any]:
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        return _resolve_static_charts(json.loads(path.read_text(encoding="utf-8")))
     return export_m1_metadata(path)
 
 

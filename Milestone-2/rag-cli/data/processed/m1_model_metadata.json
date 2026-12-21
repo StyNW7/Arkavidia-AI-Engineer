@@ -93,30 +93,22 @@
     "shap": {
       "file": "catboost_feature_importance_shap.png",
       "title": "Feature Importance (SHAP) — Model M1 C_Pruned_6TPP",
-      "description": "Kontribusi fitur utama model CatBoost 5-seed terhadap skor Audience Fit.",
-      "path": "C:\\Users\\Public\\LocalProjects\\Arkavidia\\academya\\AI Engineering\\path-project-Milestone1\\artifacts\\catboost_feature_importance_shap.png",
-      "exists": true
+      "description": "Kontribusi fitur utama model CatBoost 5-seed terhadap skor Audience Fit."
     },
     "correlation": {
       "file": "feature_correlation_heatmap.png",
       "title": "Feature Correlation Heatmap — Panel Pra-Event M1",
-      "description": "Korelasi antar 29 fitur numerik panel pra-event (cutoff H-7).",
-      "path": "C:\\Users\\Public\\LocalProjects\\Arkavidia\\academya\\AI Engineering\\path-project-Milestone1\\artifacts\\feature_correlation_heatmap.png",
-      "exists": true
+      "description": "Korelasi antar 29 fitur numerik panel pra-event (cutoff H-7)."
     },
     "scatter_k35": {
       "file": "scatter_raw_vs_classification_k35.png",
       "title": "Scatter Skor vs Klasifikasi (Kuota K=35)",
-      "description": "Perbandingan skor probabilitas mentah vs cut-off kuota undangan K=35.",
-      "path": "C:\\Users\\Public\\LocalProjects\\Arkavidia\\academya\\AI Engineering\\path-project-Milestone1\\artifacts\\scatter_raw_vs_classification_k35.png",
-      "exists": true
+      "description": "Perbandingan skor probabilitas mentah vs cut-off kuota undangan K=35."
     },
     "scatter_raw": {
       "file": "scatter_raw_vs_classification.png",
       "title": "Scatter Skor Mentah vs Klasifikasi",
-      "description": "Distribusi skor Audience Fit terhadap label registrasi aktual Q3 2026.",
-      "path": "C:\\Users\\Public\\LocalProjects\\Arkavidia\\academya\\AI Engineering\\path-project-Milestone1\\artifacts\\scatter_raw_vs_classification.png",
-      "exists": true
+      "description": "Distribusi skor Audience Fit terhadap label registrasi aktual Q3 2026."
     }
   }
 }

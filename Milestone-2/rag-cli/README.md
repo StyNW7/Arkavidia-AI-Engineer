@@ -62,7 +62,7 @@
 Tim penyelenggara **Telkom AI Connect** membutuhkan prioritas undangan personal (Luma) yang relevan ketika kuota terbatas. **Milestone 1** membangun model deterministik `C_Pruned_6TPP` (5-seed `CatBoostClassifier`, cutoff `H-7`). **Milestone 2** menambahkan lapisan **Retrieval-Augmented Generation (RAG)** sehingga penyelenggara cukup menulis target kegiatan dalam bahasa sehari-hari, lalu sistem:
 
 1. Menjalankan **Input Guardrail & Privacy/HITL Gate** sebelum menyentuh retrieval maupun LLM.
-2. Melakukan **Hybrid Retrieval** (`BM25Okapi` + `FAISS IndexFlatIP` `intfloat/multilingual-e5-small` + `RRF k=60`) atas **350 chunk** bersih dari 10 PDF resmi Telkom AI Connect (`0` kebocoran PII).
+2. Melakukan **Hybrid Retrieval** (`BM25Okapi` + `FAISS IndexFlatIP` `intfloat/multilingual-e5-small` + `RRF k=60`) atas **346 chunk** bersih dari 10 PDF resmi Telkom AI Connect (`0` kebocoran PII).
 3. Memetakan target ke kontrak fitur Milestone 1 dan memisahkan `ranking_request` vs `info_qa` vs `clarify` vs `insufficient_evidence`.
 4. Menjalankan **Scoring Model M1 deterministik** secara paralel (`~0.65 s`, **`MAX ABS DIFF = 0.0`** pada 1.441/1.441 baris holdout `Q3 2026`).
 5. Menyusun penjelasan ringkas dengan **negation-aware citation validator** (`doc_id` + `page_number`) dan **hard gate** yang menahan tabel M1 bila bukti tidak memadai atau pertanyaan bersifat non-ranking.
@@ -74,7 +74,7 @@ Tim penyelenggara **Telkom AI Connect** membutuhkan prioritas undangan personal 
 ```mermaid
 flowchart LR
     subgraph OFFLINE["Offline Plane (src/m2_ingest.py)"]
-        PDF["10 PDF Korpus<br/>(9 teks/tabel + 1 slide VLM)"] --> PII["Typed PII Redaction<br/>+ Stitch Tabel"] --> CHUNK["350 Chunks<br/>data/processed/"]
+        PDF["10 PDF Korpus<br/>(9 teks/tabel + 1 slide VLM)"] --> PII["Typed PII Redaction<br/>+ Stitch Tabel"] --> CHUNK["346 Chunks<br/>data/processed/"]
     end
     subgraph ONLINE["Online Plane (src/m2_chat.py · src/m2_pipeline.py)"]
         Q(["User Input"]) --> G["01. Guardrail &<br/>Privacy/HITL Gate"]
@@ -129,14 +129,22 @@ path-project-Milestone2/
 │   ├── __init__.py
 │   ├── m2_ingest.py                # Ingestion, VLM cache, typed PII redaction, KV split
 │   ├── m2_retrieve.py              # BM25Okapi + FAISS E5 + RRF + routing + metric boost
+│   ├── m2_embed_onnx.py            # Export & kuantisasi ONNX INT8 untuk E5-small
+│   ├── m2_intent.py                # Hybrid intent gate (hard rules + TF-IDF LogReg)
+│   ├── m2_nli_gate.py              # Zero-shot NLI pre-retrieval gate (mDeBERTa ONNX + fallback)
+│   ├── m2_m1_metadata.py           # Export & load kontrak metadata serta grafik statis M1
+│   ├── m2_chart_tool.py            # Tool grafik hasil M1 (ASCII terminal + PNG matplotlib)
 │   ├── m2_pipeline.py              # Guardrail, intent router, M1 scoring core, validator
 │   ├── m2_chat.py                  # Interactive terminal MVP + TTFT & context budgeting
-│   └── run_eval_suite.py           # Clean TEST_SUITE runner (tanpa JSON wrapper leakage)
+│   ├── run_eval_suite.py           # Clean TEST_SUITE runner (tanpa JSON wrapper leakage)
+│   └── run_stress_100.py           # 100-prompt stress/fuzz test & 20-prompt live LLM check
 ├── tests/
 │   ├── test_m2_ingest.py
 │   ├── test_m2_retrieve.py
 │   ├── test_m2_pipeline.py
-│   └── test_m2_chat.py
+│   ├── test_m2_chat.py
+│   ├── test_m2_dicoding_upgrades.py
+│   └── test_m2_new_features.py
 ├── .env.example
 ├── .gitignore
 ├── .gitleaks.toml

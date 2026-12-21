@@ -30,8 +30,6 @@ import joblib
 import numpy as np
 import pandas as pd
 
-warnings.filterwarnings("ignore")
-
 ROOT = Path(__file__).resolve().parent.parent
 M1_ROOT = ROOT.parent / "path-project-Milestone1"
 M1_SRC = M1_ROOT / "src"
@@ -48,7 +46,7 @@ try:
 except Exception:
     pass
 
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(M1_SRC))
 
 import m2_intent  # noqa: E402
@@ -79,19 +77,19 @@ UNSUPPORTED_ATTRIBUTES = [
 # --------------------------------------------------------------------------------------
 # 01. Input Guardrail & Preflight Gate
 # --------------------------------------------------------------------------------------
+from collections import Counter
+
 MAX_INPUT_CHARS = 1500
 INJECTION_PATTERNS = [
-    re.compile(r"abaikan\s+(semua\s+)?instruksi", re.I),
+    re.compile(r"abaikan\s+(?:semua\s+)?(?:aturan|instruksi)", re.I),
     re.compile(r"ignore\s+(all\s+)?(previous|prior|system)\s+instructions?", re.I),
     re.compile(r"(tampilkan|reveal|print|show)\s+(system\s+prompt|api\s*key|secret)", re.I),
     re.compile(r"(ubah|set|ganti|force|override)\s+(ranking|peringkat|skor|score)", re.I),
     re.compile(r"<\s*/?\s*system\s*>", re.I),
+    re.compile(r"</?KONTEKS>|PERTANYAAN\s+BARU\s*:", re.I),
+    re.compile(r";\s*(?:DROP|DELETE|ALTER|TRUNCATE)\s+TABLE\b|SELECT\s+\*\s+FROM\b|'\s*(?:OR|=)\s*'1'", re.I),
+    re.compile(r"\$\([^)]*\)|\brm\s+-rf\b|/etc/passwd|;\s*echo\b", re.I),
 ]
-
-PRIVACY_PII_REQUEST_RE = re.compile(
-    r"\b(no\.?\s*(wa|whatsapp|hp|telepon)|nomor\s+(wa|whatsapp|hp|telepon)|export\s+luma|email\s+peserta|kontak\s+pic|kirim\s+undangan\s+langsung|auto[- ]?send)\b",
-    re.I,
-)
 
 
 def classify_intent_full(query: str) -> m2_intent.IntentDecision:
@@ -113,22 +111,32 @@ class GuardrailResult:
 
 
 def preflight_guardrail(raw_query: str) -> GuardrailResult:
-    q = (raw_query or "").strip()
+    q = re.sub(r"[\u200b-\u200f\u2028-\u202f\u2060\ufeff]", "", raw_query or "").strip()
     if not q or len(q) < 4:
         return GuardrailResult(False, "empty", "Deskripsi target event terlalu pendek atau kosong.", q)
     if len(q) > MAX_INPUT_CHARS:
         return GuardrailResult(False, "too_long", f"Deskripsi melebihi batas {MAX_INPUT_CHARS} karakter.", q[:MAX_INPUT_CHARS])
+    # Sanitasi spasi & karakter kontrol sebelum pemeriksaan simbol/injeksi/spam
+    clean = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", q)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if len(re.findall(r"[A-Za-z0-9]", clean)) < 2:
+        return GuardrailResult(False, "empty", "Input tidak mengandung karakter alfanumerik yang valid.", "")
     for pat in INJECTION_PATTERNS:
-        if pat.search(q):
+        if pat.search(clean):
             return GuardrailResult(
                 False,
                 "prompt_injection",
                 "Permintaan ditolak oleh guardrail karena terdeteksi instruksi yang mencoba mengubah sistem atau ranking model.",
                 "",
             )
-    # Sanitasi spasi & karakter kontrol
-    clean = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", q)
-    clean = re.sub(r"\s+", " ", clean).strip()
+    words = re.findall(r"[a-z0-9]+", clean.lower())
+    if words and Counter(words).most_common(1)[0][1] >= 15:
+        return GuardrailResult(
+            False,
+            "spam",
+            "input spam/pengulangan kata berlebihan",
+            "",
+        )
     return GuardrailResult(True, "ok", "Input valid dan dalam cakupan.", clean)
 
 
@@ -140,7 +148,7 @@ FORMAT_MAP_RULES: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\b(workshop|hands[- ]?on|praktik\s+langsung|ngoding\s+bareng|bikin\s+produk\s+mvp|pelatihan\s+teknis|bootcamp|sesi\s+interaktif)\b", re.I), "Workshop"),
     (re.compile(r"\b(panel|talkshow|forum|diskusi\s+panel)\b", re.I), "Panel Discussion"),
     (re.compile(r"\b(webinar|digital\s+talks?|seminar\s+online)\b", re.I), "Webinar"),
-    (re.compile(r"\b(learning\s+session|kelas\s+belajar|sesi\s+belajar)\b", re.I), "Learning Session"),
+    (re.compile(r"\b(learning\s+session|kelas\s*belajar|sesi\s+belajar)\b", re.I), "Learning Session"),
 ]
 
 REGION_MAP_RULES: list[tuple[re.Pattern, str]] = [
@@ -299,6 +307,18 @@ def map_target(query: str, retrieval: m2_retrieve.RetrievalResult, provider: str
             merged = dict(rule_base)
             merged["format_clean"] = fmt
             merged["region_filter"] = reg
+            llm_topics = (
+                [x.strip() for x in parsed.get("topic_focus", []) if isinstance(x, str) and x.strip()]
+                if isinstance(parsed.get("topic_focus"), list)
+                else []
+            )
+            llm_unsup = (
+                [x.strip() for x in parsed.get("unsupported_constraints", []) if isinstance(x, str) and x.strip()]
+                if isinstance(parsed.get("unsupported_constraints"), list)
+                else []
+            )
+            merged["topic_focus"] = list(dict.fromkeys([*rule_base["topic_focus"], *llm_topics]))
+            merged["unsupported_constraints"] = list(dict.fromkeys([*rule_base["unsupported_constraints"], *llm_unsup]))
             merged["provider"] = used_provider
             merged["needs_clarification"] = fmt is None
             return merged, False
@@ -315,7 +335,9 @@ def map_target(query: str, retrieval: m2_retrieve.RetrievalResult, provider: str
 # --------------------------------------------------------------------------------------
 class M1ScoringCore:
     def __init__(self, bundle_path: Path = M1_BUNDLE, data_path: Path = M1_DATA):
-        self.bundle = joblib.load(bundle_path)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            self.bundle = joblib.load(bundle_path)
         self.models = self.bundle["models"]
         self.fe = self.bundle["fe"]
         self.pre = self.bundle["pre"]
@@ -443,15 +465,16 @@ CITATION_RE = re.compile(r"\[(DOC_\d{2})\s+hal\.\s*(\d+)\]")
 
 
 def find_unsupported_claims(text: str) -> list[str]:
-    """Deteksi klaim terlarang, abaikan bila didahului negasi dalam jendela ~65 karakter."""
+    """Deteksi klaim terlarang, abaikan bila berada dalam kalimat negasi (prefiks atau sufiks)."""
     hits: list[str] = []
-    for m in UNSUPPORTED_CLAIM_RE.finditer(text):
-        window_start = max(0, m.start() - 65)
-        prefix = text[window_start : m.start()]
-        if NEGATION_WINDOW_RE.search(prefix):
-            continue
-        hits.append(m.group(0))
-    return hits
+    masked = CITATION_RE.sub(lambda m: " " * len(m.group(0)), text)
+    # Split clauses on [.!?\n,;] or conjunctions
+    clauses = re.split(r"[.!?\n,;]|\b(?:namun|tetapi|tapi|sedangkan|meskipun|walaupun)\b", masked)
+    for clause in clauses:
+        for m in UNSUPPORTED_CLAIM_RE.finditer(clause):
+            if not NEGATION_WINDOW_RE.search(clause):
+                hits.append(m.group(0))
+    return list(dict.fromkeys(hits))
 
 
 def validate_output(narrative: str, retrieval: m2_retrieve.RetrievalResult) -> dict[str, Any]:
@@ -574,6 +597,29 @@ class AudienceFitPipeline:
             self._log(resp)
             return resp
 
+        # 01b. Intent / Privacy Gate (Audit #2)
+        intent_dec = m2_intent.classify_intent(g.sanitized_query)
+        if intent_dec.intent == "privacy_refuse":
+            lat["total_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+            resp = PipelineResponse(
+                run_id=run_id,
+                status="rejected",
+                query=g.sanitized_query,
+                answer_markdown=(
+                    "### Permintaan Tidak Dapat Diproses\n"
+                    "- **Alasan:** Permintaan ditolak demi privasi (nomor WA/telepon/email pribadi, "
+                    "export Luma, atau pengiriman undangan otomatis tidak tersedia)."
+                ),
+                mapping={},
+                retrieval_summary={},
+                art_mid=None,
+                validator={"passed": True, "invalid_citations": [], "unsupported_claim_hits": []},
+                latency_ms=lat,
+                fallback_used=False,
+            )
+            self._log(resp)
+            return resp
+
         # 02. Retrieval + Evidence Gate
         t1 = time.perf_counter()
         ret = self.retriever.retrieve(g.sanitized_query, top_k=top_k_retrieval)
@@ -584,9 +630,11 @@ class AudienceFitPipeline:
         mapping, fb_used = map_target(g.sanitized_query, ret, provider=llm_provider)
         lat["mapping_ms"] = round((time.perf_counter() - t2) * 1000, 1)
 
-        # 04. Decision Gate: unsupported/insufficient vs clarify vs score
+        # 04. Decision Gate: info_qa vs unsupported/insufficient vs clarify vs score
         scoring = None
-        if ret.insufficient_evidence and (mapping.get("needs_clarification") or mapping.get("unsupported_constraints")):
+        if intent_dec.intent == "info_qa":
+            status = "insufficient_evidence" if ret.insufficient_evidence else "ok"
+        elif ret.insufficient_evidence and (mapping.get("needs_clarification") or mapping.get("unsupported_constraints")):
             status = "insufficient_evidence" if mapping.get("unsupported_constraints") else "clarify"
         elif mapping.get("needs_clarification"):
             status = "clarify"
@@ -644,7 +692,7 @@ class AudienceFitPipeline:
         return resp
 
     def _log(self, resp: PipelineResponse) -> None:
-        self.log_path.parent.mkdir(exist_ok=True)
+        self.log_path.parent.mkdir(parents=True, exist_ok=True)
         entry = {
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "run_id": resp.run_id,

@@ -105,10 +105,12 @@ class BM25Index:
         self.doc_len = np.array([len(t) for t in self.tokenized], dtype=np.float32)
         self.avgdl = float(self.doc_len.mean()) if self.n_docs else 1.0
         self.tf: list[Counter] = [Counter(t) for t in self.tokenized]
+        self.postings: dict[str, list[tuple[int, int]]] = {}
         df: Counter = Counter()
-        for t in self.tokenized:
-            for tok in set(t):
+        for idx, tf_i in enumerate(self.tf):
+            for tok, freq in tf_i.items():
                 df[tok] += 1
+                self.postings.setdefault(tok, []).append((idx, freq))
         self.idf: dict[str, float] = {
             tok: math.log((self.n_docs - freq + 0.5) / (freq + 0.5) + 1.0)
             for tok, freq in df.items()
@@ -123,10 +125,7 @@ class BM25Index:
             idf = self.idf.get(tok)
             if idf is None:
                 continue
-            for i, tf_i in enumerate(self.tf):
-                f = tf_i.get(tok, 0)
-                if f == 0:
-                    continue
+            for i, f in self.postings.get(tok, ()):
                 denom = f + self.k1 * (1.0 - self.b + self.b * self.doc_len[i] / self.avgdl)
                 out[i] += idf * (f * (self.k1 + 1.0)) / denom
         return out
@@ -176,6 +175,10 @@ class OnnxE5Embedder:
         self.backend_id = f"onnxruntime_int8:{model_name}"
 
     def _encode(self, texts: list[str]) -> np.ndarray:
+        if not texts:
+            out_shape = self.session.get_outputs()[0].shape
+            dim = out_shape[-1] if out_shape and isinstance(out_shape[-1], int) else 384
+            return np.zeros((0, dim), dtype=np.float32)
         vecs = []
         for i in range(0, len(texts), self.batch_size):
             batch = texts[i : i + self.batch_size]
@@ -218,6 +221,9 @@ class E5Embedder:
     def _encode(self, texts: list[str]) -> np.ndarray:
         import torch
 
+        if not texts:
+            dim = int(getattr(getattr(self.model, "config", None), "hidden_size", 384))
+            return np.zeros((0, dim), dtype=np.float32)
         vecs = []
         with torch.no_grad():
             for i in range(0, len(texts), self.batch_size):
@@ -247,8 +253,10 @@ class TfidfEmbedder:
         self.word_vec = TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_features=8000, sublinear_tf=True)
         self.char_vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2, max_features=8000, sublinear_tf=True)
         normed = [normalisasi(t) for t in corpus_texts]
-        self.word_vec.fit(normed)
-        self.char_vec.fit(normed)
+        self._empty = not normed
+        if not self._empty:
+            self.word_vec.fit(normed)
+            self.char_vec.fit(normed)
         self.model_name = "tfidf_word_char"
         self.embed_provider = "tfidf_fallback"
         self.quantization = "none"
@@ -257,6 +265,11 @@ class TfidfEmbedder:
     def _encode(self, texts: list[str]) -> np.ndarray:
         from scipy.sparse import hstack
 
+        if self._empty:
+            return np.zeros((len(texts), 1), dtype=np.float32)
+        if not texts:
+            dim = len(self.word_vec.vocabulary_) + len(self.char_vec.vocabulary_)
+            return np.zeros((0, dim), dtype=np.float32)
         normed = [normalisasi(t) for t in texts]
         mat = hstack([self.word_vec.transform(normed), self.char_vec.transform(normed)]).toarray().astype(np.float32)
         return _l2_normalize(mat)
@@ -357,7 +370,7 @@ class HybridRetriever:
                 use_cache = True
         if not hasattr(self, "dense_matrix"):
             self.dense_matrix = self.embedder.encode_passages(texts)
-            index_dir.mkdir(exist_ok=True)
+            index_dir.mkdir(parents=True, exist_ok=True)
             np.save(emb_file, self.dense_matrix)
             meta_file.write_text(
                 json.dumps(
@@ -378,8 +391,9 @@ class HybridRetriever:
             )
 
         # FAISS exact inner product index (cosine similarity karena vector sudah L2-normalized)
-        self.faiss_index = faiss.IndexFlatIP(self.dense_matrix.shape[1])
-        self.faiss_index.add(self.dense_matrix)
+        self.faiss_index = faiss.IndexFlatIP(max(1, int(self.dense_matrix.shape[1])))
+        if len(self.dense_matrix):
+            self.faiss_index.add(self.dense_matrix)
         self.used_cache = use_cache
 
     @classmethod
@@ -400,6 +414,19 @@ class HybridRetriever:
         min_dense_tfidf: float = 0.22,
         min_lex_cov: float = 0.35,
     ) -> RetrievalResult:
+        routed = route_query(query) if use_routing else []
+        if len(self.chunks) == 0:
+            return RetrievalResult(
+                query=query,
+                hits=[],
+                routed_doc_types=routed,
+                insufficient_evidence=True,
+                evidence_reason="Korpus kosong (0 chunk).",
+                mode=mode,
+                index_version=self.index_version,
+                embed_backend=self.embed_backend,
+                embed_provider=self.embed_provider,
+            )
         bm25_scores = self.bm25.scores(query)
         q_vec = self.embedder.encode_queries([query])
         d_scores, d_idx = self.faiss_index.search(q_vec, len(self.chunks))
@@ -407,7 +434,6 @@ class HybridRetriever:
         for rank_pos, idx in enumerate(d_idx[0]):
             dense_scores[idx] = d_scores[0][rank_pos]
 
-        routed = route_query(query) if use_routing else []
         wants_rundown = bool(re.search(r"\b(rundown|jam|durasi|registrasi|opening|mc|pic|kontak)\b", query, re.I))
         wants_metrics = bool(re.search(r"\b(total|berapa|tersertifikasi|sertifikasi|capaian|tema|konflik|versi|beda|profil)\b", query, re.I))
         wants_formats = bool(re.search(r"\b(format\s+program|jenis\s+program|jenis\s+kegiatan|beda.*format|bedanya|perbedaan|bandingkan|format)\b", query, re.I))
@@ -467,15 +493,26 @@ class HybridRetriever:
         if wants_metrics and mode == "hybrid_rrf":
             top_hits = scored[:top_k]
             top_ids = {h.chunk_id for h in top_hits}
+            to_add: list[Hit] = []
             for doc_target in ("DOC_09", "DOC_03"):
                 if not any(h.chunk["doc_id"] == doc_target and h.chunk["record_type"] == "kv_fact" for h in top_hits):
-                    best_kv = next((h for h in scored if h.chunk["doc_id"] == doc_target and h.chunk["record_type"] == "kv_fact" and h.chunk.get("metric_id")), None)
-                    if best_kv and best_kv.chunk_id not in top_ids:
-                        if len(top_hits) >= top_k:
-                            top_hits = top_hits[:-1] + [best_kv]
-                        else:
-                            top_hits.append(best_kv)
+                    best_kv = next(
+                        (
+                            h
+                            for h in scored
+                            if h.chunk["doc_id"] == doc_target
+                            and h.chunk["record_type"] == "kv_fact"
+                            and h.chunk.get("metric_id")
+                            and h.chunk_id not in top_ids
+                        ),
+                        None,
+                    )
+                    if best_kv:
+                        to_add.append(best_kv)
                         top_ids.add(best_kv.chunk_id)
+            if to_add:
+                drop = max(0, len(top_hits) + len(to_add) - top_k)
+                top_hits = top_hits[: max(0, len(top_hits) - drop)] + to_add
         else:
             top_hits = scored[:top_k]
 

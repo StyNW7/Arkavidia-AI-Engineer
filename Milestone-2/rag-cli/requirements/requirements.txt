@@ -13,3 +13,6 @@ torch>=2.2
 transformers>=4.40
 catboost>=1.2
 tqdm>=4.66
+onnxruntime>=1.17
+matplotlib>=3.8
+python-dotenv>=1.0

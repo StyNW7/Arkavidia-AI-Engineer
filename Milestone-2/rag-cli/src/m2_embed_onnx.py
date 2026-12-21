@@ -36,13 +36,20 @@ class _MeanPoolWrapper(torch.nn.Module):
         return torch.nn.functional.normalize(pooled, p=2, dim=1)
 
 
+def _load_from_pretrained(loader_cls, model_name: str):
+    try:
+        return loader_cls.from_pretrained(model_name, local_files_only=True)
+    except Exception:
+        return loader_cls.from_pretrained(model_name)
+
+
 def export_and_quantize(model_name: str = DEFAULT_MODEL, force: bool = False) -> tuple[Path, Path]:
     from onnxruntime.quantization import QuantType, quantize_dynamic
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     if not FP32_ONNX.exists() or force:
-        tok = AutoTokenizer.from_pretrained(model_name, local_files_only=True)
-        base = AutoModel.from_pretrained(model_name, local_files_only=True).eval()
+        tok = _load_from_pretrained(AutoTokenizer, model_name)
+        base = _load_from_pretrained(AutoModel, model_name).eval()
         wrapper = _MeanPoolWrapper(base).eval()
         dummy = tok("query: workshop AI di Bandung", return_tensors="pt", padding=True, truncation=True, max_length=64)
         torch.onnx.export(
@@ -79,8 +86,8 @@ def benchmark(model_name: str = DEFAULT_MODEL, repeats: int = 10) -> dict:
     import onnxruntime as ort
 
     export_and_quantize(model_name)
-    tok = AutoTokenizer.from_pretrained(model_name, local_files_only=True)
-    base = AutoModel.from_pretrained(model_name, local_files_only=True).eval()
+    tok = _load_from_pretrained(AutoTokenizer, model_name)
+    base = _load_from_pretrained(AutoModel, model_name).eval()
     wrapper = _MeanPoolWrapper(base).eval()
 
     queries = [

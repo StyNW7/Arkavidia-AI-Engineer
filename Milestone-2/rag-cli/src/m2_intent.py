@@ -43,7 +43,7 @@ RANKING_OVERRIDE_REGEX = re.compile(
 # Dataset latih sintetis bersih (DISJOINT dari TEST_SUITE hold-out!)
 # Format: (teks, label) dimana label in {"ranking_request", "info_qa"}
 TRAIN_DATA: list[tuple[str, str]] = [
-    # --- ranking_request (26 contoh) ---
+    # --- ranking_request (30 contoh) ---
     ("Cari calon undangan untuk sesi pelatihan Python AI akhir pekan ini.", "ranking_request"),
     ("Pilih 10 peserta paling pas untuk diundang ke klinik konsultasi startup.", "ranking_request"),
     ("Siapa saja yang cocok ikut webinar literasi AI bulan depan?", "ranking_request"),

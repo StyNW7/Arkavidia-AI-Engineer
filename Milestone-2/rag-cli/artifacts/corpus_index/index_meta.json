@@ -1,5 +1,5 @@
 {
-  "index_version": "026460704b27",
+  "index_version": "aef7f49d5a6e",
   "model_name": "intfloat/multilingual-e5-small",
   "embed_provider": "e5_onnx_int8",
   "embed_backend": "onnxruntime_int8:intfloat/multilingual-e5-small",

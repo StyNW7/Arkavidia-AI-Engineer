@@ -25,6 +25,7 @@ import m2_pipeline as P
 
 ROOT = Path(__file__).resolve().parent.parent
 CHARTS_DIR = ROOT / "artifacts" / "charts"
+HIST_BIN_EDGES = [0.0, 0.2, 0.35, 0.45, 0.55, 1.0]
 
 CHART_REQUEST_RE = re.compile(
     r"\b(grafik|chart|plot|visualisasi|diagram|histogram|bar\s*chart|scatter|heatmap|shap|feature\s+importance|distribusi\s+skor)\b",
@@ -108,7 +109,7 @@ def _save_hist_png(scores: list[float], title: str, out_path: Path) -> str | Non
         import matplotlib.pyplot as plt
 
         fig, ax = plt.subplots(figsize=(7.5, 4.0))
-        ax.hist(scores, bins=12, color="#16a34a", edgecolor="white", alpha=0.85)
+        ax.hist(scores, bins=HIST_BIN_EDGES, color="#16a34a", edgecolor="white", alpha=0.85)
         ax.set_xlabel("Skor Audience Fit M1")
         ax.set_ylabel("Jumlah Kandidat Sintetis")
         ax.set_title(title)
@@ -164,14 +165,19 @@ def run_chart_tool(
                 reg = val
                 break
 
-    scoring = scorer.score_new_event(event_name=query, format_clean=fmt, region_filter=reg, top_n=253)
+    score_top_n = 1000 if kind in ("dist", "region") else effective_top_n
+    scoring = scorer.score_new_event(event_name=query, format_clean=fmt, region_filter=reg, top_n=score_top_n)
     cands = scoring.get("candidates", [])
     stamp = time.strftime("%Y%m%d_%H%M%S")
 
     if kind == "dist":
         scores = [c["score_m1"] for c in cands]
-        bins = [(0.0, 0.2), (0.2, 0.35), (0.35, 0.45), (0.45, 0.55), (0.55, 1.01)]
-        items = [(f"{lo:.2f}–{min(hi, 1.0):.2f}", float(sum(lo <= s < hi for s in scores))) for lo, hi in bins]
+        edges = HIST_BIN_EDGES
+        items = []
+        for idx, (lo, hi) in enumerate(zip(edges[:-1], edges[1:])):
+            is_last = idx == len(edges) - 2
+            cnt = sum((lo <= s <= hi) if is_last else (lo <= s < hi) for s in scores)
+            items.append((f"{lo:.2f}–{hi:.2f}", float(cnt)))
         title = f"Distribusi Skor M1 ({fmt}{', ' + reg if reg else ''} | n={len(scores)} sintetis)"
         ascii_out = _ascii_bar(items, title=title)
         png = _save_hist_png(scores, title, CHARTS_DIR / f"m1_dist_{fmt.lower().replace(' ', '_')}_{stamp}.png")
@@ -193,7 +199,12 @@ def run_chart_tool(
         ascii_out = _ascii_bar(items, title=title)
         png = _save_bar_png(items, title, "Skor Audience Fit M1", CHARTS_DIR / f"m1_top{len(top)}_{fmt.lower().replace(' ', '_')}_{stamp}.png")
 
+    summary = title
     if png:
         ascii_out += f"\n\n📁 Grafik PNG tersimpan di: {png}"
+    else:
+        warn = "Peringatan: ekspor grafik PNG gagal; menampilkan output ASCII saja."
+        summary = f"{title} ({warn})"
+        ascii_out += f"\n\n⚠️ {warn}"
     ascii_out += "\nCatatan: Data kandidat bersifat sintetis; skor M1 adalah prioritas relatif, bukan probabilitas hadir."
-    return ChartToolResult(kind, ascii_out, png, title, round((time.perf_counter() - t0) * 1000, 1))
+    return ChartToolResult(kind, ascii_out, png, summary, round((time.perf_counter() - t0) * 1000, 1))
