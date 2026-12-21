@@ -43,6 +43,11 @@ _IN_DOMAIN_HINT_RE = re.compile(
     re.IGNORECASE,
 )
 
+_OOS_TOPIC_RE = re.compile(
+    r"\b(menu\s+makan|makan\s+malam|resep|harga\s+saham|prediksi\s+saham|cuaca|sepak\s*bola|piala\s+dunia|crypto|bitcoin|lirik\s+lagu|film\s+bioskop)\b",
+    re.IGNORECASE,
+)
+
 
 @dataclass
 class GateDecision:
@@ -158,6 +163,16 @@ class ZeroShotNLIGate:
         # 2. Fast rule check untuk permintaan grafik M1 eksplisit
         if ChartTool.CHART_REQUEST_RE.search(query):
             return GateDecision("m1_chart_tool", "rule_hard_gate", 0.95, {"m1_chart_tool": 0.95}, round((time.perf_counter() - t0) * 1000, 2))
+
+        # 2b. Fast rule gate untuk topik jelas di luar domain (OOS) tanpa kata kunci AI/event
+        if not _IN_DOMAIN_HINT_RE.search(query) and _OOS_TOPIC_RE.search(query):
+            return GateDecision(
+                "out_of_scope_fast",
+                "rule_hard_gate",
+                0.95,
+                {"out_of_scope_fast": 0.95},
+                round((time.perf_counter() - t0) * 1000, 2),
+            )
 
         # 3. Primary Zero-Shot NLI ONNX INT8
         if self.ready and self.session is not None:

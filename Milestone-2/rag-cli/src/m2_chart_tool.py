@@ -41,6 +41,12 @@ class ChartToolResult:
     latency_ms: float
 
 
+def parse_top_n(query: str, default: int = 10) -> int:
+    m = re.search(r"\btop[\s-]*(\d+)\b", query, re.I)
+    val = int(m.group(1)) if m else default
+    return max(1, min(30, val))
+
+
 def detect_chart_kind(query: str) -> str:
     q = query.lower()
     if re.search(r"\b(shap|feature\s+importance|fitur\s+terpenting|kontribusi\s+fitur)\b", q):
@@ -121,9 +127,10 @@ def run_chart_tool(
     scorer: P.M1ScoringCore,
     format_clean: str | None = None,
     region_filter: str | None = None,
-    top_n: int = 10,
+    top_n: int | None = None,
 ) -> ChartToolResult:
     t0 = time.perf_counter()
+    effective_top_n = parse_top_n(query, default=10) if top_n is None else max(1, min(30, top_n))
     kind = detect_chart_kind(query)
     meta = M1Meta.load_m1_metadata()
 
@@ -180,7 +187,7 @@ def run_chart_tool(
         ascii_out = _ascii_bar(items, title=title)
         png = _save_bar_png(items, title, "Rata-rata Skor M1", CHARTS_DIR / f"m1_region_{fmt.lower().replace(' ', '_')}_{stamp}.png")
     else:
-        top = cands[:top_n]
+        top = cands[:effective_top_n]
         items = [(f"#{c['rank']} {c['user_id']} ({c['region_group'][:7]})", c["score_m1"]) for c in top]
         title = f"Top-{len(top)} Kandidat Sintetis M1 ({fmt}{', ' + reg if reg else ''})"
         ascii_out = _ascii_bar(items, title=title)

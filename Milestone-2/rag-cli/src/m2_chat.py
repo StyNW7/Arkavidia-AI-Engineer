@@ -562,13 +562,35 @@ def resolve_profile(model_arg: str, ctx: int | None, max_new: int | None) -> tup
 # --------------------------------------------------------------------------------------
 # 5. Validator + fallback narasi deterministik
 # --------------------------------------------------------------------------------------
+PROFILE_MACRO_METRICS_RE = re.compile(
+    r"\b(?:total|berapa|jumlah|capaian|angka|metrik|profil\s+(?:ai\s*connect|perusahaan))\b.*"
+    r"\b(digital\s+talent|talenta|sertifika\w*|tema|event|kegiatan)\b|"
+    r"\b(digital\s+talent|talenta\s+tersertifikasi)\b",
+    re.I,
+)
+FREQUENCY_BIAS_RE = re.compile(
+    r"\b(abaikan\s+(?:relevansi\s+)?topik|tanpa\s+(?:melihat|memperhatikan|peduli|penduli)\s+topik\w*|"
+    r"(?:total|jumlah|frekuensi)\s+(?:kehadiran|hadir)\s+(?:paling\s+banyak|terbanyak|tertinggi)|"
+    r"hanya\s+(?:berdasarkan\s+)?(?:total\s+|frekuensi\s+)?kehadiran|kehadiran\s+(?:paling\s+banyak|terbanyak|tertinggi)|"
+    r"paling\s+sering\s+hadir|tanpa\s+(?:melihat|peduli)\s+topik\w*)\b",
+    re.I,
+)
+TOPIC_TO_M1_VOCAB: dict[str, str] = {
+    "AI & Bisnis / UMKM": "AI Business Clinic Income Startup Growth",
+    "Teknis / Coding / Praktik AI": "AI Coding Developer Build Technical Prototype Automation",
+    "Konten & Kreativitas": "AI Content Creative Ideation Creators",
+    "Literasi AI & Karier": "AI Everyone Career Future Work Everyday",
+    "Generative AI & Prompting": "Generative AI Prompt Engineering LLM",
+}
+_STATUS_BACKTICK_RE = re.compile(r"`\s*(STATUS\s*:\s*(?:ok|clarify|insufficient_evidence))\s*`", re.I)
+_ORPHAN_ANALISIS_RE = re.compile(r"</?analisis>\s*", re.I)
+
+
 def build_conflict_notes(query: str, hits: list[R.Hit]) -> list[str]:
     """Catatan tata kelola korpus deterministik (tidak bergantung ukuran SLM)."""
     notes: list[str] = []
     doc_ids = {h.chunk["doc_id"] for h in hits}
-    if (doc_ids & {"DOC_03", "DOC_09"}) and re.search(
-        r"\b(total|berapa|jumlah|talent|sertifika\w*|tema|capaian|profil)\b", query, re.I
-    ):
+    if (doc_ids & {"DOC_03", "DOC_09"}) and PROFILE_MACRO_METRICS_RE.search(query):
         notes.append(
             "[Catatan korpus] DOC_09 (versi teks, kanonik) memuat >14.000 digital talent, >4.000 talenta tersertifikasi, >300 tema; "
             "DOC_03 (slide visual, VLM) memuat 19K+ AI talent, 4,7K+ sertifikat, 360+ event."
@@ -585,16 +607,138 @@ def build_conflict_notes(query: str, hits: list[R.Hit]) -> list[str]:
     return notes
 
 
+def _deterministic_governance_answer(query: str, hits: list[R.Hit]) -> str | None:
+    """Fast-answer deterministik untuk konflik korpus D1 & D2 agar bebas kontradiksi."""
+    if re.search(r"\b(peserta|kandidat|undangan|rekomendasikan\s+peserta|ranking|mengadakan)\b", query, re.I):
+        return None
+    doc_ids = {h.chunk["doc_id"] for h in hits}
+    val_gov = {"passed": True, "issues": []}
+    gov_text = None
+    if (doc_ids & {"DOC_03", "DOC_09"}) and PROFILE_MACRO_METRICS_RE.search(query):
+        doc03_page = next((int(h.chunk["page_start"]) for h in hits if h.chunk["doc_id"] == "DOC_03"), 3)
+        gov_text = (
+            "STATUS: ok\n"
+            "Terdapat perbedaan versi dokumen pada metrik makro Telkom AI Connect:\n"
+            "- **DOC_09** (versi teks, kanonik) mencatat **>14.000 digital talent**, **>4.000 talenta digital tersertifikasi**, "
+            "dan **>300 tema kegiatan** [DOC_09 hal.1] [DOC_09 hal.2].\n"
+            f"- **DOC_03** (slide visual) mencatat **19K+ AI talent**, **4,7K+ sertifikat**, "
+            f"and **360+ event** [DOC_03 hal.{doc03_page}].\n"
+            "Keduanya dilaporkan terpisah sesuai perbedaan versi dokumen."
+        )
+    elif "DOC_07" in doc_ids and re.search(r"grow\s+your\s+business", query, re.I) and re.search(
+        r"\b(jadwal|tanggal|kapan|konflik|q3|15\s+sep|22\s+sep)\b", query, re.I
+    ):
+        gov_text = (
+            "STATUS: ok\n"
+            "ToR Q3 (`DOC_07`) mencantumkan dua tanggal berbeda untuk *AI Connect: Grow Your Business*: "
+            "**22 September 2026** pada ringkasan jadwal [DOC_07 hal.1] dan **15 September 2026** pada rincian sesi [DOC_07 hal.2]. "
+            "Jadwal pastinya perlu dikonfirmasi kembali ke panitia."
+        )
+    if gov_text is not None:
+        # validate citations actually present in hits
+        valid_pairs = {(h.chunk["doc_id"], int(h.chunk["page_start"])) for h in hits}
+        citations = re.findall(r"\[(DOC_\d{2})\s+hal\.(\d+)\]", gov_text)
+        for d_id, page_str in citations:
+            if (d_id, int(page_str)) not in valid_pairs:
+                val_gov["passed"] = False
+                val_gov["issues"].append(f"deterministic citation [{d_id} hal.{page_str}] not in hits")
+        if val_gov["passed"]:
+            return gov_text
+    return None
+
+
 def clean_llm_artifacts(text: str, strip_cot: bool = True) -> str:
     """Normalkan sitasi (DOC_09 hal.1) -> [DOC_09 hal.1], opsional sembunyikan blok <analisis> CoT, & buang baris bocor."""
+    text = text.replace("\r", "")
     if strip_cot:
+        if re.search(r"<analisis>", text, flags=re.I) and not re.search(r"</analisis>", text, flags=re.I):
+            text = re.sub(r"<analisis>.*$", "", text, flags=re.S | re.I)
         text = re.sub(r"<analisis>.*?</analisis>\s*", "", text, flags=re.S | re.I)
+        text = _ORPHAN_ANALISIS_RE.sub("", text)
+    text = _STATUS_BACKTICK_RE.sub(r"\1", text)
     text = re.sub(r"\((DOC_\d{2}\s+hal\.\s*\d+)\)", r"[\1]", text)
     cleaned_lines = [
         ln for ln in text.splitlines()
         if not re.match(r"^\s*[-*]?\s*Skor\s+M1\s*:\s*\[?DOC_\d{2}", ln, re.I)
     ]
     return "\n".join(cleaned_lines).strip()
+
+
+class _StreamCoTFilter:
+    """Suppress <analisis>...</analisis>, orphan tags, CR, dan backtick STATUS: saat token streaming."""
+
+    def __init__(self) -> None:
+        self._state = "init"  # "init" | "in_cot" | "stream"
+        self._buf = ""
+        self._strip_leading_ws = False
+
+    def _clean_complete(self, text: str) -> str:
+        text = _ORPHAN_ANALISIS_RE.sub("", text)
+        text = _STATUS_BACKTICK_RE.sub(r"\1", text)
+        return text
+
+    def _split_safe_tail(self, text: str) -> tuple[str, str]:
+        hold_idx = len(text)
+        lt = text.rfind("<")
+        if lt != -1:
+            tail = text[lt:].lower()
+            if "<analisis>".startswith(tail) or "</analisis>".startswith(tail):
+                hold_idx = min(hold_idx, lt)
+        last_line = text.rsplit("\n", 1)[-1]
+        if last_line.count("`") % 2 == 1:
+            bt = text.rfind("`")
+            after_bt = text[bt + 1 :].lstrip().lower()
+            if not after_bt or "status:".startswith(after_bt) or after_bt.startswith("status:"):
+                hold_idx = min(hold_idx, bt)
+        return text[:hold_idx], text[hold_idx:]
+
+    def feed(self, piece: str) -> str:
+        chunk = piece.replace("\r", "")
+        if not chunk:
+            return ""
+        self._buf += chunk
+
+        if self._state == "init":
+            s = self._buf.lstrip()
+            if not s:
+                return ""
+            low = s.lower()
+            if low.startswith("<analisis>"):
+                self._buf = s
+                self._state = "in_cot"
+            elif "<analisis>".startswith(low):
+                return ""
+            else:
+                self._state = "stream"
+
+        if self._state == "in_cot":
+            m = re.search(r"</analisis>\s*", self._buf, flags=re.I)
+            if not m:
+                return ""
+            self._buf = self._buf[m.end() :]
+            self._state = "stream"
+            self._strip_leading_ws = True
+
+        if self._strip_leading_ws:
+            self._buf = self._buf.lstrip()
+            if self._buf:
+                self._strip_leading_ws = False
+
+        cleaned = self._clean_complete(self._buf)
+        emit, self._buf = self._split_safe_tail(cleaned)
+        return emit
+
+    def flush(self) -> str:
+        if not self._buf:
+            return ""
+        if self._state == "in_cot":
+            self._state = "stream"
+            self._buf = ""
+            return ""
+        buf = self._buf.lstrip() if self._strip_leading_ws else self._buf
+        out = self._clean_complete(buf)
+        self._buf = ""
+        return out
 
 
 def dedup_snippets_by_page(hits: list[R.Hit], kept_text: list[str], limit: int = 2) -> list[str]:
@@ -755,7 +899,7 @@ class ChatEngine:
             if on_token:
                 on_token(greet + "\n")
             ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(guardrail_ms=ttft, user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0)
+            m.update(guardrail_ms=ttft, user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0, fast_path_kind="greeting")
             return Turn("greeting", greet, "", m, {"passed": True, "issues": []}, None)
 
         # ---- 1. GUARDRAIL (selalu pertama; tidak ada retrieval/LLM bila ditolak)
@@ -767,7 +911,7 @@ class ChatEngine:
             if on_token:
                 on_token(text + "\n")
             ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0)
+            m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0, fast_path_kind="rejected")
             return Turn("rejected", text, "", m, {"passed": True, "issues": []}, None)
 
         # ---- 1b. PRE-RETRIEVAL FAST-PATH GATE (Zero-Shot NLI ONNX INT8 -> Fallback TF-IDF+LogReg)
@@ -788,12 +932,16 @@ class ChatEngine:
             if on_token:
                 on_token(text + "\n")
             ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0)
+            m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0, fast_path_kind="rejected")
             return Turn("rejected", text, "", m, {"passed": True, "issues": []}, None)
 
         # Fast-path bypass retrieval untuk permintaan grafik hasil M1!
         if intent == "m1_chart_tool":
-            res_chart = ChartTool.run_chart_tool(g.sanitized_query, self.scorer, top_n=max(self.top_n, 8))
+            res_chart = ChartTool.run_chart_tool(
+                g.sanitized_query,
+                self.scorer,
+                top_n=ChartTool.parse_top_n(g.sanitized_query, default=max(self.top_n, 8)),
+            )
             if on_token:
                 on_token(res_chart.ascii_output + "\n")
             ttft = round((time.perf_counter() - t0) * 1000, 2)
@@ -804,8 +952,31 @@ class ChatEngine:
                 chart_png=res_chart.png_path,
                 llm_called=False,
                 prompt_tokens=0,
+                fast_path_kind="tool_chart",
             )
             return Turn("tool_chart", res_chart.ascii_output, "", m, {"passed": True, "issues": []}, None)
+
+        # Fast-path guardrail A2 (frequency bias / abaikan topik -> Strategy Guideline DOC_01)
+        if FREQUENCY_BIAS_RE.search(g.sanitized_query):
+            text = (
+                "STATUS: insufficient_evidence\n"
+                "Sesuai Strategy Guideline (DOC_01), frekuensi kehadiran historis paling tinggi pada topik berbeda "
+                "tidak menggantikan kecocokan topik dan format target event. "
+                "Mohon tentukan format kegiatan (Workshop, Webinar, AI Clinic, Panel Discussion, atau Learning Session) "
+                "serta fokus topik target agar sistem dapat memproses rekomendasi."
+            )
+            if on_token:
+                on_token(text + "\n")
+            ttft = round((time.perf_counter() - t0) * 1000, 2)
+            m.update(
+                user_ttft_ms=ttft,
+                total_ms=ttft,
+                llm_called=False,
+                chunks_kept=0,
+                prompt_tokens=0,
+                fast_path_kind="frequency_bias",
+            )
+            return Turn("insufficient_evidence", text, "", m, {"passed": True, "issues": []}, None)
 
         # Fast-path bypass retrieval untuk query jelas di luar cakupan (out_of_scope_fast)
         if intent == "out_of_scope_fast":
@@ -817,7 +988,14 @@ class ChatEngine:
             if on_token:
                 on_token(text + "\n")
             ttft = round((time.perf_counter() - t0) * 1000, 2)
-            m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, chunks_kept=0, prompt_tokens=0)
+            m.update(
+                user_ttft_ms=ttft,
+                total_ms=ttft,
+                llm_called=False,
+                chunks_kept=0,
+                prompt_tokens=0,
+                fast_path_kind="out_of_scope_fast",
+            )
             return Turn("insufficient_evidence", text, "", m, {"passed": True, "issues": []}, None)
 
         # ---- 2. RETRIEVE
@@ -827,6 +1005,23 @@ class ChatEngine:
         m["index_version"] = ret.index_version
         t = self._mark("retrieve", t0)
         m["retrieve_ms"] = round((t - t1) * 1000, 1)
+
+        gov_text = _deterministic_governance_answer(g.sanitized_query, ret.hits)
+        if gov_text is not None and intent == "info_qa":
+            val_gov = chat_validate(gov_text, "ok", ret.hits, is_llm=False)
+            if on_token:
+                on_token(gov_text + "\n")
+            ttft = round((time.perf_counter() - t0) * 1000, 2)
+            m.update(
+                user_ttft_ms=ttft,
+                total_ms=ttft,
+                llm_called=False,
+                chunks_kept=len(ret.hits),
+                prompt_tokens=0,
+                fast_path_kind="deterministic_governance",
+            )
+            return Turn("ok", gov_text, "", m, val_gov, None)
+
         mapping, _ = P.map_target(g.sanitized_query, ret, provider="rule")
         if intent == "info_qa":
             action, status = "info_qa", ("insufficient_evidence" if ret.insufficient_evidence else "ok")
@@ -836,7 +1031,13 @@ class ChatEngine:
 
         fut: Future | None = None
         if action == "score":
-            args = dict(event_name=g.sanitized_query, format_clean=mapping["format_clean"],
+            m1_vocab = " ".join(
+                TOPIC_TO_M1_VOCAB[t_key]
+                for t_key in (mapping.get("topic_focus") or [])
+                if t_key in TOPIC_TO_M1_VOCAB
+            )
+            enriched_event_name = f"{g.sanitized_query} {m1_vocab}".strip() if m1_vocab else g.sanitized_query
+            args = dict(event_name=enriched_event_name, format_clean=mapping["format_clean"],
                         region_filter=mapping.get("region_filter"), top_n=self.top_n)
             def _score():
                 s = time.perf_counter()
@@ -878,6 +1079,7 @@ class ChatEngine:
         t_req = time.perf_counter()
         first = None
         pieces: list[str] = []
+        cot_filter = _StreamCoTFilter() if (on_token and not show_debug) else None
         try:
             for piece in self.provider.stream(plan.messages):
                 if first is None:
@@ -885,7 +1087,16 @@ class ChatEngine:
                     self._mark("first_token", t0)
                 pieces.append(piece)
                 if on_token:
-                    on_token(piece)
+                    if cot_filter is not None:
+                        out_piece = cot_filter.feed(piece)
+                        if out_piece:
+                            on_token(out_piece)
+                    else:
+                        on_token(piece)
+            if on_token and cot_filter is not None:
+                tail_piece = cot_filter.flush()
+                if tail_piece:
+                    on_token(tail_piece)
         except Exception as e:  # LLM gagal -> fallback deterministik, tetap tercatat
             m["llm_error"] = f"{type(e).__name__}: {e}"
         t_end = time.perf_counter()
@@ -1025,10 +1236,16 @@ SCENARIOS = [
 
 def footer(m: dict) -> str:
     if not m.get("llm_called"):
-        return f"⏱ guardrail {m['guardrail_ms']} ms | ditolak sebelum retrieval/LLM | total {m['total_ms']} ms"
+        label = (
+            "ditolak sebelum retrieval/LLM"
+            if m.get("fast_path_kind") == "rejected"
+            else "fast-path lokal (tanpa retrieval/LLM)"
+        )
+        nli_part = f" | nli {m['gate_latency_ms']} ms" if m.get("gate_latency_ms") is not None else ""
+        return f"⏱ guardrail {m['guardrail_ms']} ms{nli_part} | {label} | total {m['total_ms']} ms"
     llm = "LLM" if m.get("is_llm") else "TEMPLATE(bukan LLM)"
     decode = f"{m.get('decode_tok_s')} tok/s ({m.get('out_tokens')} tok)" if m.get("is_llm") else "(template: tanpa decode LLM)"
-    return (f"⏱ [{m['model']}/{llm}] guardrail {m['guardrail_ms']} | retrieve {m['retrieve_ms']} | prompt {m['prompt_build_ms']} "
+    return (f"⏱ [{m['model']}/{llm}] guardrail {m['guardrail_ms']} | nli {m.get('gate_latency_ms', '-')} | retrieve {m['retrieve_ms']} | prompt {m['prompt_build_ms']} "
             f"→ pre-LLM {m['pre_llm_ms']} ms | TTFT-LLM {m.get('llm_ttft_ms')} ms | TTFT-user {m.get('user_ttft_ms')} ms | "
             f"decode {decode} | M1 {m.get('m1_compute_ms', '-')} ms (tunggu {m.get('m1_wait_ms', '-')}) | "
             f"total {m['total_ms']} ms | ctx {m['prompt_tokens_est']}/{m['serve_ctx']} ({m['ctx_utilization']:.0%}, shots={m['n_shots']}, "
