@@ -1,0 +1,10 @@
+{
+  "index_version": "9c9cec4e08b7",
+  "model_name": "tfidf_word_char",
+  "embed_provider": "tfidf_fallback",
+  "embed_backend": "tfidf_word_char_fallback",
+  "quantization": "none",
+  "n_chunks": 350,
+  "dim": 16000,
+  "rrf_k": 60
+}

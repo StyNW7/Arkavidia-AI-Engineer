@@ -1,0 +1,17 @@
+{
+  "model_name": "intfloat/multilingual-e5-small",
+  "fp32_onnx_mb": 448.55,
+  "int8_onnx_mb": 112.74,
+  "compression_ratio": 3.98,
+  "cosine_agreement_mean": 0.98556,
+  "cosine_agreement_min": 0.98103,
+  "pytorch_fp32_latency_ms": {
+    "p50": 14.9,
+    "p95": 19.01
+  },
+  "onnx_int8_latency_ms": {
+    "p50": 4.58,
+    "p95": 6.4
+  },
+  "speedup_p50": 3.25
+}

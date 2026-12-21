@@ -1,0 +1,59 @@
+{
+  "index_version": "9c9cec4e08b7",
+  "n_chunks": 350,
+  "by_record_type": {
+    "narrative": 111,
+    "table_row": 141,
+    "qa": 30,
+    "table_rundown": 23,
+    "kv_event": 22,
+    "kv_fact": 18,
+    "vlm_slide": 5
+  },
+  "by_doc": {
+    "DOC_01": 64,
+    "DOC_02": 14,
+    "DOC_04": 70,
+    "DOC_05": 40,
+    "DOC_06": 45,
+    "DOC_07": 30,
+    "DOC_08": 9,
+    "DOC_09": 13,
+    "DOC_10": 51,
+    "DOC_03": 14
+  },
+  "canonical_company_profile": "DOC_09 (text_summary); DOC_03 (visual_slide) dibaca via VLM dan ditandai non-kanonik",
+  "version_conflict_policy": "Gunakan DOC_09 sebagai angka kanonik utama; tampilkan angka DOC_03 sebagai pembanding bila user menanyakan total/capaian/konflik versi.",
+  "version_conflicts": [
+    {
+      "metric": "cities",
+      "values": {
+        "DOC_09(text_summary)": "9 kota di Indonesia",
+        "DOC_03(visual_slide)": "Aceh, Padang, Jakarta, Bandung, Jogja, Malang, Makassar, Bali, Papua (9 kota)"
+      }
+    },
+    {
+      "metric": "themes_or_events",
+      "values": {
+        "DOC_09(text_summary)": "Lebih dari 300 tema",
+        "DOC_03(visual_slide)": "360+"
+      }
+    },
+    {
+      "metric": "digital_talent",
+      "values": {
+        "DOC_09(text_summary)": "Lebih dari 14.000",
+        "DOC_03(visual_slide)": "19K+"
+      }
+    },
+    {
+      "metric": "certified_talent",
+      "values": {
+        "DOC_09(text_summary)": "Lebih dari 4.000",
+        "DOC_03(visual_slide)": "4,7K+"
+      }
+    }
+  ],
+  "max_chunk_words": 170,
+  "min_chunk_words": 25
+}

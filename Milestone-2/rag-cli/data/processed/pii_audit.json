@@ -1,0 +1,59 @@
+{
+  "policy": "typed placeholders; nilai asli tidak disimpan; nama orang -> [PERSON_nn] konsisten lintas dokumen",
+  "totals": {
+    "PHONE": 4,
+    "SOCIAL_HANDLE": 12,
+    "PERSON": 50,
+    "ZOOM_URL": 12
+  },
+  "per_doc": {
+    "DOC_01": {},
+    "DOC_02": {},
+    "DOC_04": {},
+    "DOC_05": {},
+    "DOC_06": {
+      "SOCIAL_HANDLE": 10,
+      "PERSON": 16,
+      "ZOOM_URL": 7
+    },
+    "DOC_07": {
+      "PERSON": 14,
+      "ZOOM_URL": 5
+    },
+    "DOC_08": {},
+    "DOC_09": {},
+    "DOC_10": {
+      "PERSON": 20,
+      "SOCIAL_HANDLE": 2,
+      "PHONE": 4
+    },
+    "DOC_03": {}
+  },
+  "persons_registered": 19,
+  "review_queue": [
+    {
+      "doc_id": "DOC_07",
+      "page": 7,
+      "type": "AMBIGUOUS_ORG_OR_PERSON",
+      "preview": "D****** T***** A* C****** B**** Y*** B*** S******",
+      "context": "label-list",
+      "resolution": "resolved_not_pii: judul event, bukan nama orang"
+    },
+    {
+      "doc_id": "DOC_07",
+      "page": 7,
+      "type": "AMBIGUOUS_ORG_OR_PERSON",
+      "preview": "G***** S****",
+      "context": "label",
+      "resolution": "resolved_not_pii: nama program/organisasi (Garuda Spark)"
+    },
+    {
+      "doc_id": "DOC_10",
+      "page": 5,
+      "type": "AMBIGUOUS_ORG_OR_PERSON",
+      "preview": "N***** A*",
+      "context": "label-list",
+      "resolution": "resolved_not_pii: nama organisasi (Nortis AI)"
+    }
+  ]
+}

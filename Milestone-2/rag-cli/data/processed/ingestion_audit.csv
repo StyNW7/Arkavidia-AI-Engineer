@@ -1,0 +1,67 @@
+doc_id,doc_name,doc_type,version,canonical,method,page,words,low_text,n_tables,pii
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,1,188,False,1,{}
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,2,215,False,1,{}
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,3,272,False,1,{}
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,4,240,False,2,{}
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,5,219,False,2,{}
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,6,259,False,1,{}
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,7,205,False,2,{}
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,8,221,False,2,{}
+DOC_01,Audience Invitation Strategy Guideline_Telkom AI Connect Program.pdf,invitation_strategy,guideline,True,pdfplumber,9,28,True,0,{}
+DOC_02,Audience Targetting Guideline_Telkom AI Connect Program.pdf,targeting_guideline,guideline,True,pdfplumber,1,190,False,1,{}
+DOC_02,Audience Targetting Guideline_Telkom AI Connect Program.pdf,targeting_guideline,guideline,True,pdfplumber,2,217,False,1,{}
+DOC_02,Audience Targetting Guideline_Telkom AI Connect Program.pdf,targeting_guideline,guideline,True,pdfplumber,3,200,False,1,{}
+DOC_02,Audience Targetting Guideline_Telkom AI Connect Program.pdf,targeting_guideline,guideline,True,pdfplumber,4,107,False,0,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,1,185,False,1,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,2,187,False,1,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,3,170,False,1,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,4,191,False,2,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,5,262,False,2,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,6,257,False,1,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,7,257,False,1,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,8,204,False,2,{}
+DOC_04,Event Topic Taxonomy_Telkom AI Connect Program.pdf,taxonomy,guideline,True,pdfplumber,9,234,False,1,{}
+DOC_05,FAQ Knowledge Base_Telkom AI Connect Program.pdf,faq,guideline,True,pdfplumber,1,202,False,0,{}
+DOC_05,FAQ Knowledge Base_Telkom AI Connect Program.pdf,faq,guideline,True,pdfplumber,2,302,False,0,{}
+DOC_05,FAQ Knowledge Base_Telkom AI Connect Program.pdf,faq,guideline,True,pdfplumber,3,281,False,0,{}
+DOC_05,FAQ Knowledge Base_Telkom AI Connect Program.pdf,faq,guideline,True,pdfplumber,4,303,False,0,{}
+DOC_05,FAQ Knowledge Base_Telkom AI Connect Program.pdf,faq,guideline,True,pdfplumber,5,282,False,0,{}
+DOC_05,FAQ Knowledge Base_Telkom AI Connect Program.pdf,faq,guideline,True,pdfplumber,6,266,False,1,{}
+DOC_05,FAQ Knowledge Base_Telkom AI Connect Program.pdf,faq,guideline,True,pdfplumber,7,71,False,1,{}
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,1,198,False,0,{}
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,2,197,False,0,{}
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,3,209,False,1,"{""ZOOM_URL"": 7}"
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,4,195,False,0,{}
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,5,202,False,0,{}
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,6,216,False,3,{}
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,7,245,False,4,{}
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,8,268,False,2,"{""SOCIAL_HANDLE"": 6, ""PERSON"": 10}"
+DOC_06,INT_ ToR AI Connect Bandung.pdf,tor,Q1_2026,True,pdfplumber,9,62,False,0,"{""SOCIAL_HANDLE"": 4, ""PERSON"": 6}"
+DOC_07,INT_ ToR How AI Fits You (Q3 Event) (3).pdf,tor,Q3_2026,True,pdfplumber,1,195,False,0,{}
+DOC_07,INT_ ToR How AI Fits You (Q3 Event) (3).pdf,tor,Q3_2026,True,pdfplumber,2,200,False,1,"{""ZOOM_URL"": 5}"
+DOC_07,INT_ ToR How AI Fits You (Q3 Event) (3).pdf,tor,Q3_2026,True,pdfplumber,3,214,False,0,{}
+DOC_07,INT_ ToR How AI Fits You (Q3 Event) (3).pdf,tor,Q3_2026,True,pdfplumber,4,238,False,1,{}
+DOC_07,INT_ ToR How AI Fits You (Q3 Event) (3).pdf,tor,Q3_2026,True,pdfplumber,5,225,False,3,{}
+DOC_07,INT_ ToR How AI Fits You (Q3 Event) (3).pdf,tor,Q3_2026,True,pdfplumber,6,212,False,4,{}
+DOC_07,INT_ ToR How AI Fits You (Q3 Event) (3).pdf,tor,Q3_2026,True,pdfplumber,7,151,False,0,"{""PERSON"": 14}"
+DOC_08,Program Types Guideline_Telkom AI Connect Program.pdf,program_types,guideline,True,pdfplumber,1,213,False,1,{}
+DOC_08,Program Types Guideline_Telkom AI Connect Program.pdf,program_types,guideline,True,pdfplumber,2,281,False,1,{}
+DOC_08,Program Types Guideline_Telkom AI Connect Program.pdf,program_types,guideline,True,pdfplumber,3,58,False,0,{}
+DOC_09,Teks Company Profile_Telkom AI Connect.pdf,company_profile,text_summary,True,pdfplumber,1,299,False,0,{}
+DOC_09,Teks Company Profile_Telkom AI Connect.pdf,company_profile,text_summary,True,pdfplumber,2,236,False,1,{}
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,1,267,False,0,{}
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,2,193,False,0,"{""PERSON"": 2}"
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,3,209,False,0,"{""PERSON"": 4}"
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,4,198,False,0,"{""PERSON"": 2}"
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,5,215,False,0,"{""SOCIAL_HANDLE"": 2, ""PERSON"": 2}"
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,6,225,False,0,{}
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,7,219,False,0,{}
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,8,224,False,3,{}
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,9,222,False,3,{}
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,10,167,False,2,"{""PERSON"": 10, ""PHONE"": 4}"
+DOC_10,ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf,tor,Q4_2025,True,pdfplumber,11,79,False,0,{}
+DOC_03,COMPANY PROFILE TELKOM AI CONNECT.pdf,company_profile,visual_slide,False,vlm,1,17,False,0,{}
+DOC_03,COMPANY PROFILE TELKOM AI CONNECT.pdf,company_profile,visual_slide,False,vlm,2,121,False,0,{}
+DOC_03,COMPANY PROFILE TELKOM AI CONNECT.pdf,company_profile,visual_slide,False,vlm,3,112,False,0,{}
+DOC_03,COMPANY PROFILE TELKOM AI CONNECT.pdf,company_profile,visual_slide,False,vlm,4,40,False,0,{}
+DOC_03,COMPANY PROFILE TELKOM AI CONNECT.pdf,company_profile,visual_slide,False,vlm,5,12,False,0,{}

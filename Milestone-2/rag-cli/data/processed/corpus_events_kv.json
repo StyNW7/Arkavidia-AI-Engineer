@@ -1,0 +1,486 @@
+[
+  {
+    "doc_id": "DOC_06",
+    "event_title": "AI Connect: From Zero to Idea – AI for Content Ideation & Creative Thinking",
+    "pages": [
+      2
+    ],
+    "date_text": "Kamis, 29 January 2026",
+    "date_iso": "2026-01-29",
+    "weekday": "Kamis",
+    "time_start": "09:00",
+    "time_end": "12:00",
+    "location_mode": "offline",
+    "format_raw": "Thinking Kegiatan berbentuk workshop interaktif yang berfokus pada pengembangan ide konten menggunakan AI sebagai creative partner. Peserta diajak memahami peran AI dalam proses kreatif, menemukan niche dan audiens, serta menyusun ide konten yang terstruktur melalui sesi praktik dan diskusi.",
+    "format_clean": "Workshop",
+    "speaker_roles": [
+      "Content Creator [SOCIAL_HANDLE]"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q1E01",
+    "doc_name": "INT_ ToR AI Connect Bandung.pdf",
+    "source_tor": "ToR – AI Connect Bandung: From Idea to Income"
+  },
+  {
+    "doc_id": "DOC_06",
+    "event_title": "AI Clinic for Business: Solving Real Business Problems with AI :",
+    "pages": [
+      2
+    ],
+    "date_text": "Kamis, 29 January 2026",
+    "date_iso": "2026-01-29",
+    "weekday": "Kamis",
+    "time_start": "13:00",
+    "time_end": "17:00",
+    "location_mode": null,
+    "format_raw": "Program coaching clinic intensif yang ditujukan bagi UMKM dan pelaku usaha kreatif. Kegiatan difokuskan pada pembahasan permasalahan nyata bisnis peserta, pemanfaatan AI untuk efisiensi produksi konten, serta penguatan branding dan daya saing usaha.",
+    "format_clean": "AI Clinic",
+    "speaker_roles": [
+      "Content Creator [SOCIAL_HANDLE]"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q1E02",
+    "doc_name": "INT_ ToR AI Connect Bandung.pdf",
+    "source_tor": "ToR – AI Connect Bandung: From Idea to Income"
+  },
+  {
+    "doc_id": "DOC_06",
+    "event_title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+    "pages": [
+      2
+    ],
+    "date_text": "Sabtu, 7 Februari 2026",
+    "date_iso": "2026-02-07",
+    "weekday": "Sabtu",
+    "time_start": "13:00",
+    "time_end": "15:00",
+    "location_mode": null,
+    "format_raw": "Sustainable Income Webinar edukatif yang membahas dasar-dasar gig economy, pola kerja berbasis proyek, serta strategi pengelolaan skill dan penghasilan agar berkelanjutan.",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "Content Creator [SOCIAL_HANDLE]"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q1E03",
+    "doc_name": "INT_ ToR AI Connect Bandung.pdf",
+    "source_tor": "ToR – AI Connect Bandung: From Idea to Income"
+  },
+  {
+    "doc_id": "DOC_06",
+    "event_title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+    "pages": [
+      2
+    ],
+    "date_text": "Minggu, 8 Februari 2026",
+    "date_iso": "2026-02-08",
+    "weekday": "Minggu",
+    "time_start": "13:00",
+    "time_end": "15:00",
+    "location_mode": null,
+    "format_raw": "Workshop berbasis praktik langsung (hands-on) yang mengarahkan peserta menerjemahkan ide menjadi konten siap pakai dengan bantuan AI, termasuk penyusunan workflow produksi yang efisien dan konsisten.",
+    "format_clean": "Workshop",
+    "speaker_roles": [
+      "Copywriting Freelancer"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q1E04",
+    "doc_name": "INT_ ToR AI Connect Bandung.pdf",
+    "source_tor": "ToR – AI Connect Bandung: From Idea to Income"
+  },
+  {
+    "doc_id": "DOC_06",
+    "event_title": "Digital Talks: AI & the Creator Economy – How AI Reshapes Creative Work",
+    "pages": [
+      2
+    ],
+    "date_text": "Sabtu, 14 Februari 2026",
+    "date_iso": "2026-02-14",
+    "weekday": "Sabtu",
+    "time_start": "13:00",
+    "time_end": "15:00",
+    "location_mode": null,
+    "format_raw": "Work Webinar yang membahas perubahan pola kerja kreator dan peluang di ekosistem gig economy akibat perkembangan AI, dilengkapi dengan sesi tanya jawab interaktif.",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "Founder Smartgen Institute"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q1E05",
+    "doc_name": "INT_ ToR AI Connect Bandung.pdf",
+    "source_tor": "ToR – AI Connect Bandung: From Idea to Income"
+  },
+  {
+    "doc_id": "DOC_06",
+    "event_title": "AI Connect: From Content to Income – AI for Monetization & Gig Readiness",
+    "pages": [
+      2
+    ],
+    "date_text": "Sabtu, 21 Februari 2026",
+    "date_iso": "2026-02-21",
+    "weekday": "Sabtu",
+    "time_start": "13:00",
+    "time_end": "15:00",
+    "location_mode": null,
+    "format_raw": "Readiness Sesi pembelajaran yang berfokus pada strategi monetisasi konten, pemetaan model bisnis kreator, serta kesiapan profesional memasuki ekosistem gig economy dengan dukungan AI.",
+    "format_clean": "Workshop",
+    "speaker_roles": [
+      "AI Content Creator [SOCIAL_HANDLE]"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q1E06",
+    "doc_name": "INT_ ToR AI Connect Bandung.pdf",
+    "source_tor": "ToR – AI Connect Bandung: From Idea to Income"
+  },
+  {
+    "doc_id": "DOC_06",
+    "event_title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+    "pages": [
+      2
+    ],
+    "date_text": "Minggu, 1 Maret 2026",
+    "date_iso": "2026-03-01",
+    "weekday": "Minggu",
+    "time_start": "13:00",
+    "time_end": "15:00",
+    "location_mode": null,
+    "format_raw": "Human Value Webinar yang menekankan pentingnya etika dan tanggung jawab dalam penggunaan AI, khususnya terkait orisinalitas, hak kekayaan intelektual, dan nilai kemanusiaan dalam industri kreatif.",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "Solution Architect Telkom Indonesia"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q1E07",
+    "doc_name": "INT_ ToR AI Connect Bandung.pdf",
+    "source_tor": "ToR – AI Connect Bandung: From Idea to Income"
+  },
+  {
+    "doc_id": "DOC_06",
+    "event_title": "Digital Talks: Next-Gen Digital Talent – Preparing for AI-Powered Careers",
+    "pages": [
+      2
+    ],
+    "date_text": "Sabtu, 7 Maret 2026",
+    "date_iso": "2026-03-07",
+    "weekday": "Sabtu",
+    "time_start": "13:00",
+    "time_end": "15:00",
+    "location_mode": null,
+    "format_raw": "Careers Webinar penutup yang membahas kesiapan karier talenta digital di era AI, termasuk mindset profesional, standar industri, dan strategi adaptasi berkelanjutan.",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "AI Content Creator [SOCIAL_HANDLE]"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q1E08",
+    "doc_name": "INT_ ToR AI Connect Bandung.pdf",
+    "source_tor": "ToR – AI Connect Bandung: From Idea to Income"
+  },
+  {
+    "doc_id": "DOC_07",
+    "event_title": "Digital Taks: AI Compass: Navigating the Future of Business",
+    "pages": [
+      2
+    ],
+    "date_text": "Sabtu, 22 Agustus 2026",
+    "date_iso": "2026-08-22",
+    "weekday": "Sabtu",
+    "time_start": "09:30",
+    "time_end": "12:00",
+    "location_mode": null,
+    "format_raw": "Workshop interaktif yang membantu peserta memahami bagaimana AI dapat meningkatkan cara bekerja, mengenali peluang implementasi AI, serta mengeksplorasi berbagai AI tools untuk kebutuhan profesional dan bisnis.",
+    "format_clean": "Workshop",
+    "speaker_roles": [
+      "Co-Founder of ICHIBOT (to be"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q3E01",
+    "doc_name": "INT_ ToR How AI Fits You (Q3 Event) (3).pdf",
+    "source_tor": "ToR – How AI Fits You"
+  },
+  {
+    "doc_id": "DOC_07",
+    "event_title": "Digital Talks: AI Opportunity: Discovering AI Use Case",
+    "pages": [
+      2
+    ],
+    "date_text": "Sabtu, 29 Agustus 2026",
+    "date_iso": "2026-08-29",
+    "weekday": "Sabtu",
+    "time_start": "09:00",
+    "time_end": "12:00",
+    "location_mode": null,
+    "format_raw": "Workshop yang membimbing peserta mengidentifikasi permasalahan nyata dan mengubahnya menjadi AI use case melalui studi kasus dan sesi ideasi.",
+    "format_clean": "Workshop",
+    "speaker_roles": [
+      "Marketing Specialist Antares Eazy (to be"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q3E02",
+    "doc_name": "INT_ ToR How AI Fits You (Q3 Event) (3).pdf",
+    "source_tor": "ToR – How AI Fits You"
+  },
+  {
+    "doc_id": "DOC_07",
+    "event_title": "Digital Talks: AI Forum: Where Innovation Meets Business",
+    "pages": [
+      2
+    ],
+    "date_text": "Minggu, 6 September 2026",
+    "date_iso": "2026-09-06",
+    "weekday": "Minggu",
+    "time_start": "09:30",
+    "time_end": "12:00",
+    "location_mode": null,
+    "format_raw": "Panel discussion bersama startup AI dan pelaku industri mengenai implementasi AI, peluang bisnis, tantangan adopsi, serta perkembangan AI di berbagai sektor industri.",
+    "format_clean": "Panel Discussion",
+    "speaker_roles": [
+      "Business Development EasternStack",
+      "CEO of Curaweda (belum dikonfirmasi)",
+      "CEO of Kazee Digital Indonesia (belum dikonfirmasi)"
+    ],
+    "speaker_count": 3,
+    "m1_event_id": "Q3E03",
+    "doc_name": "INT_ ToR How AI Fits You (Q3 Event) (3).pdf",
+    "source_tor": "ToR – How AI Fits You"
+  },
+  {
+    "doc_id": "DOC_07",
+    "event_title": "Digital Talks: AI Coding: Build Your Best Startup",
+    "pages": [
+      2
+    ],
+    "date_text": "Senin, 7 September 2026",
+    "date_iso": "2026-09-07",
+    "weekday": "Senin",
+    "time_start": "09:30",
+    "time_end": "12:00",
+    "location_mode": null,
+    "format_raw": "Hands-on workshop bersama EasternStack untuk mempraktikkan AI-assisted coding menggunakan Qoder dan Mule Run sebagai produk dari Alibaba Cloud dalam pengembangan produk startup.",
+    "format_clean": "Workshop",
+    "speaker_roles": [
+      "Solution Architect of EasternStack"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": null,
+    "doc_name": "INT_ ToR How AI Fits You (Q3 Event) (3).pdf",
+    "source_tor": "ToR – How AI Fits You"
+  },
+  {
+    "doc_id": "DOC_07",
+    "event_title": "AI Clinic for Business: Tech for Growth: Build Smarter Solutions",
+    "pages": [
+      2
+    ],
+    "date_text": "Selasa, 15 September 2026",
+    "date_iso": "2026-09-15",
+    "weekday": "Selasa",
+    "time_start": "13:00",
+    "time_end": "17:00",
+    "location_mode": "offline",
+    "format_raw": "Coaching clinic yang berfokus pada implementasi teknologi dan AI untuk product development, validasi solusi, serta pengembangan use case sesuai kebutuhan bisnis startup.",
+    "format_clean": "AI Clinic",
+    "speaker_roles": [
+      "Garuda Spark (belum dikonfirmasi)"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q3E05",
+    "doc_name": "INT_ ToR How AI Fits You (Q3 Event) (3).pdf",
+    "source_tor": "ToR – How AI Fits You"
+  },
+  {
+    "doc_id": "DOC_07",
+    "event_title": "AI Clinic for Business: Grow Your Business: Unlock Your Next Growth",
+    "pages": [
+      2
+    ],
+    "date_text": "Selasa, 15 September 2026",
+    "date_iso": "2026-09-15",
+    "weekday": "Selasa",
+    "time_start": "13:00",
+    "time_end": "17:00",
+    "location_mode": "offline",
+    "format_raw": "Coaching clinic yang membantu startup dan business owner meningkatkan revenue, mengoptimalkan operasional, serta menyusun strategi pertumbuhan bisnis berbasis AI.",
+    "format_clean": "AI Clinic",
+    "speaker_roles": [
+      "Country Excecutive of Moria Ventures (to"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q3E06",
+    "doc_name": "INT_ ToR How AI Fits You (Q3 Event) (3).pdf",
+    "source_tor": "ToR – How AI Fits You"
+  },
+  {
+    "doc_id": "DOC_10",
+    "event_title": "Everyday AI : How to Work Smarter, Not Harder",
+    "pages": [
+      2,
+      7
+    ],
+    "date_text": "Sabtu, 1 November 2025",
+    "date_iso": "2025-11-01",
+    "weekday": "Sabtu",
+    "time_start": null,
+    "time_end": null,
+    "location_mode": "online",
+    "format_raw": "",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "Program Lead Telkom AI Center of"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q4E01",
+    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
+    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
+  },
+  {
+    "doc_id": "DOC_10",
+    "event_title": "Creative AI : Unlocking Your Professional Potential",
+    "pages": [
+      3
+    ],
+    "date_text": "Minggu, 2 November 2025",
+    "date_iso": "2025-11-02",
+    "weekday": "Minggu",
+    "time_start": "10:00",
+    "time_end": "12:00",
+    "location_mode": "online",
+    "format_raw": "",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "AI Engineer | Content Creator AI |"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": null,
+    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
+    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
+  },
+  {
+    "doc_id": "DOC_10",
+    "event_title": "Grow with GPT : Art of Prompting 101",
+    "pages": [
+      4
+    ],
+    "date_text": "Jumat, 7 November 2025",
+    "date_iso": "2025-11-07",
+    "weekday": "Jumat",
+    "time_start": "19:00",
+    "time_end": "21:00",
+    "location_mode": "online",
+    "format_raw": "",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "Chief Executive Officer | Founder"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": null,
+    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
+    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
+  },
+  {
+    "doc_id": "DOC_10",
+    "event_title": "AI & Society: How Technology Shapes Our Lives",
+    "pages": [
+      4,
+      9
+    ],
+    "date_text": "Sabtu, 8 November 2025",
+    "date_iso": "2025-11-08",
+    "weekday": "Sabtu",
+    "time_start": null,
+    "time_end": null,
+    "location_mode": "online",
+    "format_raw": "",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "Chief Operating Officer"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q4E04",
+    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
+    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
+  },
+  {
+    "doc_id": "DOC_10",
+    "event_title": "Demystifying AI: What It Means for Us",
+    "pages": [
+      5,
+      9
+    ],
+    "date_text": "Minggu, 9 November 2025",
+    "date_iso": "2025-11-09",
+    "weekday": "Minggu",
+    "time_start": null,
+    "time_end": null,
+    "location_mode": "online",
+    "format_raw": "",
+    "format_clean": "Webinar",
+    "speaker_roles": [
+      "Content Creator [SOCIAL_HANDLE]"
+    ],
+    "speaker_count": 1,
+    "m1_event_id": "Q4E05",
+    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
+    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
+  },
+  {
+    "doc_id": "DOC_10",
+    "event_title": "AI & The Future of Work: How AI Transforms the Way We Learn, Work, and Create Value",
+    "pages": [
+      6,
+      10
+    ],
+    "date_text": "Kamis, 13 November 2025",
+    "date_iso": "2025-11-13",
+    "weekday": "Kamis",
+    "time_start": null,
+    "time_end": null,
+    "location_mode": "online",
+    "format_raw": "",
+    "format_clean": "Panel Discussion",
+    "speaker_roles": [],
+    "speaker_count": 0,
+    "m1_event_id": "Q4E06",
+    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
+    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
+  },
+  {
+    "doc_id": "DOC_10",
+    "event_title": "Digital Talks: Creative AI – Turning Prompts into Possibilities 🗓",
+    "pages": [
+      8
+    ],
+    "date_text": "Minggu, 2 November 2025",
+    "date_iso": "2025-11-02",
+    "weekday": "Minggu",
+    "time_start": null,
+    "time_end": null,
+    "location_mode": null,
+    "format_raw": "",
+    "format_clean": "unknown",
+    "speaker_roles": [],
+    "speaker_count": 0,
+    "m1_event_id": "Q4E02",
+    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
+    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
+  },
+  {
+    "doc_id": "DOC_10",
+    "event_title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential 🗓",
+    "pages": [
+      8
+    ],
+    "date_text": "Jumat, 7 November 2025",
+    "date_iso": "2025-11-07",
+    "weekday": "Jumat",
+    "time_start": null,
+    "time_end": null,
+    "location_mode": null,
+    "format_raw": "",
+    "format_clean": "unknown",
+    "speaker_roles": [],
+    "speaker_count": 0,
+    "m1_event_id": "Q4E03",
+    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
+    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
+  }
+]

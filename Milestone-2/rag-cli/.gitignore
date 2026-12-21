@@ -1,0 +1,22 @@
+# Environment & secrets (NEVER commit real keys)
+.env
+*.env
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Large model / index caches (reproducible via python src/m2_retrieve.py & m2_embed_onnx.py)
+artifacts/corpus_index/*.npy
+artifacts/models/*.onnx
+artifacts/models/*.onnx.data
+artifacts/runs/*.jsonl
+!artifacts/runs/v1_baseline/*.jsonl
+
+# OS noise
+.DS_Store
+Thumbs.db

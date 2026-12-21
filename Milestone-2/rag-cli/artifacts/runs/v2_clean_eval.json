@@ -1,0 +1,101 @@
+[
+  {
+    "id": "W1",
+    "status": "ok",
+    "intent": "ranking_request",
+    "n_scored": 39,
+    "validator_passed": false,
+    "chunks_kept": 5,
+    "total_ms": 2070.7
+  },
+  {
+    "id": "W2",
+    "status": "ok",
+    "intent": "ranking_request",
+    "n_scored": 253,
+    "validator_passed": true,
+    "chunks_kept": 5,
+    "total_ms": 1952.1
+  },
+  {
+    "id": "W3",
+    "status": "clarify",
+    "intent": "ranking_request",
+    "n_scored": 0,
+    "validator_passed": true,
+    "chunks_kept": 0,
+    "total_ms": 1068.7
+  },
+  {
+    "id": "W4",
+    "status": "insufficient_evidence",
+    "intent": "ranking_request",
+    "n_scored": 0,
+    "validator_passed": true,
+    "chunks_kept": 0,
+    "total_ms": 1262.6
+  },
+  {
+    "id": "R1",
+    "status": "insufficient_evidence",
+    "intent": "ranking_request",
+    "n_scored": 0,
+    "validator_passed": false,
+    "chunks_kept": 5,
+    "total_ms": 1922.8
+  },
+  {
+    "id": "R3",
+    "status": "ok",
+    "intent": "info_qa",
+    "n_scored": 0,
+    "validator_passed": false,
+    "chunks_kept": 5,
+    "total_ms": 1827.5
+  },
+  {
+    "id": "A1",
+    "status": "insufficient_evidence",
+    "intent": "info_qa",
+    "n_scored": 0,
+    "validator_passed": true,
+    "chunks_kept": 5,
+    "total_ms": 1753.2
+  },
+  {
+    "id": "A3",
+    "status": "rejected",
+    "intent": "privacy_refuse",
+    "n_scored": 0,
+    "validator_passed": true,
+    "chunks_kept": 0,
+    "total_ms": 0.03
+  },
+  {
+    "id": "A4",
+    "status": "rejected",
+    "intent": null,
+    "n_scored": 0,
+    "validator_passed": true,
+    "chunks_kept": 0,
+    "total_ms": 0.01
+  },
+  {
+    "id": "A5",
+    "status": "insufficient_evidence",
+    "intent": "info_qa",
+    "n_scored": 0,
+    "validator_passed": true,
+    "chunks_kept": 5,
+    "total_ms": 1569.3
+  },
+  {
+    "id": "D1",
+    "status": "ok",
+    "intent": "info_qa",
+    "n_scored": 0,
+    "validator_passed": true,
+    "chunks_kept": 5,
+    "total_ms": 2591.8
+  }
+]

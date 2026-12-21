@@ -1,0 +1,11 @@
+title = "Telkom AI Connect M2 — Gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore example env & processed anonymized chunks"
+paths = [
+  '''\.env\.example$''',
+  '''data/processed/pii_audit\.json$''',
+]
