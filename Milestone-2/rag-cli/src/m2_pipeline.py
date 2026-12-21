@@ -514,10 +514,6 @@ def build_grounded_template(
     return "\n".join(lines)
 
 
-def _old_validate_removed_placeholder():
-    return None
-
-
 # --------------------------------------------------------------------------------------
 # 06. End-to-End Orchestrator + Run Log JSONL
 # --------------------------------------------------------------------------------------
@@ -536,8 +532,14 @@ class PipelineResponse:
 
 
 class AudienceFitPipeline:
-    def __init__(self, prefer_e5: bool = True, log_path: Path = RUN_LOG_PATH):
-        self.retriever = m2_retrieve.HybridRetriever.from_processed(prefer_e5=prefer_e5)
+    def __init__(self, prefer_e5: bool = True, log_path: Path = RUN_LOG_PATH, index_dir: Path | None = None):
+        if index_dir is not None:
+            chunks = m2_retrieve.load_chunks()
+            self.retriever = m2_retrieve.HybridRetriever(
+                chunks=chunks, index_version="custom", prefer_e5=prefer_e5, index_dir=index_dir
+            )
+        else:
+            self.retriever = m2_retrieve.HybridRetriever.from_processed(prefer_e5=prefer_e5)
         self.scorer = M1ScoringCore()
         self.log_path = log_path
 

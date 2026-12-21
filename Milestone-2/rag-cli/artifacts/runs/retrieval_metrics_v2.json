@@ -1,0 +1,387 @@
+{
+  "k": 5,
+  "n_queries": 8,
+  "embed_backend": "onnxruntime_int8:intfloat/multilingual-e5-small",
+  "embed_provider": "e5_onnx_int8",
+  "modes": {
+    "bm25": {
+      "recall_at_5": 0.9375,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.9516,
+      "recall_at_k": 0.9375,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 0.9516,
+      "per_query": [
+        {
+          "id": "Q1_format",
+          "query": "Apa bedanya 4 format program Telkom AI Connect: Digital Talks, AI Connect, AI Clinic, dan Panel Discussion?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_05",
+            "DOC_07",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q2_taxonomy",
+          "query": "Bagaimana struktur Event Topic Taxonomy dan hubungan sibling topic untuk event Prompt Engineering?",
+          "expected_docs": [
+            "DOC_04",
+            "DOC_01"
+          ],
+          "retrieved_docs": [
+            "DOC_04",
+            "DOC_05"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.6131
+        },
+        {
+          "id": "Q3_targeting",
+          "query": "Apa saja kategori segmen target audience seperti Student atau pelaku bisnis dalam Audience Targetting Guideline?",
+          "expected_docs": [
+            "DOC_02"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_05"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q4_strategy",
+          "query": "Mengapa peserta yang pernah hadir pada banyak event sebelumnya tidak otomatis relevan untuk Audience Fit dan Invitation Ranking?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q5_metrics",
+          "query": "Berapa total digital talent, talenta tersertifikasi, dan jumlah tema kegiatan Telkom AI Connect?",
+          "expected_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q6_tor_q1",
+          "query": "Jadwal workshop AI Connect From Zero to Idea dan AI Clinic for Business di Bandung pada Januari 2026",
+          "expected_docs": [
+            "DOC_06"
+          ],
+          "retrieved_docs": [
+            "DOC_06",
+            "DOC_08"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q7_tor_q3",
+          "query": "Rangkaian kegiatan How AI Fits You termasuk AI Coding Build Your Best Startup pada Agustus September 2026",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_07",
+            "DOC_08"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q8_tor_nov",
+          "query": "Detail webinar Digital Talks Empowering the Next Generation of AI Talent seperti Everyday AI dan Grow with GPT November 2025",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10",
+            "DOC_08"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        }
+      ]
+    },
+    "dense": {
+      "recall_at_5": 0.875,
+      "mrr_at_5": 0.7292,
+      "ndcg_at_5": 0.7202,
+      "recall_at_k": 0.875,
+      "mrr_at_k": 0.7292,
+      "ndcg_at_k": 0.7202,
+      "per_query": [
+        {
+          "id": "Q1_format",
+          "query": "Apa bedanya 4 format program Telkom AI Connect: Digital Talks, AI Connect, AI Clinic, dan Panel Discussion?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_09",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q2_taxonomy",
+          "query": "Bagaimana struktur Event Topic Taxonomy dan hubungan sibling topic untuk event Prompt Engineering?",
+          "expected_docs": [
+            "DOC_04",
+            "DOC_01"
+          ],
+          "retrieved_docs": [
+            "DOC_04"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.6131
+        },
+        {
+          "id": "Q3_targeting",
+          "query": "Apa saja kategori segmen target audience seperti Student atau pelaku bisnis dalam Audience Targetting Guideline?",
+          "expected_docs": [
+            "DOC_02"
+          ],
+          "retrieved_docs": [
+            "DOC_02"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q4_strategy",
+          "query": "Mengapa peserta yang pernah hadir pada banyak event sebelumnya tidak otomatis relevan untuk Audience Fit dan Invitation Ranking?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_01"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.3869
+        },
+        {
+          "id": "Q5_metrics",
+          "query": "Berapa total digital talent, talenta tersertifikasi, dan jumlah tema kegiatan Telkom AI Connect?",
+          "expected_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "retrieved_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q6_tor_q1",
+          "query": "Jadwal workshop AI Connect From Zero to Idea dan AI Clinic for Business di Bandung pada Januari 2026",
+          "expected_docs": [
+            "DOC_06"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_06",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
+        },
+        {
+          "id": "Q7_tor_q3",
+          "query": "Rangkaian kegiatan How AI Fits You termasuk AI Coding Build Your Best Startup pada Agustus September 2026",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_04",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
+        },
+        {
+          "id": "Q8_tor_nov",
+          "query": "Detail webinar Digital Talks Empowering the Next Generation of AI Talent seperti Everyday AI dan Grow with GPT November 2025",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_04",
+            "DOC_08",
+            "DOC_10",
+            "DOC_06"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.3333,
+          "ndcg_at_k": 0.5
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_5": 0.9375,
+      "mrr_at_5": 0.9375,
+      "ndcg_at_5": 0.9133,
+      "recall_at_k": 0.9375,
+      "mrr_at_k": 0.9375,
+      "ndcg_at_k": 0.9133,
+      "per_query": [
+        {
+          "id": "Q1_format",
+          "query": "Apa bedanya 4 format program Telkom AI Connect: Digital Talks, AI Connect, AI Clinic, dan Panel Discussion?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_09",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q2_taxonomy",
+          "query": "Bagaimana struktur Event Topic Taxonomy dan hubungan sibling topic untuk event Prompt Engineering?",
+          "expected_docs": [
+            "DOC_04",
+            "DOC_01"
+          ],
+          "retrieved_docs": [
+            "DOC_04"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.6131
+        },
+        {
+          "id": "Q3_targeting",
+          "query": "Apa saja kategori segmen target audience seperti Student atau pelaku bisnis dalam Audience Targetting Guideline?",
+          "expected_docs": [
+            "DOC_02"
+          ],
+          "retrieved_docs": [
+            "DOC_02"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q4_strategy",
+          "query": "Mengapa peserta yang pernah hadir pada banyak event sebelumnya tidak otomatis relevan untuk Audience Fit dan Invitation Ranking?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_01",
+            "DOC_05",
+            "DOC_08"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6934
+        },
+        {
+          "id": "Q5_metrics",
+          "query": "Berapa total digital talent, talenta tersertifikasi, dan jumlah tema kegiatan Telkom AI Connect?",
+          "expected_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "retrieved_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q6_tor_q1",
+          "query": "Jadwal workshop AI Connect From Zero to Idea dan AI Clinic for Business di Bandung pada Januari 2026",
+          "expected_docs": [
+            "DOC_06"
+          ],
+          "retrieved_docs": [
+            "DOC_06",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q7_tor_q3",
+          "query": "Rangkaian kegiatan How AI Fits You termasuk AI Coding Build Your Best Startup pada Agustus September 2026",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "Q8_tor_nov",
+          "query": "Detail webinar Digital Talks Empowering the Next Generation of AI Talent seperti Everyday AI dan Grow with GPT November 2025",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10",
+            "DOC_06"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        }
+      ]
+    }
+  }
+}

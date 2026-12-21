@@ -32,7 +32,7 @@
     "weekday": "Kamis",
     "time_start": "13:00",
     "time_end": "17:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Program coaching clinic intensif yang ditujukan bagi UMKM dan pelaku usaha kreatif. Kegiatan difokuskan pada pembahasan permasalahan nyata bisnis peserta, pemanfaatan AI untuk efisiensi produksi konten, serta penguatan branding dan daya saing usaha.",
     "format_clean": "AI Clinic",
     "speaker_roles": [
@@ -54,7 +54,7 @@
     "weekday": "Sabtu",
     "time_start": "13:00",
     "time_end": "15:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Sustainable Income Webinar edukatif yang membahas dasar-dasar gig economy, pola kerja berbasis proyek, serta strategi pengelolaan skill dan penghasilan agar berkelanjutan.",
     "format_clean": "Webinar",
     "speaker_roles": [
@@ -76,7 +76,7 @@
     "weekday": "Minggu",
     "time_start": "13:00",
     "time_end": "15:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Workshop berbasis praktik langsung (hands-on) yang mengarahkan peserta menerjemahkan ide menjadi konten siap pakai dengan bantuan AI, termasuk penyusunan workflow produksi yang efisien dan konsisten.",
     "format_clean": "Workshop",
     "speaker_roles": [
@@ -98,7 +98,7 @@
     "weekday": "Sabtu",
     "time_start": "13:00",
     "time_end": "15:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Work Webinar yang membahas perubahan pola kerja kreator dan peluang di ekosistem gig economy akibat perkembangan AI, dilengkapi dengan sesi tanya jawab interaktif.",
     "format_clean": "Webinar",
     "speaker_roles": [
@@ -120,7 +120,7 @@
     "weekday": "Sabtu",
     "time_start": "13:00",
     "time_end": "15:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Readiness Sesi pembelajaran yang berfokus pada strategi monetisasi konten, pemetaan model bisnis kreator, serta kesiapan profesional memasuki ekosistem gig economy dengan dukungan AI.",
     "format_clean": "Workshop",
     "speaker_roles": [
@@ -142,7 +142,7 @@
     "weekday": "Minggu",
     "time_start": "13:00",
     "time_end": "15:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Human Value Webinar yang menekankan pentingnya etika dan tanggung jawab dalam penggunaan AI, khususnya terkait orisinalitas, hak kekayaan intelektual, dan nilai kemanusiaan dalam industri kreatif.",
     "format_clean": "Webinar",
     "speaker_roles": [
@@ -164,7 +164,7 @@
     "weekday": "Sabtu",
     "time_start": "13:00",
     "time_end": "15:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Careers Webinar penutup yang membahas kesiapan karier talenta digital di era AI, termasuk mindset profesional, standar industri, dan strategi adaptasi berkelanjutan.",
     "format_clean": "Webinar",
     "speaker_roles": [
@@ -186,7 +186,7 @@
     "weekday": "Sabtu",
     "time_start": "09:30",
     "time_end": "12:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Workshop interaktif yang membantu peserta memahami bagaimana AI dapat meningkatkan cara bekerja, mengenali peluang implementasi AI, serta mengeksplorasi berbagai AI tools untuk kebutuhan profesional dan bisnis.",
     "format_clean": "Workshop",
     "speaker_roles": [
@@ -208,7 +208,7 @@
     "weekday": "Sabtu",
     "time_start": "09:00",
     "time_end": "12:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Workshop yang membimbing peserta mengidentifikasi permasalahan nyata dan mengubahnya menjadi AI use case melalui studi kasus dan sesi ideasi.",
     "format_clean": "Workshop",
     "speaker_roles": [
@@ -230,7 +230,7 @@
     "weekday": "Minggu",
     "time_start": "09:30",
     "time_end": "12:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Panel discussion bersama startup AI dan pelaku industri mengenai implementasi AI, peluang bisnis, tantangan adopsi, serta perkembangan AI di berbagai sektor industri.",
     "format_clean": "Panel Discussion",
     "speaker_roles": [
@@ -254,14 +254,14 @@
     "weekday": "Senin",
     "time_start": "09:30",
     "time_end": "12:00",
-    "location_mode": null,
+    "location_mode": "online",
     "format_raw": "Hands-on workshop bersama EasternStack untuk mempraktikkan AI-assisted coding menggunakan Qoder dan Mule Run sebagai produk dari Alibaba Cloud dalam pengembangan produk startup.",
     "format_clean": "Workshop",
     "speaker_roles": [
       "Solution Architect of EasternStack"
     ],
     "speaker_count": 1,
-    "m1_event_id": null,
+    "m1_event_id": "Q3E04",
     "doc_name": "INT_ ToR How AI Fits You (Q3 Event) (3).pdf",
     "source_tor": "ToR – How AI Fits You"
   },
@@ -336,7 +336,8 @@
     "doc_id": "DOC_10",
     "event_title": "Creative AI : Unlocking Your Professional Potential",
     "pages": [
-      3
+      3,
+      8
     ],
     "date_text": "Minggu, 2 November 2025",
     "date_iso": "2025-11-02",
@@ -350,7 +351,7 @@
       "AI Engineer | Content Creator AI |"
     ],
     "speaker_count": 1,
-    "m1_event_id": null,
+    "m1_event_id": "Q4E02",
     "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
     "source_tor": "ToR – Empowering the Next Generation of AI Talent"
   },
@@ -358,7 +359,8 @@
     "doc_id": "DOC_10",
     "event_title": "Grow with GPT : Art of Prompting 101",
     "pages": [
-      4
+      4,
+      8
     ],
     "date_text": "Jumat, 7 November 2025",
     "date_iso": "2025-11-07",
@@ -372,7 +374,7 @@
       "Chief Executive Officer | Founder"
     ],
     "speaker_count": 1,
-    "m1_event_id": null,
+    "m1_event_id": "Q4E03",
     "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
     "source_tor": "ToR – Empowering the Next Generation of AI Talent"
   },
@@ -440,46 +442,6 @@
     "speaker_roles": [],
     "speaker_count": 0,
     "m1_event_id": "Q4E06",
-    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
-    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
-  },
-  {
-    "doc_id": "DOC_10",
-    "event_title": "Digital Talks: Creative AI – Turning Prompts into Possibilities 🗓",
-    "pages": [
-      8
-    ],
-    "date_text": "Minggu, 2 November 2025",
-    "date_iso": "2025-11-02",
-    "weekday": "Minggu",
-    "time_start": null,
-    "time_end": null,
-    "location_mode": null,
-    "format_raw": "",
-    "format_clean": "unknown",
-    "speaker_roles": [],
-    "speaker_count": 0,
-    "m1_event_id": "Q4E02",
-    "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
-    "source_tor": "ToR – Empowering the Next Generation of AI Talent"
-  },
-  {
-    "doc_id": "DOC_10",
-    "event_title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential 🗓",
-    "pages": [
-      8
-    ],
-    "date_text": "Jumat, 7 November 2025",
-    "date_iso": "2025-11-07",
-    "weekday": "Jumat",
-    "time_start": null,
-    "time_end": null,
-    "location_mode": null,
-    "format_raw": "",
-    "format_clean": "unknown",
-    "speaker_roles": [],
-    "speaker_count": 0,
-    "m1_event_id": "Q4E03",
     "doc_name": "ToR _AI Connect _ Empowering the Next Generation of AI Talent_.pdf",
     "source_tor": "ToR – Empowering the Next Generation of AI Talent"
   }

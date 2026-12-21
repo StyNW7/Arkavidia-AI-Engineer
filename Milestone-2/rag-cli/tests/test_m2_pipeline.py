@@ -42,7 +42,7 @@ def test_m1_exact_reproducibility_diff_zero():
 
 
 def test_end_to_end_scenarios_offline_fallback(tmp_path):
-    pipe = m2_pipeline.AudienceFitPipeline(prefer_e5=False, log_path=tmp_path / "log.jsonl")
+    pipe = m2_pipeline.AudienceFitPipeline(prefer_e5=False, log_path=tmp_path / "log.jsonl", index_dir=tmp_path / "idx")
 
     # Skenario 1: happy path workshop Bandung
     r1 = pipe.run(

@@ -23,6 +23,8 @@
     ·
     <a href="docs/Laporan_Evaluasi_Kualitatif_M2.md">Laporan Evaluasi</a>
     ·
+    <a href="docs/KNOWLEDGE_MAP.md">Knowledge Map</a>
+    ·
     <a href="src/m2_chat.py">Terminal Chat MVP</a>
   </p>
 </div>
@@ -114,6 +116,7 @@ path-project-Milestone2/
 │   └── raw/                        # Korpus Dokumen Pengetahuan (10 PDF resmi partner)
 ├── docs/
 │   ├── Guideline Milestone 2 - AI Engineering.md
+│   ├── KNOWLEDGE_MAP.md            # Pemetaan 4 modul Dicoding + buku RAG + Arkavidia Day 3/4/6
 │   └── Laporan_Evaluasi_Kualitatif_M2.md
 ├── notebooks/
 │   ├── nb_path.py                  # Helper resolusi root proyek & sys.path src/
@@ -194,6 +197,7 @@ python -m pytest tests/ -v
 - [x] Hybrid Retrieval: `BM25Okapi` + `FAISS E5` + `RRF` + metric-fact pairing (`DOC_09` & `DOC_03`)
 - [x] Exact M1 Integration: `C_Pruned_6TPP` paralel (`~0.65 s`, `MAX ABS DIFF = 0.0`)
 - [x] Interactive Terminal MVP (`src/m2_chat.py`): TTFT, context budgeting, neutral few-shot, negation-aware validator, hard gate M1, multi-turn memory
+- [x] Template refactoring (`python-data-science-template` + `Best-README-template`) & `KNOWLEDGE_MAP.md`
 - [ ] Run v2 clean benchmark dengan Ollama `qwen2.5:3b` (untuk perbandingan *before–after* laporan BAB 4.5.3)
 - [ ] Finalisasi Deck gabungan M1 + M2 (`AI_M2_Kelompok3_Deck.pdf`) sebelum **Jumat, 25 Desember 2026, 23.59 WIB**
 
@@ -203,6 +207,7 @@ python -m pytest tests/ -v
 ## Acknowledgments & References
 
 * **Academya Arkavidia 11.0 — AI Engineer** (*Session 3: Deep Learning*, *Session 4: LLM & Prompt Engineering*, *Session 6: Model Serving & RAG*)
+* **Dicoding Indonesia — *Belajar Fundamental Deep Learning*** (NLP, Sistem Rekomendasi, Generative AI, Konversi Model ML) — lihat rincian di [`docs/KNOWLEDGE_MAP.md`](docs/KNOWLEDGE_MAP.md)
 * **Datasans (2026)** — *Panduan Lengkap RAG* & kode pendamping `ragkit/`
 * **Cormack et al. (2009)** — *Reciprocal Rank Fusion* (SIGIR 2009)
 * **Wang et al. (2024)** — *Multilingual E5 Text Embeddings* (`intfloat/multilingual-e5-small`)

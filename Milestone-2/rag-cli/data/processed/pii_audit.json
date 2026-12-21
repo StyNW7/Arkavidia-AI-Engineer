@@ -1,9 +1,9 @@
 {
   "policy": "typed placeholders; nilai asli tidak disimpan; nama orang -> [PERSON_nn] konsisten lintas dokumen",
   "totals": {
-    "PHONE": 4,
     "SOCIAL_HANDLE": 12,
     "PERSON": 50,
+    "PHONE": 4,
     "ZOOM_URL": 12
   },
   "per_doc": {

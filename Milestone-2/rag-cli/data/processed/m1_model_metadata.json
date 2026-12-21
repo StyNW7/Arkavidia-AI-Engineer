@@ -1,0 +1,122 @@
+{
+  "model_id": "C_Pruned_6TPP_5seed_CatBoost (tpp_catboost_pipeline.pkl)",
+  "n_ensemble_models": 5,
+  "observation_cutoff_days": 7,
+  "dataset_summary": {
+    "total_events": 20,
+    "total_registrations": 858,
+    "unique_synthetic_users": 253,
+    "last_event_date": "2026-09-15",
+    "last_events": [
+      {
+        "event_id": "Q3E05",
+        "event_date": "2026-09-15",
+        "format_clean": "AI Clinic"
+      },
+      {
+        "event_id": "Q3E06",
+        "event_date": "2026-09-15",
+        "format_clean": "AI Clinic"
+      }
+    ],
+    "synthetic_disclaimer": "Seluruh identitas kandidat (G0001 dst.) bersifat sintetis."
+  },
+  "feature_contract": {
+    "num_cols": [
+      "user_past_freq",
+      "is_low_history",
+      "days_since_last_event",
+      "missed_events_since_last_visit",
+      "user_engagement_velocity",
+      "user_avg_lead_time",
+      "user_std_lead_time",
+      "user_format_opportunity_rate",
+      "is_repeat_same_format",
+      "is_new_format_for_user",
+      "is_double_header_day",
+      "event_seq_in_batch",
+      "is_batch_opener",
+      "event_dow_sin",
+      "event_dow_cos",
+      "is_event_weekend",
+      "competing_events_7d",
+      "days_since_prev_event_global",
+      "user_format_smoothed_affinity",
+      "topic_svd_1",
+      "topic_svd_2",
+      "topic_svd_3",
+      "topic_cosine_similarity",
+      "tpp_interarrival_log_mean",
+      "tpp_interarrival_log_std",
+      "tpp_overdue_ratio",
+      "tpp_hawkes_015",
+      "tpp_hawkes_050",
+      "batch_fatigue"
+    ],
+    "cat_cols": [
+      "format_clean",
+      "prev_format_lag1",
+      "prev_format_lag2",
+      "region_group"
+    ],
+    "n_num_cols": 29,
+    "n_cat_cols": 4,
+    "supported_formats": [
+      "AI Clinic",
+      "Learning Session",
+      "Panel Discussion",
+      "Webinar",
+      "Workshop"
+    ],
+    "supported_regions": [
+      "Bali & Nusa Tenggara",
+      "Bandung Raya",
+      "Jabodetabek",
+      "Jawa Tengah & DIY",
+      "Jawa Timur",
+      "Kalimantan & Sulawesi",
+      "Sumatera"
+    ],
+    "unsupported_attributes": [
+      "profesi / pekerjaan",
+      "jabatan / level senioritas",
+      "gaji / penghasilan",
+      "sertifikasi eksternal (mis. Kubernetes, AWS, GCP)",
+      "status kehadiran aktual (data hanya mencatat registrasi)"
+    ]
+  },
+  "reproducibility": {
+    "q3_holdout_rows": 1441,
+    "max_abs_diff_vs_m1": 0.0
+  },
+  "static_charts": {
+    "shap": {
+      "file": "catboost_feature_importance_shap.png",
+      "title": "Feature Importance (SHAP) — Model M1 C_Pruned_6TPP",
+      "description": "Kontribusi fitur utama model CatBoost 5-seed terhadap skor Audience Fit.",
+      "path": "C:\\Users\\Public\\LocalProjects\\Arkavidia\\academya\\AI Engineering\\path-project-Milestone1\\artifacts\\catboost_feature_importance_shap.png",
+      "exists": true
+    },
+    "correlation": {
+      "file": "feature_correlation_heatmap.png",
+      "title": "Feature Correlation Heatmap — Panel Pra-Event M1",
+      "description": "Korelasi antar 29 fitur numerik panel pra-event (cutoff H-7).",
+      "path": "C:\\Users\\Public\\LocalProjects\\Arkavidia\\academya\\AI Engineering\\path-project-Milestone1\\artifacts\\feature_correlation_heatmap.png",
+      "exists": true
+    },
+    "scatter_k35": {
+      "file": "scatter_raw_vs_classification_k35.png",
+      "title": "Scatter Skor vs Klasifikasi (Kuota K=35)",
+      "description": "Perbandingan skor probabilitas mentah vs cut-off kuota undangan K=35.",
+      "path": "C:\\Users\\Public\\LocalProjects\\Arkavidia\\academya\\AI Engineering\\path-project-Milestone1\\artifacts\\scatter_raw_vs_classification_k35.png",
+      "exists": true
+    },
+    "scatter_raw": {
+      "file": "scatter_raw_vs_classification.png",
+      "title": "Scatter Skor Mentah vs Klasifikasi",
+      "description": "Distribusi skor Audience Fit terhadap label registrasi aktual Q3 2026.",
+      "path": "C:\\Users\\Public\\LocalProjects\\Arkavidia\\academya\\AI Engineering\\path-project-Milestone1\\artifacts\\scatter_raw_vs_classification.png",
+      "exists": true
+    }
+  }
+}

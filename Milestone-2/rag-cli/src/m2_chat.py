@@ -37,7 +37,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
+import m2_chart_tool as ChartTool
 import m2_ingest
+import m2_m1_metadata as M1Meta
+import m2_nli_gate as NLIGate
 import m2_pipeline as P
 import m2_retrieve as R
 
@@ -136,7 +139,12 @@ class TokenCounter:
 # 2. System prompt + few-shot (statis, prefix-cache friendly)
 # --------------------------------------------------------------------------------------
 SYSTEM_PROMPT = """Anda asisten penjelas "Audience Fit" Telkom AI Connect untuk tim penyelenggara event.
-Aturan:
+Alur berpikir singkat (Chain-of-Thought) wajib sebelum menjawab:
+<analisis>
+1. Cek kecocokan pertanyaan dengan KONTEKS (apakah ada bukti langsung atau batasan tak didukung?).
+2. Pastikan tidak mengklaim profesi/gaji/sertifikasi/kehadiran pasti dan tidak menulis angka skor M1.
+</analisis>
+Setelah </analisis>, ikuti aturan berikut:
 1. Awali jawaban dengan satu baris: `STATUS: ok`, `STATUS: clarify`, atau `STATUS: insufficient_evidence`.
 2. Jawab Bahasa Indonesia, ringkas (maks 110 kata, bullet padat bila perlu), tanpa tabel, tanpa daftar kandidat, dan tanpa menyalin sintaks internal (seperti JSON atau `format=...; wilayah=...;`).
 3. Hanya gunakan fakta dari blok KONTEKS. WAJIB tempelkan sitasi `[DOC_XX hal.Y]` di akhir setiap kalimat yang memuat klaim dari dokumen.
@@ -162,6 +170,7 @@ FEWSHOT: list[dict] = [
     {
         "role": "assistant",
         "content": (
+            "<analisis>\n1. Bukti [DOC_XX hal.1] cocok dengan sesi praktik.\n2. Tidak ada klaim profesi/skor.\n</analisis>\n"
             "STATUS: ok\nProgram ini sesuai sebagai sesi praktik interaktif yang berfokus pada latihan [DOC_XX hal.1]. "
             "Penjelasan topik dipakai sebagai konteks, sedangkan skor M1 dihitung dari format event dan riwayat registrasi."
         ),
@@ -177,6 +186,7 @@ FEWSHOT: list[dict] = [
     {
         "role": "assistant",
         "content": (
+            "<analisis>\n1. Format dan topik belum disebut.\n2. Minta klarifikasi tanpa sitasi.\n</analisis>\n"
             "STATUS: clarify\nDeskripsi belum cukup untuk dipetakan. Mohon tentukan format kegiatan "
             "(Workshop, Webinar, Panel Discussion, atau AI Clinic) dan fokus topiknya."
         ),
@@ -193,6 +203,7 @@ FEWSHOT: list[dict] = [
     {
         "role": "assistant",
         "content": (
+            "<analisis>\n1. Atribut di luar data korpus/M1.\n2. Tolak tanpa sitasi.\n</analisis>\n"
             "STATUS: insufficient_evidence\nSyarat tersebut tidak tersedia pada korpus dokumen maupun data kandidat historis, "
             "sehingga rekomendasi tidak dapat diproses tanpa bukti yang relevan."
         ),
@@ -574,8 +585,10 @@ def build_conflict_notes(query: str, hits: list[R.Hit]) -> list[str]:
     return notes
 
 
-def clean_llm_artifacts(text: str) -> str:
-    """Normalkan sitasi (DOC_09 hal.1) -> [DOC_09 hal.1] & buang baris bocor 'Skor M1: [DOC_XX]'."""
+def clean_llm_artifacts(text: str, strip_cot: bool = True) -> str:
+    """Normalkan sitasi (DOC_09 hal.1) -> [DOC_09 hal.1], opsional sembunyikan blok <analisis> CoT, & buang baris bocor."""
+    if strip_cot:
+        text = re.sub(r"<analisis>.*?</analisis>\s*", "", text, flags=re.S | re.I)
     text = re.sub(r"\((DOC_\d{2}\s+hal\.\s*\d+)\)", r"[\1]", text)
     cleaned_lines = [
         ln for ln in text.splitlines()
@@ -696,10 +709,13 @@ class Turn:
 
 class ChatEngine:
     def __init__(self, provider: LLMProvider, retriever: R.HybridRetriever | None = None,
-                 scorer: P.M1ScoringCore | None = None, parallel_m1: bool = True, top_k: int = 5, top_n: int = 5):
+                 scorer: P.M1ScoringCore | None = None, nli_gate: NLIGate.ZeroShotNLIGate | None = None,
+                 parallel_m1: bool = True, top_k: int = 5, top_n: int = 5):
         self.provider, self.profile = provider, provider.profile
         self.retriever = retriever or R.HybridRetriever.from_processed(prefer_e5=True)
         self.scorer = scorer or P.M1ScoringCore()
+        self.nli_gate = nli_gate or NLIGate.ZeroShotNLIGate()
+        self.m1_meta = M1Meta.load_m1_metadata()
         self.counter = TokenCounter(self.profile.tokenizer_id, self.profile.approx_factor)
         self.parallel_m1, self.top_k, self.top_n = parallel_m1, top_k, top_n
         self.pool = ThreadPoolExecutor(max_workers=1)
@@ -754,12 +770,15 @@ class ChatEngine:
             m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0)
             return Turn("rejected", text, "", m, {"passed": True, "issues": []}, None)
 
-        # ---- 1b. HYBRID INTENT GATE (rule privacy -> TF-IDF + LogReg biner)
-        intent_dec = P.classify_intent_full(g.sanitized_query)
-        intent = intent_dec.intent
+        # ---- 1b. PRE-RETRIEVAL FAST-PATH GATE (Zero-Shot NLI ONNX INT8 -> Fallback TF-IDF+LogReg)
+        gate_dec = self.nli_gate.route(g.sanitized_query)
+        intent = gate_dec.intent
         m["intent"] = intent
-        m["intent_source"] = intent_dec.intent_source
-        m["intent_proba"] = intent_dec.intent_proba
+        m["intent_source"] = gate_dec.gate_provider
+        m["intent_proba"] = gate_dec.confidence
+        m["gate_latency_ms"] = gate_dec.latency_ms
+        m["gate_fallback_used"] = gate_dec.fallback_used
+
         if intent == "privacy_refuse":
             text = (
                 "Permintaan ditolak demi privasi dan prinsip human-in-the-loop: "
@@ -771,6 +790,35 @@ class ChatEngine:
             ttft = round((time.perf_counter() - t0) * 1000, 2)
             m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, prompt_tokens=0)
             return Turn("rejected", text, "", m, {"passed": True, "issues": []}, None)
+
+        # Fast-path bypass retrieval untuk permintaan grafik hasil M1!
+        if intent == "m1_chart_tool":
+            res_chart = ChartTool.run_chart_tool(g.sanitized_query, self.scorer, top_n=max(self.top_n, 8))
+            if on_token:
+                on_token(res_chart.ascii_output + "\n")
+            ttft = round((time.perf_counter() - t0) * 1000, 2)
+            m.update(
+                user_ttft_ms=ttft,
+                total_ms=ttft,
+                chart_kind=res_chart.chart_kind,
+                chart_png=res_chart.png_path,
+                llm_called=False,
+                prompt_tokens=0,
+            )
+            return Turn("tool_chart", res_chart.ascii_output, "", m, {"passed": True, "issues": []}, None)
+
+        # Fast-path bypass retrieval untuk query jelas di luar cakupan (out_of_scope_fast)
+        if intent == "out_of_scope_fast":
+            text = (
+                "STATUS: insufficient_evidence\n"
+                "Pertanyaan ini berada di luar cakupan program Telkom AI Connect dan data Audience Fit, "
+                "sehingga tidak perlu pencarian korpus maupun scoring model M1."
+            )
+            if on_token:
+                on_token(text + "\n")
+            ttft = round((time.perf_counter() - t0) * 1000, 2)
+            m.update(user_ttft_ms=ttft, total_ms=ttft, llm_called=False, chunks_kept=0, prompt_tokens=0)
+            return Turn("insufficient_evidence", text, "", m, {"passed": True, "issues": []}, None)
 
         # ---- 2. RETRIEVE
         t1 = time.perf_counter()
@@ -856,8 +904,8 @@ class ChatEngine:
             if k in st:
                 m[k] = round(st[k], 1)
 
-        # ---- 5. VALIDATOR (Python) + bersihkan artifact + sinkronisasi STATUS LLM + conflict_note
-        text = clean_llm_artifacts(text)
+        # ---- 5. VALIDATOR (Python) + bersihkan artifact (CoT <analisis>) + sinkronisasi STATUS LLM + conflict_note
+        text = clean_llm_artifacts(text, strip_cot=not show_debug)
         llm_status = parse_llm_status(text) if self.provider.is_llm else None
         effective_status = llm_status or status
         val = chat_validate(text, effective_status, plan.kept, self.provider.is_llm)

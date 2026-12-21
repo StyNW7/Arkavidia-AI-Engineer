@@ -32,7 +32,14 @@ class FakeProvider(C.LLMProvider):
 
 @pytest.fixture(scope="module")
 def shared():
-    return R.HybridRetriever.from_processed(prefer_e5=False), P.M1ScoringCore()
+    chunks = R.load_chunks()
+    ret = R.HybridRetriever(
+        chunks=chunks,
+        index_version="test",
+        prefer_e5=False,
+        index_dir=ROOT / ".pytest_cache" / "m2_idx_test",
+    )
+    return ret, P.M1ScoringCore()
 
 
 def _engine(shared, pieces, ctx=8192, delay=0.05):

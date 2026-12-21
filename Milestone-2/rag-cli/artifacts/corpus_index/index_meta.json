@@ -1,10 +1,10 @@
 {
-  "index_version": "9c9cec4e08b7",
-  "model_name": "tfidf_word_char",
-  "embed_provider": "tfidf_fallback",
-  "embed_backend": "tfidf_word_char_fallback",
-  "quantization": "none",
-  "n_chunks": 350,
-  "dim": 16000,
+  "index_version": "026460704b27",
+  "model_name": "intfloat/multilingual-e5-small",
+  "embed_provider": "e5_onnx_int8",
+  "embed_backend": "onnxruntime_int8:intfloat/multilingual-e5-small",
+  "quantization": "int8_dynamic",
+  "n_chunks": 346,
+  "dim": 384,
   "rrf_k": 60
 }

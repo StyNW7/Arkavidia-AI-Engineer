@@ -607,19 +607,34 @@ def extract_events(doc_id: str, lines: list[tuple[int, str]]) -> list[dict]:
                     e["speaker_roles"].append(role)
     for e in events.values():
         e["pages"] = sorted(e["pages"])
-    # Deduplikasi event pada tanggal yang sama di dokumen yang sama (mis. judul pendek/terpotong di rundown vs jadwal)
+    # Deduplikasi event pada tanggal yang sama di dokumen yang sama
+    # (termasuk DOC_10 beda judul isi ToR vs rundown: Creative AI / Grow with GPT)
     merged: list[dict] = []
     for e in events.values():
         dup = next(
-            (m for m in merged if e["date_iso"] and m["date_iso"] == e["date_iso"]
-             and (norm_title(e["event_title"]) in norm_title(m["event_title"])
-                  or norm_title(m["event_title"]) in norm_title(e["event_title"]))),
+            (
+                m
+                for m in merged
+                if e["date_iso"]
+                and m["date_iso"] == e["date_iso"]
+                and (
+                    norm_title(e["event_title"]) in norm_title(m["event_title"])
+                    or norm_title(m["event_title"]) in norm_title(e["event_title"])
+                    or (e["format_clean"] == "unknown" or m["format_clean"] == "unknown")
+                    and (
+                        best_match(e["event_title"], [m["event_title"]], 0.45) is not None
+                        or (
+                            len(set(norm_title(e["event_title"]).split()) & set(norm_title(m["event_title"]).split())) >= 2
+                        )
+                    )
+                )
+            ),
             None,
         )
         if dup is None:
             merged.append(e)
             continue
-        if len(e["event_title"]) > len(dup["event_title"]) and dup["format_clean"] == "unknown":
+        if len(e["event_title"]) > len(dup["event_title"]) and (dup["format_clean"] == "unknown" or e["format_clean"] != "unknown"):
             dup["event_title"] = e["event_title"]
         for k in ("time_start", "time_end", "location_mode", "format_raw"):
             if not dup.get(k) and e.get(k):
@@ -633,17 +648,50 @@ def extract_events(doc_id: str, lines: list[tuple[int, str]]) -> list[dict]:
     return merged
 
 
+def fill_event_location_from_tables(events: list[dict], tables: list[dict]) -> None:
+    """Isi location_mode='online' dari tabel Link Zoom (yang tidak masuk ke lines naratif)."""
+    zoom_titles: list[str] = []
+    for t in tables:
+        hdr = [c.lower() for c in (t.get("header") or [])]
+        if any("zoom" in h for h in hdr):
+            for r in t.get("rows", []):
+                if r and r[0]:
+                    zoom_titles.append(r[0])
+    for e in events:
+        if e.get("location_mode"):
+            continue
+        if zoom_titles and best_match(e["event_title"], zoom_titles, 0.72):
+            e["location_mode"] = "online"
+        elif e.get("format_clean") == "AI Clinic":
+            e["location_mode"] = "offline"
+        elif e.get("format_clean") in {"Webinar", "Panel Discussion"}:
+            e["location_mode"] = "online"
+
+
 def link_m1_events(events: list[dict], xlsx: Path = M1_EVENT_XLSX) -> None:
-    """Tautkan event ToR ke Event ID M1 (mis. Q3E01) lewat kemiripan nama. Opsional bila file tidak ada."""
+    """Tautkan event ToR ke Event ID M1 lewat kemiripan nama, dengan fallback tanggal unik."""
     try:
         import pandas as pd
+
         master = pd.read_excel(xlsx, sheet_name="01_Event_Master")
     except Exception:
         return
     names = dict(zip(master["Event Name"], master["Event ID"]))
+    date_groups: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for _, r in master.iterrows():
+        dt = pd.to_datetime(r["Event Date"]).strftime("%Y-%m-%d")
+        date_groups[dt].append((str(r["Event ID"]), str(r["Event Name"])))
+
     for e in events:
-        m = best_match(e["event_title"], list(names), 0.80)
-        e["m1_event_id"] = names.get(m) if m else None
+        m = best_match(e["event_title"], list(names), 0.72)
+        if m:
+            e["m1_event_id"] = names[m]
+            continue
+        dt = e.get("date_iso")
+        if dt and len(date_groups.get(dt, [])) == 1:
+            e["m1_event_id"] = date_groups[dt][0][0]
+        else:
+            e["m1_event_id"] = None
 
 
 def render_event(e: dict) -> str:
@@ -871,6 +919,7 @@ def run(out_dir: Path = OUT_DIR, write: bool = True, use_m1_link: bool = True) -
     pii_by_page: dict[tuple[str, int], Counter] = defaultdict(Counter)
     all_events: list[dict] = []
     seq: Counter = Counter()
+    seen_texts: set[tuple[str, str, str]] = set()
 
     def red(doc_id: str, page: int, s: str) -> str:
         s2, c = redact_pii(s, registry)
@@ -881,13 +930,18 @@ def run(out_dir: Path = OUT_DIR, write: bool = True, use_m1_link: bool = True) -
     def emit(d_meta: dict, name: str, rtype: str, page_start: int, page_end: int, section_title: str,
              section_path: str, text: str, **extra) -> None:
         doc_id = d_meta["doc_id"]
+        norm_key = (doc_id, rtype, " ".join(text.split()).lower())
+        if norm_key in seen_texts:
+            return  # buang exact duplicate chunk di dokumen yang sama
+        seen_texts.add(norm_key)
+        sec_clean = (section_title or "").strip() or f"{d_meta['doc_type']} hal.{page_start}"
         seq[(doc_id, rtype)] += 1
         cid = f"{doc_id}-{rtype}-{seq[(doc_id, rtype)]:03d}"
-        prefix = f"[{d_meta['doc_type']}] {section_title}".strip()
+        prefix = f"[{d_meta['doc_type']}] {sec_clean}".strip()
         chunks.append(dict(
             chunk_id=cid, doc_id=doc_id, doc_name=name, doc_type=d_meta["doc_type"], version=d_meta["version"],
             canonical=d_meta["canonical"], record_type=rtype, page_start=page_start, page_end=page_end,
-            section_title=section_title, section_path=section_path, text=text, embed_text=f"{prefix}\n{text}",
+            section_title=sec_clean, section_path=section_path or sec_clean, text=text, embed_text=f"{prefix}\n{text}",
             word_count=_wc(text), pii_redacted=True, **extra))
 
     for name, d in parsed.items():
@@ -927,6 +981,7 @@ def run(out_dir: Path = OUT_DIR, write: bool = True, use_m1_link: bool = True) -
         if m["doc_type"] == "tor":
             rl = [(ln.page, red(doc_id, ln.page, ln.text)) for ln in d.lines]
             evs = extract_events(doc_id, rl)
+            fill_event_location_from_tables(evs, d.tables)
             if use_m1_link:
                 link_m1_events(evs)
             for e in evs:
