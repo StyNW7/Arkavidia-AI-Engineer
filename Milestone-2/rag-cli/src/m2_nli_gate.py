@@ -55,12 +55,12 @@ _OOS_TOPIC_RE = re.compile(
 _GIBBERISH_MASH_RE = re.compile(r"qwerty|asdf|zxcv", re.IGNORECASE)
 
 _INFO_QUESTION_RE = re.compile(
-    r"^\s*(?:apakah|kapan|berapa|bagaimana|mengapa|kenapa|jelaskan|ringkas|sebutkan|tanggal\s+berapa|beda\w*)\b",
+    r"^\s*(?:apa|apakah|kapan|berapa|bagaimana|mengapa|kenapa|jelaskan|ringkas|sebutkan|tanggal\s+berapa|beda\w*)\b",
     re.IGNORECASE,
 )
 
 _PLANNING_VERB_RE = re.compile(
-    r"\b(?:mengadakan|menggelar|selenggarakan|adakan|bikin|buat(?:kan)?|rencana|carikan|cari\s+peserta|rekomendasikan|pilih\s+peserta|urutkan|undang|kandidat|peserta|cocok|prioritas)\b",
+    r"\b(?:mengadakan|menggelar|selenggarakan|adakan|bikin|buat(?:kan)?|rencana|carikan|cari\s+(?:peserta|kandidat)|rekomendasikan|pilih\s+(?:peserta|kandidat)|urutkan|undang)\b",
     re.IGNORECASE,
 )
 
