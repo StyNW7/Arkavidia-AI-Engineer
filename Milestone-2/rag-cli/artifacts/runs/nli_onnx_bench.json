@@ -3,42 +3,44 @@
   "fp32_mb": 1064.48,
   "int8_mb": 874.23,
   "compression_ratio": 1.22,
-  "median_latency_ms": 0.0,
+  "onnx_nli_median_ms": 387.6,
+  "rule_gate_median_ms": 0.06,
+  "median_latency_ms": 387.6,
   "samples": [
     {
       "query": "Kami ingin mengadakan workshop teknis AI di Bandung unt",
       "intent": "ranking_request",
       "provider": "nli_onnx_int8",
       "conf": 0.8265,
-      "ms": 68.1
+      "ms": 493.6
     },
     {
       "query": "Kami akan menggelar workshop Practical Prompt Engineeri",
       "intent": "ranking_request",
       "provider": "nli_onnx_int8",
       "conf": 0.7229,
-      "ms": 60.4
+      "ms": 281.6
     },
     {
       "query": "Apa bedanya 4 format program Telkom AI Connect?",
       "intent": "info_qa",
       "provider": "rule_info_qa",
       "conf": 0.9,
-      "ms": 0.02
+      "ms": 0.07
     },
     {
       "query": "Tampilkan grafik top 10 kandidat workshop AI di Bandung",
       "intent": "m1_chart_tool",
       "provider": "rule_hard_gate",
       "conf": 0.95,
-      "ms": 0.0
+      "ms": 0.02
     },
     {
       "query": "Buatkan rekomendasi menu makan malam sehat dan prediksi",
       "intent": "out_of_scope_fast",
       "provider": "rule_hard_gate",
       "conf": 0.95,
-      "ms": 0.02
+      "ms": 0.06
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "index_version": "aef7f49d5a6e",
-  "n_chunks": 346,
+  "index_version": "8db19d075f10",
+  "n_chunks": 330,
   "by_record_type": {
-    "narrative": 111,
+    "narrative": 95,
     "table_row": 140,
     "qa": 30,
     "table_rundown": 22,
@@ -11,15 +11,15 @@
     "vlm_slide": 5
   },
   "by_doc": {
-    "DOC_01": 64,
+    "DOC_01": 63,
     "DOC_02": 14,
-    "DOC_04": 70,
-    "DOC_05": 40,
-    "DOC_06": 45,
-    "DOC_07": 28,
+    "DOC_04": 69,
+    "DOC_05": 39,
+    "DOC_06": 35,
+    "DOC_07": 26,
     "DOC_08": 9,
     "DOC_09": 13,
-    "DOC_10": 49,
+    "DOC_10": 48,
     "DOC_03": 14
   },
   "canonical_company_profile": "DOC_09 (text_summary); DOC_03 (visual_slide) dibaca via VLM dan ditandai non-kanonik",

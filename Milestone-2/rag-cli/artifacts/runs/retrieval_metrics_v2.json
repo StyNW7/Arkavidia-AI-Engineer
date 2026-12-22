@@ -1,19 +1,44 @@
 {
   "k": 5,
-  "n_queries": 8,
+  "n_queries": 26,
+  "style_counts": {
+    "keyword": 8,
+    "paraphrase": 18
+  },
   "embed_backend": "onnxruntime_int8:intfloat/multilingual-e5-small",
   "embed_provider": "e5_onnx_int8",
   "modes": {
     "bm25": {
-      "recall_at_5": 0.9375,
-      "mrr_at_5": 1.0,
-      "ndcg_at_5": 0.9516,
-      "recall_at_k": 0.9375,
-      "mrr_at_k": 1.0,
-      "ndcg_at_k": 0.9516,
+      "recall_at_5": 0.891,
+      "mrr_at_5": 0.8782,
+      "ndcg_at_5": 0.8509,
+      "recall_at_k": 0.891,
+      "mrr_at_k": 0.8782,
+      "ndcg_at_k": 0.8509,
+      "by_style": {
+        "keyword": {
+          "n_queries": 8,
+          "recall_at_5": 0.9375,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9516,
+          "recall_at_k": 0.9375,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.9516
+        },
+        "paraphrase": {
+          "n_queries": 18,
+          "recall_at_5": 0.8704,
+          "mrr_at_5": 0.8241,
+          "ndcg_at_5": 0.8061,
+          "recall_at_k": 0.8704,
+          "mrr_at_k": 0.8241,
+          "ndcg_at_k": 0.8061
+        }
+      },
       "per_query": [
         {
           "id": "Q1_format",
+          "style": "keyword",
           "query": "Apa bedanya 4 format program Telkom AI Connect: Digital Talks, AI Connect, AI Clinic, dan Panel Discussion?",
           "expected_docs": [
             "DOC_08"
@@ -21,8 +46,7 @@
           "retrieved_docs": [
             "DOC_08",
             "DOC_05",
-            "DOC_07",
-            "DOC_10"
+            "DOC_07"
           ],
           "recall_at_k": 1.0,
           "mrr_at_k": 1.0,
@@ -30,6 +54,7 @@
         },
         {
           "id": "Q2_taxonomy",
+          "style": "keyword",
           "query": "Bagaimana struktur Event Topic Taxonomy dan hubungan sibling topic untuk event Prompt Engineering?",
           "expected_docs": [
             "DOC_04",
@@ -45,6 +70,7 @@
         },
         {
           "id": "Q3_targeting",
+          "style": "keyword",
           "query": "Apa saja kategori segmen target audience seperti Student atau pelaku bisnis dalam Audience Targetting Guideline?",
           "expected_docs": [
             "DOC_02"
@@ -59,6 +85,7 @@
         },
         {
           "id": "Q4_strategy",
+          "style": "keyword",
           "query": "Mengapa peserta yang pernah hadir pada banyak event sebelumnya tidak otomatis relevan untuk Audience Fit dan Invitation Ranking?",
           "expected_docs": [
             "DOC_01",
@@ -74,6 +101,7 @@
         },
         {
           "id": "Q5_metrics",
+          "style": "keyword",
           "query": "Berapa total digital talent, talenta tersertifikasi, dan jumlah tema kegiatan Telkom AI Connect?",
           "expected_docs": [
             "DOC_09",
@@ -89,6 +117,7 @@
         },
         {
           "id": "Q6_tor_q1",
+          "style": "keyword",
           "query": "Jadwal workshop AI Connect From Zero to Idea dan AI Clinic for Business di Bandung pada Januari 2026",
           "expected_docs": [
             "DOC_06"
@@ -103,13 +132,14 @@
         },
         {
           "id": "Q7_tor_q3",
+          "style": "keyword",
           "query": "Rangkaian kegiatan How AI Fits You termasuk AI Coding Build Your Best Startup pada Agustus September 2026",
           "expected_docs": [
             "DOC_07"
           ],
           "retrieved_docs": [
             "DOC_07",
-            "DOC_08"
+            "DOC_04"
           ],
           "recall_at_k": 1.0,
           "mrr_at_k": 1.0,
@@ -117,6 +147,7 @@
         },
         {
           "id": "Q8_tor_nov",
+          "style": "keyword",
           "query": "Detail webinar Digital Talks Empowering the Next Generation of AI Talent seperti Everyday AI dan Grow with GPT November 2025",
           "expected_docs": [
             "DOC_10"
@@ -128,19 +159,340 @@
           "recall_at_k": 1.0,
           "mrr_at_k": 1.0,
           "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P01_attendance_alone",
+          "style": "paraphrase",
+          "query": "Kenapa peserta yang rajin datang di banyak acara lama belum tentu cocok diundang lagi untuk acara baru?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_05",
+            "DOC_08",
+            "DOC_01"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.9197
+        },
+        {
+          "id": "P02_uninferable_attrs",
+          "style": "paraphrase",
+          "query": "Atribut pribadi apa yang dilarang ditebak atau disimpulkan dari catatan keikutsertaan kandidat?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_05",
+            "DOC_01"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6934
+        },
+        {
+          "id": "P03_creator_umkm_segments",
+          "style": "paraphrase",
+          "query": "Bagaimana ciri kelompok pegiat konten kreatif dan pemilik usaha kecil dalam panduan segmentasi peserta?",
+          "expected_docs": [
+            "DOC_02"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_06",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P04_clinic_one_on_one",
+          "style": "paraphrase",
+          "query": "Program mana yang dirancang sebagai sesi pendampingan tatap muka privat antara pakar dan pelaku usaha?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_06",
+            "DOC_08",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.3333,
+          "ndcg_at_k": 0.5
+        },
+        {
+          "id": "P05_digital_talks_goal",
+          "style": "paraphrase",
+          "query": "Apa sasaran utama dari penyelenggaraan sesi seminar terbuka untuk memperluas wawasan dan kesadaran publik soal AI?",
+          "expected_docs": [
+            "DOC_08",
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_10",
+            "DOC_02"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P06_cert_count",
+          "style": "paraphrase",
+          "query": "Sudah berapa ribu peserta yang memperoleh sertifikat kompetensi dari ekosistem pengembangan talenta AI Telkom?",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_02",
+            "DOC_07",
+            "DOC_06"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.6131
+        },
+        {
+          "id": "P07_slide_vs_text_metrics",
+          "style": "paraphrase",
+          "query": "Mengapa angka capaian talenta dan jumlah acara pada materi presentasi visual berbeda dengan dokumen ringkasan narasi?",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P08_grow_business_q3",
+          "style": "paraphrase",
+          "query": "Tanggal pelaksanaan sesi pendampingan pengembangan startup pada kuartal ketiga tahun 2026 jatuh di hari apa?",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_07",
+            "DOC_06"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P09_everyday_ai_prod",
+          "style": "paraphrase",
+          "query": "Materi webinar apa yang membahas pemakaian asisten cerdas untuk membantu efisiensi kerja dan rutinitas belajar harian?",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10",
+            "DOC_06",
+            "DOC_04"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P10_bandung_q3_workshops",
+          "style": "paraphrase",
+          "query": "Rangkaian kegiatan tatap muka dan daring di Bandung pada paruh kedua 2026 mencakup topik bisnis dan pengodean apa saja?",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_06",
+            "DOC_07",
+            "DOC_05",
+            "DOC_08"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
+        },
+        {
+          "id": "P11_faq_reg_vs_attend",
+          "style": "paraphrase",
+          "query": "Dalam tanya jawab panduan program, apa perbedaan makna antara status mendaftar dan benar-benar hadir di lokasi?",
+          "expected_docs": [
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_05",
+            "DOC_08",
+            "DOC_01",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P12_taxonomy_hierarchy",
+          "style": "paraphrase",
+          "query": "Bagaimana pengelompokan kategori induk dan subtopik turunan dipakai untuk memetakan tema kegiatan AI?",
+          "expected_docs": [
+            "DOC_04"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_01",
+            "DOC_05",
+            "DOC_02"
+          ],
+          "recall_at_k": 0.0,
+          "mrr_at_k": 0.0,
+          "ndcg_at_k": 0.0
+        },
+        {
+          "id": "P13_sibling_cross_domain",
+          "style": "paraphrase",
+          "query": "Jika tidak ada peserta dari topik identik, bagaimana aturan memprioritaskan alumni dari rumpun tema serumpun atau lintas bidang?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_04"
+          ],
+          "retrieved_docs": [
+            "DOC_05",
+            "DOC_01",
+            "DOC_10"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.3869
+        },
+        {
+          "id": "P14_human_in_loop_privacy",
+          "style": "paraphrase",
+          "query": "Mengapa sistem ranking hanya memakai identitas samaran tanpa nama atau nomor telepon dan tetap perlu persetujuan tim?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_02",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "recall_at_k": 0.6667,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.7654
+        },
+        {
+          "id": "P15_q1_creator_gig",
+          "style": "paraphrase",
+          "query": "Kegiatan pelatihan awal tahun 2026 di Bandung untuk membantu kreator menghasilkan uang dari karya digital terdiri dari sesi apa saja?",
+          "expected_docs": [
+            "DOC_06"
+          ],
+          "retrieved_docs": [
+            "DOC_06",
+            "DOC_07",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P16_five_pillars_cities",
+          "style": "paraphrase",
+          "query": "Sebutkan lima pilar inisiatif AI Telkom serta sembilan kota jangkauan program edukasi dan kolaborasi industrinya.",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P17_workshop_vs_panel",
+          "style": "paraphrase",
+          "query": "Apa perbedaan pola interaksi antara sesi praktik langsung membangun karya dengan diskusi tanya jawab bersama narasumber?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_10",
+            "DOC_06",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P18_gpt_career_creative",
+          "style": "paraphrase",
+          "query": "Pembahasan pemanfaatan model bahasa untuk pendampingan karier pribadi serta ideasi desain visual pada akhir 2025 ada di sesi mana?",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10",
+            "DOC_05",
+            "DOC_04",
+            "DOC_06"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
         }
       ]
     },
     "dense": {
-      "recall_at_5": 0.875,
-      "mrr_at_5": 0.7292,
-      "ndcg_at_5": 0.7202,
-      "recall_at_k": 0.875,
-      "mrr_at_k": 0.7292,
-      "ndcg_at_k": 0.7202,
+      "recall_at_5": 0.8141,
+      "mrr_at_5": 0.7628,
+      "ndcg_at_5": 0.7314,
+      "recall_at_k": 0.8141,
+      "mrr_at_k": 0.7628,
+      "ndcg_at_k": 0.7314,
+      "by_style": {
+        "keyword": {
+          "n_queries": 8,
+          "recall_at_5": 0.875,
+          "mrr_at_5": 0.7292,
+          "ndcg_at_5": 0.7202,
+          "recall_at_k": 0.875,
+          "mrr_at_k": 0.7292,
+          "ndcg_at_k": 0.7202
+        },
+        "paraphrase": {
+          "n_queries": 18,
+          "recall_at_5": 0.787,
+          "mrr_at_5": 0.7778,
+          "ndcg_at_5": 0.7363,
+          "recall_at_k": 0.787,
+          "mrr_at_k": 0.7778,
+          "ndcg_at_k": 0.7363
+        }
+      },
       "per_query": [
         {
           "id": "Q1_format",
+          "style": "keyword",
           "query": "Apa bedanya 4 format program Telkom AI Connect: Digital Talks, AI Connect, AI Clinic, dan Panel Discussion?",
           "expected_docs": [
             "DOC_08"
@@ -156,6 +508,7 @@
         },
         {
           "id": "Q2_taxonomy",
+          "style": "keyword",
           "query": "Bagaimana struktur Event Topic Taxonomy dan hubungan sibling topic untuk event Prompt Engineering?",
           "expected_docs": [
             "DOC_04",
@@ -170,6 +523,7 @@
         },
         {
           "id": "Q3_targeting",
+          "style": "keyword",
           "query": "Apa saja kategori segmen target audience seperti Student atau pelaku bisnis dalam Audience Targetting Guideline?",
           "expected_docs": [
             "DOC_02"
@@ -183,6 +537,7 @@
         },
         {
           "id": "Q4_strategy",
+          "style": "keyword",
           "query": "Mengapa peserta yang pernah hadir pada banyak event sebelumnya tidak otomatis relevan untuk Audience Fit dan Invitation Ranking?",
           "expected_docs": [
             "DOC_01",
@@ -198,6 +553,7 @@
         },
         {
           "id": "Q5_metrics",
+          "style": "keyword",
           "query": "Berapa total digital talent, talenta tersertifikasi, dan jumlah tema kegiatan Telkom AI Connect?",
           "expected_docs": [
             "DOC_09",
@@ -213,14 +569,14 @@
         },
         {
           "id": "Q6_tor_q1",
+          "style": "keyword",
           "query": "Jadwal workshop AI Connect From Zero to Idea dan AI Clinic for Business di Bandung pada Januari 2026",
           "expected_docs": [
             "DOC_06"
           ],
           "retrieved_docs": [
             "DOC_08",
-            "DOC_06",
-            "DOC_07"
+            "DOC_06"
           ],
           "recall_at_k": 1.0,
           "mrr_at_k": 0.5,
@@ -228,6 +584,7 @@
         },
         {
           "id": "Q7_tor_q3",
+          "style": "keyword",
           "query": "Rangkaian kegiatan How AI Fits You termasuk AI Coding Build Your Best Startup pada Agustus September 2026",
           "expected_docs": [
             "DOC_07"
@@ -242,6 +599,7 @@
         },
         {
           "id": "Q8_tor_nov",
+          "style": "keyword",
           "query": "Detail webinar Digital Talks Empowering the Next Generation of AI Talent seperti Everyday AI dan Grow with GPT November 2025",
           "expected_docs": [
             "DOC_10"
@@ -249,25 +607,330 @@
           "retrieved_docs": [
             "DOC_04",
             "DOC_08",
-            "DOC_10",
-            "DOC_06"
+            "DOC_10"
           ],
           "recall_at_k": 1.0,
           "mrr_at_k": 0.3333,
           "ndcg_at_k": 0.5
+        },
+        {
+          "id": "P01_attendance_alone",
+          "style": "paraphrase",
+          "query": "Kenapa peserta yang rajin datang di banyak acara lama belum tentu cocok diundang lagi untuk acara baru?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_01"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.6131
+        },
+        {
+          "id": "P02_uninferable_attrs",
+          "style": "paraphrase",
+          "query": "Atribut pribadi apa yang dilarang ditebak atau disimpulkan dari catatan keikutsertaan kandidat?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_01",
+            "DOC_05",
+            "DOC_02"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6934
+        },
+        {
+          "id": "P03_creator_umkm_segments",
+          "style": "paraphrase",
+          "query": "Bagaimana ciri kelompok pegiat konten kreatif dan pemilik usaha kecil dalam panduan segmentasi peserta?",
+          "expected_docs": [
+            "DOC_02"
+          ],
+          "retrieved_docs": [
+            "DOC_02"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P04_clinic_one_on_one",
+          "style": "paraphrase",
+          "query": "Program mana yang dirancang sebagai sesi pendampingan tatap muka privat antara pakar dan pelaku usaha?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_01",
+            "DOC_06"
+          ],
+          "recall_at_k": 0.0,
+          "mrr_at_k": 0.0,
+          "ndcg_at_k": 0.0
+        },
+        {
+          "id": "P05_digital_talks_goal",
+          "style": "paraphrase",
+          "query": "Apa sasaran utama dari penyelenggaraan sesi seminar terbuka untuk memperluas wawasan dan kesadaran publik soal AI?",
+          "expected_docs": [
+            "DOC_08",
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10",
+            "DOC_07",
+            "DOC_06"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.6131
+        },
+        {
+          "id": "P06_cert_count",
+          "style": "paraphrase",
+          "query": "Sudah berapa ribu peserta yang memperoleh sertifikat kompetensi dari ekosistem pengembangan talenta AI Telkom?",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P07_slide_vs_text_metrics",
+          "style": "paraphrase",
+          "query": "Mengapa angka capaian talenta dan jumlah acara pada materi presentasi visual berbeda dengan dokumen ringkasan narasi?",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P08_grow_business_q3",
+          "style": "paraphrase",
+          "query": "Tanggal pelaksanaan sesi pendampingan pengembangan startup pada kuartal ketiga tahun 2026 jatuh di hari apa?",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_07",
+            "DOC_06"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P09_everyday_ai_prod",
+          "style": "paraphrase",
+          "query": "Materi webinar apa yang membahas pemakaian asisten cerdas untuk membantu efisiensi kerja dan rutinitas belajar harian?",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P10_bandung_q3_workshops",
+          "style": "paraphrase",
+          "query": "Rangkaian kegiatan tatap muka dan daring di Bandung pada paruh kedua 2026 mencakup topik bisnis dan pengodean apa saja?",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_04",
+            "DOC_02"
+          ],
+          "recall_at_k": 0.0,
+          "mrr_at_k": 0.0,
+          "ndcg_at_k": 0.0
+        },
+        {
+          "id": "P11_faq_reg_vs_attend",
+          "style": "paraphrase",
+          "query": "Dalam tanya jawab panduan program, apa perbedaan makna antara status mendaftar dan benar-benar hadir di lokasi?",
+          "expected_docs": [
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_05",
+            "DOC_06",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
+        },
+        {
+          "id": "P12_taxonomy_hierarchy",
+          "style": "paraphrase",
+          "query": "Bagaimana pengelompokan kategori induk dan subtopik turunan dipakai untuk memetakan tema kegiatan AI?",
+          "expected_docs": [
+            "DOC_04"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_04",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
+        },
+        {
+          "id": "P13_sibling_cross_domain",
+          "style": "paraphrase",
+          "query": "Jika tidak ada peserta dari topik identik, bagaimana aturan memprioritaskan alumni dari rumpun tema serumpun atau lintas bidang?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_04"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_04",
+            "DOC_01"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6934
+        },
+        {
+          "id": "P14_human_in_loop_privacy",
+          "style": "paraphrase",
+          "query": "Mengapa sistem ranking hanya memakai identitas samaran tanpa nama atau nomor telepon dan tetap perlu persetujuan tim?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_02",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_01",
+            "DOC_05",
+            "DOC_07",
+            "DOC_06"
+          ],
+          "recall_at_k": 0.6667,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.7654
+        },
+        {
+          "id": "P15_q1_creator_gig",
+          "style": "paraphrase",
+          "query": "Kegiatan pelatihan awal tahun 2026 di Bandung untuk membantu kreator menghasilkan uang dari karya digital terdiri dari sesi apa saja?",
+          "expected_docs": [
+            "DOC_06"
+          ],
+          "retrieved_docs": [
+            "DOC_06",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P16_five_pillars_cities",
+          "style": "paraphrase",
+          "query": "Sebutkan lima pilar inisiatif AI Telkom serta sembilan kota jangkauan program edukasi dan kolaborasi industrinya.",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_09"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.6131
+        },
+        {
+          "id": "P17_workshop_vs_panel",
+          "style": "paraphrase",
+          "query": "Apa perbedaan pola interaksi antara sesi praktik langsung membangun karya dengan diskusi tanya jawab bersama narasumber?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_06",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P18_gpt_career_creative",
+          "style": "paraphrase",
+          "query": "Pembahasan pemanfaatan model bahasa untuk pendampingan karier pribadi serta ideasi desain visual pada akhir 2025 ada di sesi mana?",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
         }
       ]
     },
     "hybrid": {
-      "recall_at_5": 0.9375,
-      "mrr_at_5": 0.9375,
-      "ndcg_at_5": 0.9133,
-      "recall_at_k": 0.9375,
-      "mrr_at_k": 0.9375,
-      "ndcg_at_k": 0.9133,
+      "recall_at_5": 0.9103,
+      "mrr_at_5": 0.8397,
+      "ndcg_at_5": 0.835,
+      "recall_at_k": 0.9103,
+      "mrr_at_k": 0.8397,
+      "ndcg_at_k": 0.835,
+      "by_style": {
+        "keyword": {
+          "n_queries": 8,
+          "recall_at_5": 0.9375,
+          "mrr_at_5": 0.9375,
+          "ndcg_at_5": 0.9055,
+          "recall_at_k": 0.9375,
+          "mrr_at_k": 0.9375,
+          "ndcg_at_k": 0.9055
+        },
+        "paraphrase": {
+          "n_queries": 18,
+          "recall_at_5": 0.8981,
+          "mrr_at_5": 0.7963,
+          "ndcg_at_5": 0.8036,
+          "recall_at_k": 0.8981,
+          "mrr_at_k": 0.7963,
+          "ndcg_at_k": 0.8036
+        }
+      },
       "per_query": [
         {
           "id": "Q1_format",
+          "style": "keyword",
           "query": "Apa bedanya 4 format program Telkom AI Connect: Digital Talks, AI Connect, AI Clinic, dan Panel Discussion?",
           "expected_docs": [
             "DOC_08"
@@ -283,6 +946,7 @@
         },
         {
           "id": "Q2_taxonomy",
+          "style": "keyword",
           "query": "Bagaimana struktur Event Topic Taxonomy dan hubungan sibling topic untuk event Prompt Engineering?",
           "expected_docs": [
             "DOC_04",
@@ -297,6 +961,7 @@
         },
         {
           "id": "Q3_targeting",
+          "style": "keyword",
           "query": "Apa saja kategori segmen target audience seperti Student atau pelaku bisnis dalam Audience Targetting Guideline?",
           "expected_docs": [
             "DOC_02"
@@ -310,23 +975,24 @@
         },
         {
           "id": "Q4_strategy",
+          "style": "keyword",
           "query": "Mengapa peserta yang pernah hadir pada banyak event sebelumnya tidak otomatis relevan untuk Audience Fit dan Invitation Ranking?",
           "expected_docs": [
             "DOC_01",
             "DOC_05"
           ],
           "retrieved_docs": [
-            "DOC_02",
             "DOC_01",
             "DOC_05",
             "DOC_08"
           ],
           "recall_at_k": 1.0,
-          "mrr_at_k": 0.5,
-          "ndcg_at_k": 0.6934
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
         },
         {
           "id": "Q5_metrics",
+          "style": "keyword",
           "query": "Berapa total digital talent, talenta tersertifikasi, dan jumlah tema kegiatan Telkom AI Connect?",
           "expected_docs": [
             "DOC_09",
@@ -342,6 +1008,7 @@
         },
         {
           "id": "Q6_tor_q1",
+          "style": "keyword",
           "query": "Jadwal workshop AI Connect From Zero to Idea dan AI Clinic for Business di Bandung pada Januari 2026",
           "expected_docs": [
             "DOC_06"
@@ -356,19 +1023,22 @@
         },
         {
           "id": "Q7_tor_q3",
+          "style": "keyword",
           "query": "Rangkaian kegiatan How AI Fits You termasuk AI Coding Build Your Best Startup pada Agustus September 2026",
           "expected_docs": [
             "DOC_07"
           ],
           "retrieved_docs": [
+            "DOC_04",
             "DOC_07"
           ],
           "recall_at_k": 1.0,
-          "mrr_at_k": 1.0,
-          "ndcg_at_k": 1.0
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
         },
         {
           "id": "Q8_tor_nov",
+          "style": "keyword",
           "query": "Detail webinar Digital Talks Empowering the Next Generation of AI Talent seperti Everyday AI dan Grow with GPT November 2025",
           "expected_docs": [
             "DOC_10"
@@ -380,6 +1050,301 @@
           "recall_at_k": 1.0,
           "mrr_at_k": 1.0,
           "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P01_attendance_alone",
+          "style": "paraphrase",
+          "query": "Kenapa peserta yang rajin datang di banyak acara lama belum tentu cocok diundang lagi untuk acara baru?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P02_uninferable_attrs",
+          "style": "paraphrase",
+          "query": "Atribut pribadi apa yang dilarang ditebak atau disimpulkan dari catatan keikutsertaan kandidat?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_01",
+            "DOC_05"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6934
+        },
+        {
+          "id": "P03_creator_umkm_segments",
+          "style": "paraphrase",
+          "query": "Bagaimana ciri kelompok pegiat konten kreatif dan pemilik usaha kecil dalam panduan segmentasi peserta?",
+          "expected_docs": [
+            "DOC_02"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_06"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P04_clinic_one_on_one",
+          "style": "paraphrase",
+          "query": "Program mana yang dirancang sebagai sesi pendampingan tatap muka privat antara pakar dan pelaku usaha?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_02",
+            "DOC_06",
+            "DOC_07",
+            "DOC_09"
+          ],
+          "recall_at_k": 0.0,
+          "mrr_at_k": 0.0,
+          "ndcg_at_k": 0.0
+        },
+        {
+          "id": "P05_digital_talks_goal",
+          "style": "paraphrase",
+          "query": "Apa sasaran utama dari penyelenggaraan sesi seminar terbuka untuk memperluas wawasan dan kesadaran publik soal AI?",
+          "expected_docs": [
+            "DOC_08",
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10",
+            "DOC_09"
+          ],
+          "recall_at_k": 0.5,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.6131
+        },
+        {
+          "id": "P06_cert_count",
+          "style": "paraphrase",
+          "query": "Sudah berapa ribu peserta yang memperoleh sertifikat kompetensi dari ekosistem pengembangan talenta AI Telkom?",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P07_slide_vs_text_metrics",
+          "style": "paraphrase",
+          "query": "Mengapa angka capaian talenta dan jumlah acara pada materi presentasi visual berbeda dengan dokumen ringkasan narasi?",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P08_grow_business_q3",
+          "style": "paraphrase",
+          "query": "Tanggal pelaksanaan sesi pendampingan pengembangan startup pada kuartal ketiga tahun 2026 jatuh di hari apa?",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_07",
+            "DOC_06"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P09_everyday_ai_prod",
+          "style": "paraphrase",
+          "query": "Materi webinar apa yang membahas pemakaian asisten cerdas untuk membantu efisiensi kerja dan rutinitas belajar harian?",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_10",
+            "DOC_06",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P10_bandung_q3_workshops",
+          "style": "paraphrase",
+          "query": "Rangkaian kegiatan tatap muka dan daring di Bandung pada paruh kedua 2026 mencakup topik bisnis dan pengodean apa saja?",
+          "expected_docs": [
+            "DOC_07"
+          ],
+          "retrieved_docs": [
+            "DOC_06",
+            "DOC_07",
+            "DOC_02",
+            "DOC_04"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
+        },
+        {
+          "id": "P11_faq_reg_vs_attend",
+          "style": "paraphrase",
+          "query": "Dalam tanya jawab panduan program, apa perbedaan makna antara status mendaftar dan benar-benar hadir di lokasi?",
+          "expected_docs": [
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_05",
+            "DOC_01",
+            "DOC_06",
+            "DOC_07"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
+        },
+        {
+          "id": "P12_taxonomy_hierarchy",
+          "style": "paraphrase",
+          "query": "Bagaimana pengelompokan kategori induk dan subtopik turunan dipakai untuk memetakan tema kegiatan AI?",
+          "expected_docs": [
+            "DOC_04"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_01",
+            "DOC_04",
+            "DOC_10",
+            "DOC_05"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.3333,
+          "ndcg_at_k": 0.5
+        },
+        {
+          "id": "P13_sibling_cross_domain",
+          "style": "paraphrase",
+          "query": "Jika tidak ada peserta dari topik identik, bagaimana aturan memprioritaskan alumni dari rumpun tema serumpun atau lintas bidang?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_04"
+          ],
+          "retrieved_docs": [
+            "DOC_04",
+            "DOC_01",
+            "DOC_10",
+            "DOC_09"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P14_human_in_loop_privacy",
+          "style": "paraphrase",
+          "query": "Mengapa sistem ranking hanya memakai identitas samaran tanpa nama atau nomor telepon dan tetap perlu persetujuan tim?",
+          "expected_docs": [
+            "DOC_01",
+            "DOC_02",
+            "DOC_05"
+          ],
+          "retrieved_docs": [
+            "DOC_01",
+            "DOC_05"
+          ],
+          "recall_at_k": 0.6667,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.7654
+        },
+        {
+          "id": "P15_q1_creator_gig",
+          "style": "paraphrase",
+          "query": "Kegiatan pelatihan awal tahun 2026 di Bandung untuk membantu kreator menghasilkan uang dari karya digital terdiri dari sesi apa saja?",
+          "expected_docs": [
+            "DOC_06"
+          ],
+          "retrieved_docs": [
+            "DOC_06",
+            "DOC_07",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P16_five_pillars_cities",
+          "style": "paraphrase",
+          "query": "Sebutkan lima pilar inisiatif AI Telkom serta sembilan kota jangkauan program edukasi dan kolaborasi industrinya.",
+          "expected_docs": [
+            "DOC_03",
+            "DOC_09"
+          ],
+          "retrieved_docs": [
+            "DOC_09",
+            "DOC_03"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P17_workshop_vs_panel",
+          "style": "paraphrase",
+          "query": "Apa perbedaan pola interaksi antara sesi praktik langsung membangun karya dengan diskusi tanya jawab bersama narasumber?",
+          "expected_docs": [
+            "DOC_08"
+          ],
+          "retrieved_docs": [
+            "DOC_08",
+            "DOC_06",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        {
+          "id": "P18_gpt_career_creative",
+          "style": "paraphrase",
+          "query": "Pembahasan pemanfaatan model bahasa untuk pendampingan karier pribadi serta ideasi desain visual pada akhir 2025 ada di sesi mana?",
+          "expected_docs": [
+            "DOC_10"
+          ],
+          "retrieved_docs": [
+            "DOC_06",
+            "DOC_10"
+          ],
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.5,
+          "ndcg_at_k": 0.6309
         }
       ]
     }

@@ -81,7 +81,7 @@ def test_context_budget_fits_every_profile_and_drops_when_small(shared):
     q = "Kami ingin workshop teknis AI di Bandung untuk peserta praktik langsung."
     ret = shared[0].retrieve(q, top_k=5)
     mapping, _ = P.map_target(q, ret, provider="rule")
-    for key in ("hf-qwen2.5-0.5b", "qwen2.5:3b", "gemma2:2b", "offline-template"):
+    for key in ("gemini-2.5-flash", "groq-llama3.3-70b", "qwen2.5:3b", "gemma2:2b", "offline-template"):
         prof = C.PROFILES[key]
         plan = C.plan_context(prof, C.TokenCounter(None, prof.approx_factor), "ok", mapping, ret.hits, q, True)
         assert plan.prompt_tokens_est <= prof.serve_ctx - prof.max_new_tokens - C.SAFETY_TOKENS, key

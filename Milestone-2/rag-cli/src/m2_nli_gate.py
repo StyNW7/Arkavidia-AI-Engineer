@@ -11,6 +11,7 @@ Mandatory P0 Fallback:
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from dataclasses import dataclass
@@ -44,7 +45,7 @@ _IN_DOMAIN_HINT_RE = re.compile(
 )
 
 _OOS_TOPIC_RE = re.compile(
-    r"\b(menu\s+makan|makan\s+malam|resep|harga\s+saham|prediksi\s+saham|cuaca|sepak\s*bola|piala\s+dunia|"
+    r"\b(menu\s+makan|makan\s+malam|resep|harga\s+saham|prediksi\s+(?:arah\s+)?saham|saham\s+\w+|rekomendasi\s+saham|investasi\s+saham|cuaca|sepak\s*bola|piala\s+dunia|"
     r"liga\s+(?:inggris|spanyol|italia|champions)|pertandingan|crypto|bitcoin|lirik\s+lagu|film\s+bioskop|"
     r"hotel|paket\s+wisata|tiket\s+pesawat|liburan|obat|sakit\s+kepala|demam|batuk|dokter|penyakit|"
     r"elektabilitas|calon\s+presiden|capres|partai\s+politik|pemilu|koalisi|"
@@ -130,7 +131,9 @@ def export_and_quantize_nli(model_name: str = DEFAULT_NLI_MODEL, force: bool = F
 class ZeroShotNLIGate:
     """Pre-retrieval router berbasis mDeBERTa-v3 XNLI ONNX INT8 dengan fallback deterministik wajib."""
 
-    def __init__(self, onnx_path: Path = NLI_INT8, model_name: str = DEFAULT_NLI_MODEL, use_nli: bool = True):
+    def __init__(self, onnx_path: Path = NLI_INT8, model_name: str = DEFAULT_NLI_MODEL, use_nli: bool | None = None):
+        if use_nli is None:
+            use_nli = os.environ.get("USE_NLI", "false").strip().lower() in {"1", "true", "yes"}
         self.onnx_path = onnx_path
         self.model_name = model_name
         self.session = None
@@ -280,12 +283,18 @@ def benchmark_nli(force: bool = False) -> dict[str, Any]:
         d = gate.route(q)
         lat.append(d.latency_ms)
         preds.append({"query": q[:55], "intent": d.intent, "provider": d.gate_provider, "conf": d.confidence, "ms": d.latency_ms})
+    rule_lats = [p["ms"] for p in preds if p["provider"] in {"rule_hard_gate", "rule_info_qa"}]
+    onnx_lats = [p["ms"] for p in preds if str(p["provider"]).startswith("nli_onnx_int8")]
+    onnx_median = round(float(np.median(onnx_lats)), 1) if onnx_lats else 0.0
+    rule_median = round(float(np.median(rule_lats)), 2) if rule_lats else 0.0
     res = {
         "model_name": DEFAULT_NLI_MODEL,
         "fp32_mb": round(fp32.stat().st_size / (1024 * 1024), 2),
         "int8_mb": round(int8.stat().st_size / (1024 * 1024), 2),
         "compression_ratio": round(fp32.stat().st_size / max(int8.stat().st_size, 1), 2),
-        "median_latency_ms": round(float(np.median(lat)), 1),
+        "onnx_nli_median_ms": onnx_median,
+        "rule_gate_median_ms": rule_median,
+        "median_latency_ms": onnx_median if onnx_lats else round(float(np.median(lat)), 1),
         "samples": preds,
     }
     NLI_BENCH.parent.mkdir(parents=True, exist_ok=True)

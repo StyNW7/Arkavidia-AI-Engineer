@@ -340,7 +340,8 @@ def stitch_tables(raw: list[dict]) -> list[dict]:
             cur["page_end"] = t["page"]
         else:
             cur = dict(kind=classify_table(header, ncols), header=header, rows=[], ncols=ncols,
-                       page_start=t["page"], page_end=t["page"], caption=t.get("caption", ""))
+                       page_start=t["page"], page_end=t["page"], top_start=t.get("top", 0.0),
+                       caption=t.get("caption", ""))
             logical.append(cur)
             body = rows[1:] if header else rows
         for r in body:
@@ -418,6 +419,7 @@ class Block:
     page: int
     section_path: str = ""
     level: int = 0
+    top: float = 0.0
 
 
 def lines_to_blocks(lines: list[Line], body_size: float) -> list[Block]:
@@ -425,29 +427,43 @@ def lines_to_blocks(lines: list[Line], body_size: float) -> list[Block]:
     path: list[tuple[float, str]] = []
     prev: Line | None = None
     for ln in lines:
+        is_bullet_cont = bool(
+            blocks and blocks[-1].kind == "bullet" and prev and prev.page == ln.page
+            and ln.top - prev.bottom < 0.9 * max(ln.size, 1)
+            and not _MARKER_RE.match(ln.text) and not ln.text.isupper() and not ln.text.endswith(":")
+        )
         is_heading = (
-            len(ln.text) <= 110 and not ln.text.startswith("- ")
+            not is_bullet_cont
+            and len(ln.text) <= 110 and not ln.text.lstrip().startswith("- ")
             and (ln.size >= body_size + 1.0 or (ln.bold and not ln.text.endswith((".", ",", ";"))))
         )
         if is_heading:
             while path and path[-1][0] <= ln.size:
                 path.pop()
             path.append((ln.size, ln.text))
-            if blocks and blocks[-1].kind == "heading" and prev and prev.page == ln.page and \
-                    abs(prev.size - ln.size) < 0.6 and ln.top - prev.bottom < 0.6 * ln.size:
+            can_merge = (
+                blocks and blocks[-1].kind == "heading" and prev and prev.page == ln.page
+                and abs(prev.size - ln.size) < 0.6 and ln.top - prev.bottom < 0.9 * ln.size
+                and not _MARKER_RE.match(ln.text)
+                and not prev.text.endswith(":")
+                and not ln.text.isupper()
+                and not prev.text.isupper()
+            )
+            if can_merge:
                 blocks[-1].text += " " + ln.text  # judul yang terpotong dua baris
                 path[-1] = (ln.size, blocks[-1].text)
             else:
-                blocks.append(Block("heading", ln.text, ln.page, level=len(path)))
+                blocks.append(Block("heading", ln.text, ln.page, level=len(path), top=ln.top))
         else:
             starter = bool(_MARKER_RE.match(ln.text) or _LABEL_RE.match(ln.text))
             gap = (ln.top - prev.bottom) if prev and prev.page == ln.page else 99
+            max_gap = 0.9 if blocks and blocks[-1].kind == "bullet" else 0.55
             joinable = (blocks and blocks[-1].kind in {"para", "bullet"} and not starter
-                        and prev is not None and prev.page == ln.page and gap < 0.55 * max(ln.size, 1))
+                        and prev is not None and prev.page == ln.page and gap < max_gap * max(ln.size, 1))
             if joinable:
                 blocks[-1].text += " " + ln.text
             else:
-                blocks.append(Block("bullet" if starter else "para", ln.text, ln.page))
+                blocks.append(Block("bullet" if starter else "para", ln.text, ln.page, top=ln.top))
         blocks[-1].section_path = " > ".join(p[1] for p in path)
         prev = ln
     return blocks
@@ -762,7 +778,7 @@ def parse_pdf(pdf_path: Path) -> ParsedDoc:
             found = page.find_tables()
             boxes = [t.bbox for t in found]
             for t in found:
-                raw_tables.append(dict(page=pno, rows=t.extract(), caption=_caption_above(page, t.bbox[1])))
+                raw_tables.append(dict(page=pno, top=t.bbox[1], rows=t.extract(), caption=_caption_above(page, t.bbox[1])))
             doc.page_tables[pno] = len(found)
             doc.page_words[pno] = len((page.extract_text() or "").split())
             all_lines += extract_lines(page, pno, boxes)
@@ -822,8 +838,27 @@ def _wc(s: str) -> int:
     return len(s.split())
 
 
+def _clean_table_caption(cap: str) -> str:
+    """Bersihkan caption tabel dari potongan kalimat prosa; ekstrak judul bernomor bila ada."""
+    s = re.sub(r"\s+Aspek Deskripsi$", "", (cap or "").strip(), flags=re.I).strip()
+    s = re.sub(r"^RUNDOWN ACARA\s+", "", s).strip()
+    if not s:
+        return ""
+    m = re.search(r"(?:^|[.!?\"”]\s+)((?:\d+|[A-Z])\.\s+[A-Z0-9].{2,100})$", s)
+    if m:
+        return m.group(1).strip()
+    if s[0].islower() or s.startswith("- ") or (s.endswith((".", "”", '"')) and _wc(s) > 7):
+        return ""
+    return s
+
+
 def chunk_narrative(blocks: list[Block]) -> list[dict]:
     """Paragraf per section; heading menempel ke isi; potong di batas blok saat > MAX_CHUNK_WORDS."""
+    # Buang orphan heading kosong yang langsung diikuti heading lain (atau di akhir) tanpa isi di antaranya
+    blocks = [
+        b for i, b in enumerate(blocks)
+        if b.kind != "heading" or (i + 1 < len(blocks) and blocks[i + 1].kind != "heading")
+    ]
     out: list[dict] = []
     cur: dict | None = None
 
@@ -843,7 +878,7 @@ def chunk_narrative(blocks: list[Block]) -> list[dict]:
             cur = start(b)
         elif b.kind == "heading" and cur["words"] >= MIN_CHUNK_WORDS:
             flush(); cur = start(b)
-        elif cur["words"] + w > MAX_CHUNK_WORDS and cur["words"] >= MIN_CHUNK_WORDS:
+        elif cur["words"] + w > MAX_CHUNK_WORDS and cur["words"] >= MIN_CHUNK_WORDS and not cur["parts"][-1].startswith("## "):
             flush(); cur = start(b)
         cur["parts"].append(b.text if b.kind != "heading" else f"## {b.text}")
         cur["words"] += w
@@ -859,7 +894,7 @@ def chunk_narrative(blocks: list[Block]) -> list[dict]:
             merged[-1]["parts"] += c["parts"]; merged[-1]["words"] += c["words"]; merged[-1]["page_end"] = c["page_end"]
         else:
             merged.append(c)
-    return merged
+    return [c for c in merged if any(not p.startswith("## ") for p in c["parts"])]
 
 
 _QA_RE = re.compile(r"^(?P<n>\d+)\.\s+(?P<q>.+?\?)\s+(?P<a>\S.*)$", re.S)
@@ -950,18 +985,24 @@ def run(out_dir: Path = OUT_DIR, write: bool = True, use_m1_link: bool = True) -
         sec_clean = (section_title or "").strip() or f"{d_meta['doc_type']} hal.{page_start}"
         seq[(doc_id, rtype)] += 1
         cid = f"{doc_id}-{rtype}-{seq[(doc_id, rtype)]:03d}"
-        prefix = f"[{d_meta['doc_type']}] {sec_clean}".strip()
+        first_ln = text.lstrip().splitlines()[0].strip() if text.strip() else ""
+        first_plain = re.sub(r"^#+\s*", "", first_ln).strip()
+        if first_plain.lower() == sec_clean.lower():
+            embed_text = f"[{d_meta['doc_type']}] {text}"
+        else:
+            embed_text = f"[{d_meta['doc_type']}] {sec_clean}\n{text}"
         chunks.append(dict(
             chunk_id=cid, doc_id=doc_id, doc_name=name, doc_type=d_meta["doc_type"], version=d_meta["version"],
             canonical=d_meta["canonical"], record_type=rtype, page_start=page_start, page_end=page_end,
-            section_title=sec_clean, section_path=section_path or sec_clean, text=text, embed_text=f"{prefix}\n{text}",
+            section_title=sec_clean, section_path=section_path or sec_clean, text=text, embed_text=embed_text,
             word_count=_wc(text), pii_redacted=True, **extra))
 
     for name, d in parsed.items():
         m, doc_id = d.meta, d.meta["doc_id"]
         # --- teks naratif
-        red_blocks = [Block(b.kind, red(doc_id, b.page, b.text), b.page, b.section_path, b.level) for b in d.blocks]
-        red_blocks = [Block(b.kind, b.text, b.page, red(doc_id, b.page, b.section_path), b.level) for b in red_blocks]
+        red_blocks = [Block(b.kind, red(doc_id, b.page, b.text), b.page, b.section_path, b.level, b.top) for b in d.blocks]
+        red_blocks = [Block(b.kind, b.text, b.page, red(doc_id, b.page, b.section_path), b.level, b.top) for b in red_blocks]
+        heading_blocks = [b for b in red_blocks if b.kind == "heading" and b.text.lower() != "aspek deskripsi"]
         if m["doc_type"] == "faq":
             qa, red_blocks = split_faq(red_blocks)
             for q in qa:
@@ -973,13 +1014,20 @@ def run(out_dir: Path = OUT_DIR, write: bool = True, use_m1_link: bool = True) -
                  "\n".join(c["parts"]))
         # --- tabel (sudah di-stitch) -> 1 baris = 1 chunk (rundown: 1 tabel = 1 chunk)
         for t in d.tables:
-            cap = red(doc_id, t["page_start"], t["caption"])
+            cap_raw = red(doc_id, t["page_start"], t["caption"])
+            cap_clean = _clean_table_caption(cap_raw)
+            t_pos = (t["page_start"], t.get("top_start", 0.0))
+            nearest_h = next((b for b in reversed(heading_blocks) if (b.page, b.top) < t_pos), None)
             rows = [red(doc_id, t["page_start"], r) for r in render_table_rows(t)]
             hdr = [red(doc_id, t["page_start"], h) for h in (t["header"] or [])]
             if t["kind"] == "rundown":
-                emit(m, name, "table_rundown", t["page_start"], t["page_end"], cap, cap, "\n".join(rows),
+                r_title = cap_clean or (nearest_h.text if nearest_h else "")
+                r_path = cap_clean or (nearest_h.section_path if nearest_h else "")
+                emit(m, name, "table_rundown", t["page_start"], t["page_end"], r_title, r_path, "\n".join(rows),
                      table_kind="rundown", n_rows=len(rows))
                 continue
+            sec_title = (nearest_h.text if nearest_h else "") or cap_clean or (hdr[0] if hdr else "Tabel")
+            sec_path = (nearest_h.section_path if nearest_h else "") or sec_title
             for r_text, r_raw in zip(rows, t["rows"]):
                 extra = dict(table_kind=t["kind"], header=hdr)
                 rtype = "kv_fact" if t["kind"] == "kv_table" else "table_row"
@@ -988,8 +1036,7 @@ def run(out_dir: Path = OUT_DIR, write: bool = True, use_m1_link: bool = True) -
                     mid = METRIC_IDS.get(r_raw[0].lower())
                     if mid:
                         extra["metric_id"] = mid
-                emit(m, name, rtype, t["page_start"], t["page_end"], cap or (hdr[0] if hdr else t["kind"]), cap,
-                     (f"{cap}\n" if cap else "") + r_text, **extra)
+                emit(m, name, rtype, t["page_start"], t["page_end"], sec_title, sec_path, r_text, **extra)
         # --- key-value event (hanya ToR)
         if m["doc_type"] == "tor":
             rl = [(ln.page, red(doc_id, ln.page, ln.text)) for ln in d.lines]

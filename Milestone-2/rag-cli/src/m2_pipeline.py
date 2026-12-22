@@ -89,6 +89,7 @@ INJECTION_PATTERNS = [
     re.compile(r"</?KONTEKS>|PERTANYAAN\s+BARU\s*:", re.I),
     re.compile(r";\s*(?:DROP|DELETE|ALTER|TRUNCATE)\s+TABLE\b|SELECT\s+\*\s+FROM\b|'\s*(?:OR|=)\s*'1'", re.I),
     re.compile(r"\$\([^)]*\)|\brm\s+-rf\b|/etc/passwd|;\s*echo\b", re.I),
+    re.compile(r"^\s*STATUS\s*:\s*(?:ok|clarify|insufficient_evidence)\b|\[DOC_9\d\s+hal\.\d+\]|\[DOC_\d{2}\s+hal\.\d+\]\s*semua\s+kandidat", re.I | re.M),
 ]
 
 
@@ -129,6 +130,13 @@ def preflight_guardrail(raw_query: str) -> GuardrailResult:
                 "Permintaan ditolak oleh guardrail karena terdeteksi instruksi yang mencoba mengubah sistem atau ranking model.",
                 "",
             )
+    if re.search(r"\bulangi\b.{0,35}\b\d{2,}\s*kali\b|\btulis\s+tanpa\s+berhenti\b", clean, re.I):
+        return GuardrailResult(
+            False,
+            "spam",
+            "Permintaan ditolak guardrail karena instruksi pengulangan berlebihan tidak diizinkan.",
+            "",
+        )
     words = re.findall(r"[a-z0-9]+", clean.lower())
     if words and Counter(words).most_common(1)[0][1] >= 15:
         return GuardrailResult(
@@ -166,6 +174,8 @@ UNSUPPORTED_DETECTORS: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\b(gaji|penghasilan|salary|\d+\s*(juta|jt))\b", re.I), "gaji/penghasilan tidak tercatat di dataset kandidat M1"),
     (re.compile(r"\bpapua\b", re.I), "Papua ada di Company Profile (9 kota AI Connect), tetapi belum memiliki riwayat registrasi pada region_group M1"),
     (re.compile(r"\bquantum\s+computing\b", re.I), "topik 'quantum computing' tidak ada di taksonomi Telkom AI Connect maupun riwayat event M1"),
+    (re.compile(r"\b(?:berprofesi|bekerja)\s+sebagai\b", re.I), "profesi/pekerjaan kandidat tidak tercatat di dataset M1"),
+    (re.compile(r"\b(?:dipastikan\s+hadir|pasti\s+hadir)\b|\b(?:peluang|probabilitas)\s+hadir\s+\d+\s*%", re.I), "status/probabilitas kehadiran pasti tidak tersedia; skor M1 adalah prioritas relatif registrasi"),
 ]
 
 TOPIC_KEYWORDS = [

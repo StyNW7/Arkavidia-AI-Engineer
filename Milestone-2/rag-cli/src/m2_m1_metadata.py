@@ -7,6 +7,7 @@ M1 secara dinamis dari artefak asli (bukan hardcode).
 from __future__ import annotations
 
 import json
+import os
 import sys
 import warnings
 from pathlib import Path
@@ -17,11 +18,16 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-M1_ROOT = ROOT.parent / "path-project-Milestone1"
-M1_SRC = M1_ROOT / "src"
-M1_ARTIFACTS = M1_ROOT / "artifacts"
+_m1_dir_env = os.environ.get("M1_DIR", "").strip()
+M1_ROOT = Path(_m1_dir_env) if _m1_dir_env else (ROOT.parent / "path-project-Milestone1")
+M1_SRC = M1_ROOT / "src" if (M1_ROOT / "src").is_dir() else M1_ROOT
+M1_ARTIFACTS = M1_ROOT / "artifacts" if (M1_ROOT / "artifacts").is_dir() else M1_ROOT
 M1_BUNDLE = M1_ARTIFACTS / "tpp_catboost_pipeline.pkl"
-M1_DATA = M1_ROOT / "data" / "Participants of Telkom AI Connect Events (Syhthesized).xlsx"
+M1_DATA = (
+    M1_ROOT / "data" / "Participants of Telkom AI Connect Events (Syhthesized).xlsx"
+    if (M1_ROOT / "data" / "Participants of Telkom AI Connect Events (Syhthesized).xlsx").is_file()
+    else M1_ROOT / "Participants of Telkom AI Connect Events (Syhthesized).xlsx"
+)
 M1_Q3_REF = M1_ARTIFACTS / "q3_scoring_results.csv"
 META_OUT = ROOT / "data" / "processed" / "m1_model_metadata.json"
 
@@ -125,11 +131,17 @@ def export_m1_metadata(out_path: Path = META_OUT) -> dict[str, Any]:
 
 
 def _resolve_static_charts(meta: dict[str, Any]) -> dict[str, Any]:
+    env_dir = os.environ.get("M1_DIR", "").strip()
+    m1_dir = Path(env_dir) if env_dir else M1_ROOT
+    search_dirs = [M1_ARTIFACTS, m1_dir, m1_dir / "artifacts", m1_dir / "data"]
     for info in meta.get("static_charts", {}).values():
-        if "file" in info:
-            p = M1_ARTIFACTS / info["file"]
-            info["path"] = str(p)
-            info["exists"] = p.exists()
+        fname = info.get("file")
+        if not fname:
+            continue
+        found = next((d / fname for d in search_dirs if (d / fname).is_file()), None)
+        p = found if found is not None else (M1_ARTIFACTS / fname)
+        info["path"] = str(p)
+        info["exists"] = p.is_file()
     return meta
 
 

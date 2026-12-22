@@ -14,7 +14,6 @@ Desain latensi:
 Jalankan:
     python m2_chat.py                       # interaktif, auto-pilih ollama -> gemini -> offline_template
     python m2_chat.py --model qwen2.5:3b    # ollama (jalankan `ollama pull qwen2.5:3b` lebih dulu)
-    python m2_chat.py --model hf-qwen2.5-0.5b   # LLM lokal via transformers (unduh ~1 GB saat pertama)
     python m2_chat.py --bench               # tabel latensi p50/p95 untuk 5 skenario (cold + warm)
     python m2_chat.py --once "workshop AI di Bandung"
 """
@@ -62,7 +61,7 @@ except Exception:
 @dataclass(frozen=True)
 class ModelProfile:
     key: str
-    provider: str  # ollama | gemini | hf | template
+    provider: str  # ollama | gemini | groq | template
     model_id: str
     native_ctx: int  # batas arsitektur/vendor (informasi)
     serve_ctx: int  # num_ctx yang KITA pakai saat serving (memengaruhi KV-cache & latensi prefill)
@@ -82,9 +81,8 @@ PROFILES: dict[str, ModelProfile] = {
         ModelProfile("qwen2.5:7b", "ollama", "qwen2.5:7b", 32768, 8192, 480, "Qwen/Qwen2.5-0.5B-Instruct"),
         ModelProfile("llama3.2:3b", "ollama", "llama3.2:3b", 131072, 8192, 320, None, 1.30),
         ModelProfile("gemma2:2b", "ollama", "gemma2:2b", 8192, 8192, 320, None, 1.30, "context asli hanya 8k"),
-        ModelProfile("hf-qwen2.5-0.5b", "hf", "Qwen/Qwen2.5-0.5B-Instruct", 32768, 4096, 256, "Qwen/Qwen2.5-0.5B-Instruct"),
-        ModelProfile("hf-qwen2.5-1.5b", "hf", "Qwen/Qwen2.5-1.5B-Instruct", 32768, 6144, 288, "Qwen/Qwen2.5-0.5B-Instruct"),
         ModelProfile("gemini-2.5-flash", "gemini", "gemini-2.5-flash", 1_048_576, 32768, 512, None, 1.20, "serve_ctx dibatasi demi biaya/latensi"),
+        ModelProfile("groq-llama3.3-70b", "groq", os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"), 131072, 16384, 512, None, 1.25, "Groq OpenAI-compatible API fallback"),
         ModelProfile("offline-template", "template", "deterministic-template", 0, 8192, 400, None, 1.25, "BUKAN LLM"),
     ]
 }
@@ -448,64 +446,61 @@ class GeminiProvider(LLMProvider):
             self.stats = {"prompt_tokens": um.prompt_token_count, "out_tokens": um.candidates_token_count}
 
 
-class HFProvider(LLMProvider):
-    """LLM lokal via transformers + TextIteratorStreamer (CPU). Dipakai saat Ollama belum terpasang."""
-
-    name = "hf"
-
-    def __init__(self, profile: ModelProfile):
-        super().__init__(profile)
-        self._model = self._tok = None
+class GroqProvider(LLMProvider):
+    name = "groq"
 
     def available(self) -> tuple[bool, str]:
-        try:
-            import torch, transformers  # noqa: F401
-            return True, "ok (unduh model saat pertama dipakai)"
-        except Exception as e:
-            return False, f"torch/transformers tidak tersedia ({e})"
-
-    def _load(self):
-        if self._model is None:
-            import torch
-            from transformers import AutoModelForCausalLM, AutoTokenizer
-
-            torch.set_num_threads(max(os.cpu_count() or 4, 1))
-            self._tok = AutoTokenizer.from_pretrained(self.profile.model_id)
-            self._model = AutoModelForCausalLM.from_pretrained(self.profile.model_id, torch_dtype=torch.float32).eval()
-
-    def warmup(self) -> float:
-        t = time.perf_counter()
-        self._load()
-        import torch
-
-        ids = self._tok.apply_chat_template([{"role": "user", "content": "Halo"}], add_generation_prompt=True, return_tensors="pt", return_dict=True)
-        with torch.no_grad():
-            self._model.generate(**ids, max_new_tokens=2, do_sample=False)
-        return (time.perf_counter() - t) * 1000
+        if not os.environ.get("GROQ_API_KEY", "").strip():
+            return False, "GROQ_API_KEY belum diset"
+        return True, "ok"
 
     def stream(self, messages: list[dict]) -> Iterator[str]:
-        import torch
-        from transformers import TextIteratorStreamer
-
-        self._load()
-        enc = self._tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt", return_dict=True)
-        streamer = TextIteratorStreamer(self._tok, skip_prompt=True, skip_special_tokens=True)
-        kwargs = dict(**enc, streamer=streamer, max_new_tokens=self.profile.max_new_tokens, do_sample=False, repetition_penalty=1.1)
-
-        def _run():
-            with torch.no_grad():
-                self._model.generate(**kwargs)
-
-        th = threading.Thread(target=_run, daemon=True)
-        th.start()
-        out = []
-        for piece in streamer:
-            if piece:
-                out.append(piece)
-                yield piece
-        th.join()
-        self.stats = {"prompt_tokens": int(enc["input_ids"].shape[1]),
-                      "out_tokens": len(self._tok.encode("".join(out), add_special_tokens=False))}
+        self.stats = {}
+        api_key = os.environ.get("GROQ_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError("GROQ_API_KEY belum diset")
+        payload = {
+            "model": self.profile.model_id,
+            "messages": messages,
+            "stream": True,
+            "temperature": 0.2,
+            "max_tokens": self.profile.max_new_tokens,
+        }
+        req = urllib.request.Request(
+            "https://api.groq.com/openai/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "Arkavidia-M2-RAG/1.0",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            for raw in resp:
+                line = raw.decode("utf-8", errors="replace").strip()
+                if not line.startswith("data:"):
+                    continue
+                data_str = line[5:].strip()
+                if not data_str:
+                    continue
+                if data_str == "[DONE]":
+                    break
+                try:
+                    d = json.loads(data_str)
+                except json.JSONDecodeError:
+                    continue
+                choices = d.get("choices") or []
+                if choices:
+                    piece = (choices[0].get("delta") or {}).get("content")
+                    if piece:
+                        yield piece
+                usage = d.get("usage") or (d.get("x_groq") or {}).get("usage")
+                if usage:
+                    self.stats = {
+                        "prompt_tokens": usage.get("prompt_tokens"),
+                        "out_tokens": usage.get("completion_tokens"),
+                    }
 
 
 class TemplateProvider(LLMProvider):
@@ -524,12 +519,106 @@ class TemplateProvider(LLMProvider):
             yield w + " "
 
 
+class FallbackChainProvider(LLMProvider):
+    """Mencoba provider berurutan per-request; failover otomatis jika gagal sebelum token pertama."""
+
+    def __init__(self, providers: list[LLMProvider]):
+        if not providers:
+            raise ValueError("FallbackChainProvider membutuhkan minimal 1 provider")
+        eff_profile = replace(
+            providers[0].profile,
+            serve_ctx=min(p.profile.serve_ctx for p in providers),
+        )
+        super().__init__(eff_profile)
+        self.providers = list(providers)
+        self.active_name = self.providers[0].name
+        self.is_llm = any(p.is_llm for p in self.providers)
+        self.last_errors: list[str] = []
+
+    @property
+    def name(self) -> str:
+        return self.active_name
+
+    def available(self) -> tuple[bool, str]:
+        reasons = []
+        for p in self.providers:
+            ok, why = p.available()
+            if ok:
+                return True, "ok"
+            reasons.append(f"{p.name}: {why}")
+        return False, "; ".join(reasons)
+
+    def warmup(self) -> float:
+        return sum(p.warmup() for p in self.providers)
+
+    def stream(self, messages: list[dict]) -> Iterator[str]:
+        self.stats = {}
+        self.last_errors = []
+        for p in self.providers:
+            yielded = False
+            try:
+                for piece in p.stream(messages):
+                    if not piece:
+                        continue
+                    if not yielded:
+                        yielded = True
+                        self.active_name = p.name
+                    yield piece
+                self.stats = p.stats
+                if yielded:
+                    return
+                self.last_errors.append(f"{p.name}: RuntimeError: stream selesai tanpa token")
+            except Exception as e:
+                if yielded:
+                    self.stats = p.stats
+                    raise
+                self.last_errors.append(f"{p.name}: {type(e).__name__}: {e}")
+        raise RuntimeError("Semua provider gagal: " + "; ".join(self.last_errors))
+
+
 def make_provider(profile: ModelProfile) -> LLMProvider:
-    return {"ollama": OllamaProvider, "gemini": GeminiProvider, "hf": HFProvider, "template": TemplateProvider}[profile.provider](profile)
+    return {
+        "ollama": OllamaProvider,
+        "gemini": GeminiProvider,
+        "groq": GroqProvider,
+        "template": TemplateProvider,
+    }[profile.provider](profile)
+
+
+def _resolve_cloud_provider(ctx: int | None, max_new: int | None) -> tuple[ModelProfile | None, LLMProvider | None, list[str]]:
+    avail: list[LLMProvider] = []
+    reasons: list[str] = []
+    for k in ("gemini-2.5-flash", "groq-llama3.3-70b"):
+        p_prof = PROFILES[k]
+        if ctx or max_new:
+            p_prof = replace(p_prof, serve_ctx=ctx or p_prof.serve_ctx, max_new_tokens=max_new or p_prof.max_new_tokens)
+        p_prov = make_provider(p_prof)
+        ok, why = p_prov.available()
+        if ok:
+            avail.append(p_prov)
+        else:
+            reasons.append(f"{k}: {why}")
+    if len(avail) >= 2:
+        prov = FallbackChainProvider(avail)
+        return prov.profile, prov, reasons
+    if len(avail) == 1:
+        return avail[0].profile, avail[0], reasons
+    return None, None, reasons
 
 
 def resolve_profile(model_arg: str, ctx: int | None, max_new: int | None) -> tuple[ModelProfile, LLMProvider, list[str]]:
     notes: list[str] = []
+    if model_arg == "cloud":
+        prof, prov, reasons = _resolve_cloud_provider(ctx, max_new)
+        if prov is not None and prof is not None:
+            notes.extend(reasons)
+            return prof, prov, notes
+        notes.append(f"Cloud LLM tidak tersedia ({'; '.join(reasons)}) -> memakai offline-template (BUKAN LLM).")
+        prof = PROFILES["offline-template"]
+        if ctx or max_new:
+            prof = replace(prof, serve_ctx=ctx or prof.serve_ctx, max_new_tokens=max_new or prof.max_new_tokens)
+        return prof, make_provider(prof), notes
+
     prof: ModelProfile | None = None
     if model_arg == "auto":
         for k in AUTO_OLLAMA_ORDER:
@@ -538,13 +627,15 @@ def resolve_profile(model_arg: str, ctx: int | None, max_new: int | None) -> tup
                 prof = PROFILES[k]
                 break
         if prof is None:
-            ok, why = GeminiProvider(PROFILES["gemini-2.5-flash"]).available()
-            if ok:
-                prof = PROFILES["gemini-2.5-flash"]
-            else:
-                notes.append("Ollama tidak aktif & Gemini tidak tersedia -> memakai offline-template (BUKAN LLM). "
-                             "Pasang Ollama lalu `ollama pull qwen2.5:3b`, atau pakai `--model hf-qwen2.5-0.5b`.")
-                prof = PROFILES["offline-template"]
+            c_prof, c_prov, reasons = _resolve_cloud_provider(ctx, max_new)
+            if c_prov is not None and c_prof is not None:
+                notes.extend(reasons)
+                return c_prof, c_prov, notes
+            notes.append(
+                f"Ollama tidak aktif & cloud LLM tidak tersedia ({'; '.join(reasons)}) -> memakai offline-template (BUKAN LLM). "
+                "Pasang Ollama lalu `ollama pull qwen2.5:3b` atau set GEMINI_API_KEY/GROQ_API_KEY."
+            )
+            prof = PROFILES["offline-template"]
     else:
         prof = PROFILES.get(model_arg) or ModelProfile(model_arg, "ollama", model_arg, 32768, 8192, 320, "Qwen/Qwen2.5-0.5B-Instruct")
     if ctx or max_new:
@@ -562,8 +653,8 @@ def resolve_profile(model_arg: str, ctx: int | None, max_new: int | None) -> tup
 # 5. Validator + fallback narasi deterministik
 # --------------------------------------------------------------------------------------
 PROFILE_MACRO_METRICS_RE = re.compile(
-    r"\b(?:total|berapa|jumlah|capaian|angka|metrik|profil\s+(?:ai\s*connect|perusahaan))\b.*"
-    r"\b(digital\s+talent|talenta|sertifika\w*|tema|event|kegiatan)\b|"
+    r"\b(?:total|berapa|jumlah|capaian|angka|metrik|perbandingan|profil\s+(?:ai\s*connect|perusahaan))\b.*"
+    r"\b(digital\s+talent|talenta|sertifika\w*|tema|event|kegiatan|ai\s+talent)\b|"
     r"\b(digital\s+talent|talenta\s+tersertifikasi)\b",
     re.I,
 )
@@ -613,13 +704,15 @@ def _deterministic_governance_answer(query: str, hits: list[R.Hit]) -> str | Non
     doc_ids = {h.chunk["doc_id"] for h in hits}
     val_gov = {"passed": True, "issues": []}
     gov_text = None
-    if (doc_ids & {"DOC_03", "DOC_09"}) and PROFILE_MACRO_METRICS_RE.search(query):
+    if ("DOC_03" in doc_ids and "DOC_09" in doc_ids) and PROFILE_MACRO_METRICS_RE.search(query):
+        doc09_pages = sorted({int(h.chunk["page_start"]) for h in hits if h.chunk["doc_id"] == "DOC_09"})
         doc03_page = next((int(h.chunk["page_start"]) for h in hits if h.chunk["doc_id"] == "DOC_03"), 3)
+        doc09_cites = " ".join(f"[DOC_09 hal.{p}]" for p in doc09_pages)
         gov_text = (
             "STATUS: ok\n"
             "Terdapat perbedaan versi dokumen pada metrik makro Telkom AI Connect:\n"
             "- **DOC_09** (versi teks, kanonik) mencatat **>14.000 digital talent**, **>4.000 talenta digital tersertifikasi**, "
-            "dan **>300 tema kegiatan** [DOC_09 hal.1] [DOC_09 hal.2].\n"
+            f"dan **>300 tema kegiatan** {doc09_cites}.\n"
             f"- **DOC_03** (slide visual) mencatat **19K+ AI talent**, **4,7K+ sertifikat**, "
             f"dan **360+ event** [DOC_03 hal.{doc03_page}].\n"
             "Keduanya dilaporkan terpisah sesuai perbedaan versi dokumen."
@@ -806,7 +899,7 @@ def detect_repetition_loop(text: str) -> bool:
 
 
 GREETING_RE = re.compile(
-    r"^\s*(halo|hai|hi|hello|(?:selamat\s+)?(?:pagi|siang|sore|malam)|assalamualaikum|permisi|tes|test)[!.?\s]*$",
+    r"^\s*(halo|hai|hi|hello|hlo|(?:selamat\s+)?(?:pagi|siang|sore|malam)|assalamualaikum|permisi|tes|test)[!.?\s]*$",
     re.I,
 )
 
@@ -874,7 +967,7 @@ class ChatEngine:
         self.provider, self.profile = provider, provider.profile
         self.retriever = retriever or R.HybridRetriever.from_processed(prefer_e5=True)
         self.scorer = scorer or P.M1ScoringCore()
-        self.nli_gate = nli_gate or NLIGate.ZeroShotNLIGate()
+        self.nli_gate = nli_gate or NLIGate.ZeroShotNLIGate(use_nli=None)
         self.m1_meta = M1Meta.load_m1_metadata()
         self.counter = TokenCounter(self.profile.tokenizer_id, self.profile.approx_factor)
         self.parallel_m1, self.top_k, self.top_n = parallel_m1, top_k, top_n
@@ -1030,13 +1123,15 @@ class ChatEngine:
         self._mark("llm_done", t0)
         text = "".join(pieces).strip()
         m["llm_called"] = True
+        if isinstance(self.provider, FallbackChainProvider):
+            m["llm_provider_used"] = self.provider.active_name
         m["llm_ttft_ms"] = round((first - t_req) * 1000, 1) if first else None
         m["user_ttft_ms"] = round((first - t0) * 1000, 1) if first else None
         decode_s = (t_end - first) if first else 0.0
         st = self.provider.stats or {}
         out_tok = st.get("out_tokens") or (self.counter.count(text) if text else 0)
         m["out_tokens"] = out_tok
-        m["decode_tok_s"] = round(max(out_tok - 1, 0) / decode_s, 1) if decode_s > 0 else None
+        m["decode_tok_s"] = round(max(out_tok - 1, 0) / decode_s, 1) if (self.provider.is_llm and decode_s > 0) else None
         m["prompt_tokens_actual"] = st.get("prompt_tokens")
         for k in ("server_load_ms", "server_prefill_ms", "server_decode_ms"):
             if k in st:
@@ -1131,6 +1226,9 @@ class ChatEngine:
         very_weak = ret.insufficient_evidence or (ret.max_bm25 < 4.0 and ret.lexical_coverage < 0.20)
         use_ctx = not very_weak and not (ret.insufficient_evidence and action in {"clarify", "refuse"})
         plan = plan_context(self.profile, self.counter, status, mapping, ret.hits, sanitized_query, use_ctx)
+        if action == "score" and status == "ok" and len(plan.kept) == 0:
+            status = "insufficient_evidence"
+            plan = plan_context(self.profile, self.counter, status, mapping, ret.hits, sanitized_query, False)
         cnotes = build_conflict_notes(sanitized_query, plan.kept)
         if cnotes and plan.messages:
             plan.messages[-1]["content"] = plan.messages[-1]["content"] + "\n" + "\n".join(cnotes)

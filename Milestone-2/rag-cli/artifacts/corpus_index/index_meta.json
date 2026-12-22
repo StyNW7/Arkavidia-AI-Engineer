@@ -1,10 +1,10 @@
 {
-  "index_version": "aef7f49d5a6e",
+  "index_version": "8db19d075f10",
   "model_name": "intfloat/multilingual-e5-small",
   "embed_provider": "e5_onnx_int8",
   "embed_backend": "onnxruntime_int8:intfloat/multilingual-e5-small",
   "quantization": "int8_dynamic",
-  "n_chunks": 346,
+  "n_chunks": 330,
   "dim": 384,
   "rrf_k": 60
 }

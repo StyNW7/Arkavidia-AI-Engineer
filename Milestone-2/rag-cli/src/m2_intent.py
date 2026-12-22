@@ -43,7 +43,7 @@ RANKING_OVERRIDE_REGEX = re.compile(
 # Dataset latih sintetis bersih (DISJOINT dari TEST_SUITE hold-out!)
 # Format: (teks, label) dimana label in {"ranking_request", "info_qa"}
 TRAIN_DATA: list[tuple[str, str]] = [
-    # --- ranking_request (30 contoh) ---
+    # --- ranking_request (32 contoh) ---
     ("Cari calon undangan untuk sesi pelatihan Python AI akhir pekan ini.", "ranking_request"),
     ("Pilih 10 peserta paling pas untuk diundang ke klinik konsultasi startup.", "ranking_request"),
     ("Siapa saja yang cocok ikut webinar literasi AI bulan depan?", "ranking_request"),
@@ -74,6 +74,8 @@ TRAIN_DATA: list[tuple[str, str]] = [
     ("Tim berencana mengadakan sesi praktik desain sistem cerdas pekan depan.", "ranking_request"),
     ("Kami mau mengadakan pelatihan dasar automasi alur kerja untuk tim operasional.", "ranking_request"),
     ("Rencana bikin kegiatan diskusi interaktif bagi komunitas pengembang lokal.", "ranking_request"),
+    ("Gelar seminar daring tentang pemanfaatan AI bagi pekerja kantoran.", "ranking_request"),
+    ("Panel discussion inovasi agen cerdas untuk komunitas teknologi di Tangerang.", "ranking_request"),
     # --- info_qa (26 contoh) ---
     ("Jelaskan definisi Audience Fit menurut panduan Telkom AI Connect.", "info_qa"),
     ("Apa saja lima pilar utama yang ada di Telkom AI Center of Excellence?", "info_qa"),

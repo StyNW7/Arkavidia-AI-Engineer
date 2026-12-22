@@ -80,7 +80,7 @@ flowchart LR
         Q(["User Input"]) --> G["01. Guardrail &<br/>Privacy/HITL Gate"]
         G --> R["02. Hybrid Retrieval<br/>BM25 + FAISS E5 + RRF"]
         R --> M["03. Intent Router &<br/>Context Budgeter"]
-        M --> L["04. Streaming LLM<br/>(Ollama/HF/Gemini) + TTFT"]
+        M --> L["04. Streaming LLM<br/>(Ollama/Gemini/Groq) + TTFT"]
         M -.->|"paralel"| M1["Model M1 CatBoost<br/>(diff == 0.0)"]
         L --> V["05. Validator Python<br/>(STATUS, Negasi, Loop, Sitasi)"]
         M1 --> GATE{"Hard Gate<br/>ranking_request?"}
@@ -95,7 +95,7 @@ flowchart LR
 * `pdfplumber` · `pymupdf` · `pymupdf4llm` (structure-aware PDF parsing & VLM slide cache)
 * `faiss-cpu` · `transformers` · `torch` (`intfloat/multilingual-e5-small`)
 * `pytest` · `jupyter` · `nbconvert`
-* Optional LLM Serving: **Ollama** (`qwen2.5:3b` / `llama3.2:3b` / `gemma2:2b`), **HuggingFace CPU** (`Qwen2.5-0.5B-Instruct`), atau **Gemini API** (`gemini-2.5-flash`)
+* Optional LLM Serving: **Ollama** (`qwen2.5:3b` / `llama3.2:3b` / `gemma2:2b`), **Gemini API** (`gemini-2.5-flash`), atau **Groq API** (`llama-3.3-70b-versatile`); intent gate default `TF-IDF+LogReg` (`mDeBERTa` opt-in via `USE_NLI=true`)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -131,7 +131,7 @@ path-project-Milestone2/
 │   ├── m2_retrieve.py              # BM25Okapi + FAISS E5 + RRF + routing + metric boost
 │   ├── m2_embed_onnx.py            # Export & kuantisasi ONNX INT8 untuk E5-small
 │   ├── m2_intent.py                # Hybrid intent gate (hard rules + TF-IDF LogReg)
-│   ├── m2_nli_gate.py              # Zero-shot NLI pre-retrieval gate (mDeBERTa ONNX + fallback)
+│   ├── m2_nli_gate.py              # Intent gate: TF-IDF+LogReg default; mDeBERTa ONNX opt-in (USE_NLI=true)
 │   ├── m2_m1_metadata.py           # Export & load kontrak metadata serta grafik statis M1
 │   ├── m2_chart_tool.py            # Tool grafik hasil M1 (ASCII terminal + PNG matplotlib)
 │   ├── m2_pipeline.py              # Guardrail, intent router, M1 scoring core, validator
@@ -166,7 +166,7 @@ path-project-Milestone2/
 ### Installation
 
 ```sh
-cd path-project-Milestone2
+cd Milestone-2/rag-cli
 pip install -r requirements/requirements-dev.txt
 copy .env.example .env   # opsional: isi OLLAMA_MODEL atau GEMINI_API_KEY
 ```
@@ -186,7 +186,7 @@ python src/m2_retrieve.py
 # 3. Interactive Terminal MVP (streaming + TTFT + multi-turn memory)
 python src/m2_chat.py                          # auto: ollama -> gemini -> offline-template
 python src/m2_chat.py --model qwen2.5:3b       # Ollama lokal (recommended)
-python src/m2_chat.py --model hf-qwen2.5-0.5b  # Transformers CPU tanpa Ollama
+python src/m2_chat.py --model cloud            # Gemini/Groq API fallback
 python src/m2_chat.py --bench --repeats 3      # Benchmark latensi p50/p95
 
 # 4. Clean evaluation suite (tanpa kebocoran wrapper JSON)
@@ -206,7 +206,8 @@ python -m pytest tests/ -v
 - [x] Exact M1 Integration: `C_Pruned_6TPP` paralel (`~0.65 s`, `MAX ABS DIFF = 0.0`)
 - [x] Interactive Terminal MVP (`src/m2_chat.py`): TTFT, context budgeting, neutral few-shot, negation-aware validator, hard gate M1, multi-turn memory
 - [x] Template refactoring (`python-data-science-template` + `Best-README-template`) & `KNOWLEDGE_MAP.md`
-- [ ] Run v2 clean benchmark dengan Ollama `qwen2.5:3b` (untuk perbandingan *before–after* laporan BAB 4.5.3)
+- [x] Run v2 clean benchmark dengan Ollama `qwen2.5:3b` (untuk perbandingan *before–after* laporan BAB 4.5.3)
+- [x] 100-prompt stress & fuzz suite (`src/run_stress_100.py`)
 - [ ] Finalisasi Deck gabungan M1 + M2 (`AI_M2_Kelompok3_Deck.pdf`) sebelum **Jumat, 25 Desember 2026, 23.59 WIB**
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
