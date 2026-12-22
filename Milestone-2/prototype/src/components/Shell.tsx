@@ -120,6 +120,7 @@ export function InputPanel({
 }) {
   const live = api.kind === 'live'
   const llmAvailable = live && api.health.llm_available
+  const provider = live ? (api.health.llm_provider ?? 'Claude') : 'LLM'
   const tooShort = form.description.trim().length < 5
   const k = form.topK === '' ? null : Number(form.topK)
   const badK = k !== null && (!Number.isInteger(k) || k < 1 || k > 100)
@@ -199,9 +200,9 @@ export function InputPanel({
             className="h-4 w-4 accent-[#15233b]"
           />
           <span>
-            Susun penjelasan dengan Claude
+            Susun penjelasan dengan {provider}
             <span className="block text-[0.76rem] text-ink-3">
-              {llmAvailable ? 'Hanya teks penjelasan; skor tetap dari model M1.' : 'Tidak aktif: ANTHROPIC_API_KEY tidak diatur di backend. Penjelasan memakai template.'}
+              {llmAvailable ? 'Hanya teks penjelasan; skor tetap dari model M1.' : `Tidak aktif: ${(live && api.health.llm_key_name) || 'API key'} belum diatur di server. Penjelasan memakai template.`}
             </span>
           </span>
         </label>
@@ -217,11 +218,10 @@ export function InputPanel({
         {!live && (
           <p className="mt-2 rounded-lg bg-rail px-3 py-2 text-[0.8rem] leading-snug text-ink-2">
             {api.kind === 'connecting' ? (
-              'Menunggu backend FastAPI. Panggilan pertama memuat model embedding (± 30 detik).'
+              'Menghubungkan ke API. Panggilan pertama setelah lama tidak dipakai perlu memuat model (± 10–30 detik).'
             ) : (
               <>
-                Backend FastAPI tidak terhubung, jadi deskripsi baru belum dapat dijalankan. Pilih skenario tersimpan di bawah, atau jalankan{' '}
-                <code className="font-mono text-[0.92em]">uvicorn app:app --port 8000</code> lalu{' '}
+                API tidak terhubung, jadi deskripsi baru belum dapat dijalankan. Pilih skenario tersimpan di bawah, atau{' '}
                 <button type="button" onClick={onRetry} className="font-bold underline underline-offset-2">
                   coba hubungkan
                 </button>

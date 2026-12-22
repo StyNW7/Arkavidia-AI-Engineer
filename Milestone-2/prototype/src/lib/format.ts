@@ -32,3 +32,7 @@ export function shortDoc(title: string): string {
 export function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(' ')
 }
+
+/** Label penyusun penjelasan, mis. "Groq · gpt-oss-120b" atau "Claude claude-opus-5-5". */
+export const llmLabel = (gen: { model: string | null; provider?: string | null }) =>
+  gen.provider === 'groq' ? `Groq · ${(gen.model ?? '').replace(/^.*\//, '')}` : `Claude ${gen.model ?? ''}`

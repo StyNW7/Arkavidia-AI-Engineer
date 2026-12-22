@@ -47,7 +47,7 @@ function stationsFor(r: RecommendResult): Station[] {
     },
     {
       id: 'expl',
-      metric: `${r.generation.mode === 'llm' ? 'Claude' : 'template'} · ${r.guardrail.length} temuan`,
+      metric: `${r.generation.mode === 'llm' ? (r.generation.provider === 'groq' ? 'Groq' : 'Claude') : 'template'} · ${r.guardrail.length} temuan`,
       health: r.guardrail.length ? 'warn' : 'ok',
     },
   ]

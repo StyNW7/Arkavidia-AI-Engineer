@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { AlertTriangle, ChevronDown, CircleHelp, FileText, ShieldCheck, ShieldAlert, Sparkles } from 'lucide-react'
 import type { RecommendResult, RetrievalRow } from '../lib/types'
-import { shortDoc } from '../lib/format'
+import { llmLabel, shortDoc } from '../lib/format'
 import { ChunkChip, SectionHead, StageSection } from './primitives'
 
 export function ExplanationSection({ r, onSelect }: { r: RecommendResult; onSelect: (pid: string) => void }) {
@@ -21,7 +21,7 @@ export function ExplanationSection({ r, onSelect }: { r: RecommendResult; onSele
         aside={
           <span className="inline-flex items-center gap-1.5 rounded-md bg-st-expl-tint px-2 py-1 text-[0.8rem] font-bold text-st-expl-ink">
             {gen.mode === 'llm' ? <Sparkles size={14} aria-hidden /> : <FileText size={14} aria-hidden />}
-            {gen.mode === 'llm' ? `Claude ${gen.model ?? ''}` : 'Template deterministik'}
+            {gen.mode === 'llm' ? llmLabel(gen) : 'Template deterministik'}
           </span>
         }
       >

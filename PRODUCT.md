@@ -7,7 +7,7 @@
 web
 
 ## Stack
-React + Vite + TypeScript + Tailwind CSS (user's choice), in `Milestone-2/prototype/`. Backend: the FastAPI service the M2 notebook exports (`Milestone-2/service/`, `POST /api/recommend`).
+React + Vite + TypeScript + Tailwind CSS (user's choice), in `Milestone-2/prototype/`. Backend: the FastAPI service the M2 notebook exports (`Milestone-2/service/`, `POST /api/recommend`), deployed on Vercel through `Milestone-2/api/` + `Milestone-2/hosted/` (precomputed E5 query vectors, Groq for explanations).
 
 ## Users
 Event organizers of Telkom AI Connect (case study) who must choose who receives a limited number of personal Luma invitations for an upcoming event. Secondary audience: Arkavidia 11.0 AI Engineer judges reviewing the Milestone 2 demo (via a recorded video or a link).

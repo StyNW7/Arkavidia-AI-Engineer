@@ -5,30 +5,60 @@ Prototype web (React + Vite + TypeScript + Tailwind CSS) untuk pipeline RAG Mile
 
 Skor dan urutan selalu berasal dari `rank_audience` Milestone 1 (XGBoost, atau aturan Frekuensi bila format belum diketahui). Retrieval hanya menafsirkan deskripsi, generation hanya menjelaskan. Data peserta bersifat sintetis.
 
-## Dua mode
+## Mode
 
 | Mode | Butuh | Isi |
 |---|---|---|
-| **API langsung** | layanan FastAPI dari notebook (`../service`) | Deskripsi baru apa pun, jawab klarifikasi format, kuota, kebijakan lokasi, teks chunk lengkap |
+| **Vercel + Groq** | akun Vercel dan API key Groq (keduanya gratis) | Satu URL untuk halaman dan API; penjelasan disusun Groq |
+| **API lokal** | Python 3.12 | Deskripsi baru apa pun, jawab klarifikasi format, kuota, kebijakan lokasi |
 | **Demo (offline)** | tidak ada | 7 eksekusi tersimpan dari notebook (S1–S6 + DEMO) dari `public/data/demo_bundle.json` |
 
-Mode dipilih otomatis: saat halaman dibuka, aplikasi memanggil `GET /api/health`. Bila backend tidak menjawab, penanda di kanan atas berubah menjadi **Mode demo (offline)** dan skenario tersimpan tetap dapat ditelusuri.
+Mode dipilih otomatis: aplikasi memanggil `GET /api/health`. Bila API tidak menjawab, penanda kanan atas menjadi **Demo offline** dan skenario tersimpan tetap dapat ditelusuri.
 
-## Menjalankan
+## Deploy gratis ke Vercel
+
+1. Buat API key di <https://console.groq.com/keys>.
+2. Dari folder `Milestone-2` (bukan `prototype`):
 
 ```bash
-# 1) Backend (terminal pertama) — dari Milestone-2/service
+npx vercel login
+npx vercel link                              # buat proyek baru; Root Directory = folder ini
+npx vercel env add GROQ_API_KEY production   # tempel kunci saat diminta; jangan ditulis di kode
+npx vercel deploy --prod
+```
+
+Lewat GitHub: *Add New Project* → pilih repo → **Root Directory = `Milestone-2`** → isi `GROQ_API_KEY` → Deploy. Pengaturan build dibaca dari `vercel.json`.
+
+Periksa `https://<domain>/api/health`: `llm_available` harus `true`. Panggilan pertama setelah lama tidak dipakai lebih lambat karena memuat model.
+
+| Variabel | Fungsi |
+|---|---|
+| `GROQ_API_KEY` | Mengaktifkan penjelasan LLM. Tanpa kunci, kuota habis, atau Groq gagal → template deterministik, skor tidak berubah |
+| `GROQ_MODELS` | Opsional, urutan model. Bawaan `openai/gpt-oss-120b,openai/gpt-oss-20b` |
+
+### Apa yang berbeda dari notebook
+
+`../api/index.py` menjalankan `../service/audiencefit` (hasil notebook) tanpa perubahan. Hanya dua komponen di `../hosted/` yang diganti:
+
+- **Embedding.** Model E5 (± 1,1 GB) tidak dimuat. Kueri baku per facet memakai vektor E5 yang dihitung di muka (`query_vectors.npz`); teks bebas di luar itu memakai BM25 dan ditandai pada hasil. Bila index atau aturan pemetaan berubah: `python -m hosted.build_query_vectors`.
+- **LLM.** Groq hanya menulis alasan kandidat; ringkasan target, asumsi, dan keterbatasan tetap deterministik. Guardrail notebook memulihkan urutan model dan menolak klaim profesi, angka, atau rujukan di luar bukti. Lapisan hosted juga menolak kalimat yang menyiratkan kehadiran, membaca kontribusi faktor sebagai nilai, atau menyebut riwayat sebagai sebab skor.
+
+## Menjalankan lokal
+
+```bash
+# 1) API (terminal pertama), dari Milestone-2
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app:app --port 8000       # panggilan pertama memuat model embedding (± 30 detik)
+pip install -r api/requirements.txt uvicorn
+$env:GROQ_API_KEY="..."           # opsional; macOS/Linux: export GROQ_API_KEY=...
+uvicorn api.index:app --port 8000
 
-# 2) Frontend (terminal kedua) — dari Milestone-2/prototype
+# 2) Halaman (terminal kedua), dari Milestone-2/prototype
 npm install
 npm run dev                       # http://localhost:5173 (proksi /api → 127.0.0.1:8000)
 ```
 
-Penjelasan dengan Claude bersifat opsional: set `ANTHROPIC_API_KEY` di terminal backend sebelum `uvicorn` (jangan menulis kunci di kode). Tanpa kunci, penjelasan memakai template deterministik yang sama-sama terikat bukti.
+Layanan notebook asli dengan model E5 penuh dan Claude tetap tersedia di `../service` (`uvicorn app:app --port 8000`).
 
 | Perintah | Fungsi |
 |---|---|

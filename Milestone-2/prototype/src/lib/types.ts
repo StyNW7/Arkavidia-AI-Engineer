@@ -1,6 +1,6 @@
 // Tipe hasil pipeline. Skema dasar dibuat otomatis oleh notebook M2 (audiencefit-types.ts, disalin oleh
 // scripts/sync-data.mjs); berkas ini hanya menambahkan tipe untuk demo_bundle.json dan korpus.
-import type { RecommendResult, Source, Status } from './audiencefit-types'
+import type { RecommendResult as BaseResult, RetrievalRow as BaseRow, Source, Status } from './audiencefit-types'
 
 export type {
   CandidateReason,
@@ -10,12 +10,18 @@ export type {
   HistoryEvent,
   RankingRow,
   RecommendRequest,
-  RecommendResult,
-  RetrievalRow,
   Source,
   Status,
   TargetField,
 } from './audiencefit-types'
+
+/** `dense` kosong bila teks bebas dicari dengan BM25 saja (layanan hosted tanpa model embedding). */
+export type RetrievalRow = Omit<BaseRow, 'dense'> & { dense: number | null }
+
+export type RecommendResult = Omit<BaseResult, 'retrieval' | 'generation'> & {
+  retrieval: Record<string, Omit<BaseResult['retrieval'][string], 'rows'> & { rows: RetrievalRow[] }>
+  generation: BaseResult['generation'] & { provider?: string | null }
+}
 
 export interface ScoringSummary {
   event_date: string
@@ -151,6 +157,10 @@ export interface Health {
   model: string
   bundle_sha256: string
   llm_available: boolean
+  /** Hanya dikirim layanan hosted (Milestone-2/api); layanan notebook memakai Claude. */
+  llm_provider?: string
+  llm_model?: string | null
+  llm_key_name?: string
 }
 
 export type ApiState =

@@ -19,7 +19,7 @@ async function request<T>(path: string, init: RequestInit & { timeoutMs?: number
     const type = res.headers.get('content-type') ?? ''
     if (!type.includes('application/json')) {
       // Vite mengembalikan index.html atau 5xx proxy ketika backend tidak berjalan.
-      throw new ApiError(res.status || 503, 'Backend FastAPI tidak menjawab.')
+      throw new ApiError(res.status || 503, 'API tidak menjawab.')
     }
     const body = await res.json()
     if (!res.ok) {
@@ -81,7 +81,9 @@ export function explainError(err: unknown): { title: string; detail: string } {
     if (err.status === 0 || err.status >= 500) {
       return {
         title: 'Backend tidak terhubung',
-        detail: 'Jalankan layanan FastAPI (`uvicorn app:app --port 8000` di Milestone-2/service), lalu klik "Coba hubungkan". Skenario tersimpan tetap dapat dibuka.',
+        detail: import.meta.env.DEV
+          ? 'Jalankan API (`uvicorn api.index:app --port 8000` di Milestone-2), lalu klik "coba hubungkan". Skenario tersimpan tetap dapat dibuka.'
+          : 'Layanan mungkin sedang memuat model. Tunggu beberapa detik lalu klik "coba hubungkan". Skenario tersimpan tetap dapat dibuka.',
       }
     }
     return { title: `Kesalahan ${err.status}`, detail: err.message }

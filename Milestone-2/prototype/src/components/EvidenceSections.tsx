@@ -168,7 +168,7 @@ export function DescriptionSection({
                 </button>
               ))}
             </div>
-            {!canRefine && <p className="mt-2 text-[0.82rem] text-ink-3">Butuh backend FastAPI yang aktif untuk menjalankan ulang.</p>}
+            {!canRefine && <p className="mt-2 text-[0.82rem] text-ink-3">Butuh API yang aktif untuk menjalankan ulang.</p>}
           </div>
         )}
 

@@ -1,0 +1,8 @@
+outputs
+cache
+*.ipynb
+.venv
+__pycache__
+prototype/node_modules
+prototype/dist
+.env*

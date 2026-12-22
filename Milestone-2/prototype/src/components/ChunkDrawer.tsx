@@ -73,7 +73,7 @@ export function ChunkDrawer({ req, chunks, onClose }: { req: ChunkRequest | null
                   {[
                     ['Peringkat', `#${row.rank}`],
                     ['Fusi RRF', row.score.toFixed(4)],
-                    ['Dense', row.dense.toFixed(3)],
+                    ['Dense', row.dense === null ? '–' : row.dense.toFixed(3)],
                     ['BM25', row.bm25.toFixed(2)],
                   ].map(([k, v]) => (
                     <div key={k}>
