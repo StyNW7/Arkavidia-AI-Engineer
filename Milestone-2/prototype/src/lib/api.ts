@@ -52,7 +52,7 @@ export function recommend(body: RecommendRequest): Promise<RecommendResult> {
 
 export async function loadBundle(): Promise<DemoBundle> {
   const res = await fetch('/data/demo_bundle.json')
-  if (!res.ok) throw new Error('demo_bundle.json tidak ditemukan. Jalankan `npm run sync-data`.')
+  if (!res.ok) throw new Error('Muat ulang halaman untuk mencoba lagi.')
   return res.json()
 }
 
@@ -63,30 +63,19 @@ export async function loadChunks(): Promise<Chunk[]> {
 }
 
 /** Pesan kesalahan yang menyebut masalah dan jalan keluarnya. */
-export function explainError(err: unknown): { title: string; detail: string } {
+export function explainError(err: unknown): { title: string; detail: string; disconnected?: boolean } {
   if (err instanceof ApiError) {
     if (err.status === 422 && /periode pelatihan/i.test(err.message)) {
-      return {
-        title: 'Tanggal acara terlalu awal untuk model M1',
-        detail:
-          'Model XGBoost dilatih sampai 7 Maret 2026, sehingga batas H-40 harus sesudah tanggal itu. Tulis tanggal acara setelah 16 April 2026 (mis. "20 Februari 2027"), atau hapus tanggal agar sistem memakai asumsi tanggal acuan + 60 hari.',
-      }
+      return { title: 'Tanggal acara terlalu awal', detail: 'Gunakan tanggal setelah 16 April 2026, misalnya 20 Februari 2027.' }
     }
     if (err.status === 422) {
-      return { title: 'Masukan belum dapat diproses', detail: `${err.message}. Periksa deskripsi (minimal 5 karakter) dan kuota (1–100).` }
+      return { title: 'Deskripsi belum dapat diproses', detail: `${err.message.replace(/\.$/, '')}. Periksa deskripsi dan kuota, lalu coba lagi.` }
     }
-    if (err.status === 408) {
-      return { title: 'Backend terlalu lama menjawab', detail: 'Coba jalankan lagi. Eksekusi pertama memuat model embedding dan dapat memakan waktu.' }
-    }
+    if (err.status === 408) return { title: 'Proses terlalu lama', detail: 'Jalankan sekali lagi.' }
     if (err.status === 0 || err.status >= 500) {
-      return {
-        title: 'Backend tidak terhubung',
-        detail: import.meta.env.DEV
-          ? 'Jalankan API (`uvicorn api.index:app --port 8000` di Milestone-2), lalu klik "coba hubungkan". Skenario tersimpan tetap dapat dibuka.'
-          : 'Layanan mungkin sedang memuat model. Tunggu beberapa detik lalu klik "coba hubungkan". Skenario tersimpan tetap dapat dibuka.',
-      }
+      return { title: 'Koneksi terputus', detail: 'Tunggu beberapa detik, lalu sambungkan ulang.', disconnected: true }
     }
-    return { title: `Kesalahan ${err.status}`, detail: err.message }
+    return { title: 'Permintaan gagal', detail: err.message }
   }
   return { title: 'Terjadi kesalahan', detail: String((err as Error)?.message ?? err) }
 }

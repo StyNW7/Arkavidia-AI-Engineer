@@ -21,7 +21,7 @@ export default function App() {
   const [chunks, setChunks] = useState<Chunk[]>([])
   const [api, setApi] = useState<ApiState>({ kind: 'connecting' })
   const [shown, setShown] = useState<ShownResult | null>(null)
-  const [form, setForm] = useState<FormState>({ description: '', topK: '', policy: 'flag', useLlm: true })
+  const [form, setForm] = useState<FormState>({ description: '', topK: '', policy: 'flag' })
   const [running, setRunning] = useState(false)
   const [error, setError] = useState<{ title: string; detail: string } | null>(null)
   const [chunkReq, setChunkReq] = useState<ChunkRequest | null>(null)
@@ -61,7 +61,7 @@ export default function App() {
     loadBundle()
       .then((b) => {
         setBundle(b)
-        openScenario('S1', b, false)
+        openScenario('DEMO', b, false)
       })
       .catch((e) => setBundleError(String(e.message ?? e)))
     loadChunks().then(setChunks)
@@ -82,14 +82,14 @@ export default function App() {
           description,
           top_k: form.topK === '' ? undefined : Number(form.topK),
           location_policy: form.policy,
-          use_llm: api.kind === 'live' && api.health.llm_available ? form.useLlm : false,
+          use_llm: api.kind === 'live' && api.health.llm_available,
         })
         setShown({ result, origin: 'live' })
         window.scrollTo({ top: 0, behavior: 'smooth' })
       } catch (err) {
         const e = explainError(err)
         setError(e)
-        if (e.title === 'Backend tidak terhubung') setApi({ kind: 'offline', reason: e.detail })
+        if (e.disconnected) setApi({ kind: 'offline', reason: e.detail })
       } finally {
         setRunning(false)
       }
@@ -113,7 +113,7 @@ export default function App() {
 
       {bundleError ? (
         <div className="mx-auto mt-16 max-w-xl panel p-8">
-          <h1 className="text-xl font-extrabold">Data demo belum tersedia</h1>
+          <h1 className="text-xl font-extrabold">Data belum termuat</h1>
           <p className="mt-2 text-ink-2">{bundleError}</p>
         </div>
       ) : view === 'rekomendasi' ? (
@@ -128,7 +128,6 @@ export default function App() {
               bundle={bundle}
               activeScenario={shown?.origin === 'scenario' ? shown.scenarioId : undefined}
               onScenario={(id) => openScenario(id)}
-              onRetry={connect}
             />
           </aside>
           <main id="main" className="min-w-0">
@@ -158,7 +157,7 @@ export default function App() {
       )}
 
       <footer className="border-t border-line-1 px-6 py-5 text-center text-[0.78rem] text-ink-3">
-        Prototype Milestone 2 · AI-Powered Audience Fit · data peserta sintetis · skor dan urutan hanya dari model Milestone 1
+        Audience Fit · Studi kasus Telkom AI Connect · Arkavidia 11.0 · Data peserta sintetis
       </footer>
 
       <ChunkDrawer req={chunkReq} chunks={chunkMap} onClose={() => setChunkReq(null)} />

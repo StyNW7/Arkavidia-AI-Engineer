@@ -266,13 +266,13 @@ Gently rounded signage: panels 14px, controls (textarea, primary button, scenari
 ## Components
 
 ### Route Strip (signature)
-The run as a line map and the page's navigation. A panel holding six equal columns; each station is a 33px white circle with a 7px ring in its stage hue, sitting on one continuous 7px rail layer beneath the stations: the rail is split into twelve equal half-columns, and each segment between two stations takes the hue of its destination station (the outer halves stay empty). Below each station: stage name (800, 0.86rem), metric in tabular Ink 3, and an optional status note tag. The station of the section in view fills solid with its hue; hover scales to 1.1. A station needing attention carries a 15px health dot at its upper right (8px above, 10px beyond the ring): a note is a white dot with a 3.5px Cabin Navy border and a 2px white halo; a stop is a solid Klarifikasi Red dot with a 2.5px white halo. Shape and weight differ, not just hue, and the note tag and screen-reader text name the state. A provisional ranking dashes the segment into the ranking station (9px on, 6px off). On a new result the whole rail layer draws left to right in one 700ms clip sweep while stations settle from scale .72 to 1 (360ms, staggered 60ms, no fade); while loading, rings turn Line 2 and pulse. Below `sm` names shorten (Teks, Rujukan, Peta, Input, Ranking, Alasan).
+The run as a line map and the page's navigation. A panel holding six equal columns; each station is a 33px white circle with a 7px ring in its stage hue, sitting on one continuous 7px rail layer beneath the stations: the rail is split into twelve equal half-columns, and each segment between two stations takes the hue of its destination station (the outer halves stay empty). Below each station: stage name (800, 0.86rem) and one short metric in tabular Ink 3. The station of the section in view fills solid with its hue; hover scales to 1.1. A station that needs clarification carries a solid 15px Klarifikasi Red dot with a 2.5px white halo at its upper right, named in screen-reader text. A provisional ranking dashes the segment into the ranking station (9px on, 6px off). On a new result the whole rail layer draws left to right in one 700ms clip sweep while stations settle from scale .72 to 1 (360ms, staggered 60ms, no fade); while loading, rings turn Line 2 and pulse. Below `sm` names shorten (Teks, Rujukan, Peta, Input, Ranking, Alasan).
 
 ### Stage Section and Section Head (signature)
-Character: riding the line down the page. Each stage section is indented into a left gutter where a 30px white stage ring with a 7px border in the stage hue sits level with the headline, and a 6px rail in the same hue runs from the ring down to the next section's ring (the last section has no rail). Beside the ring: the headline and a small uppercase tag stating whether the stage changes model input (model blue on tint) or only explains (Ink 3 on rail). Optional aside floats right; optional intro paragraph at 72ch.
+Character: riding the line down the page. Each stage section is indented into a left gutter where a 30px white stage ring with a 7px border in the stage hue sits level with the headline, and a 6px rail in the same hue runs from the ring down to the next section's ring (the last section has no rail). Beside the ring: the headline only. Optional aside floats right; an intro line appears only when it changes how the reader uses the section (currently just the meaning of the score).
 
 ### Collapsible Facet Panel
-Retrieval facets are panels collapsed by default. The header row is a toggle (chevron rotating from -90deg, facet name in 800, the mapped value as a teal tag, "n/m lolos" count) with the supporting chunk chips visible in the header even when closed; opening reveals the query and the full retrieval rows.
+Retrieval facets are rows of one panel, collapsed by default. The header row is a toggle (chevron, facet name in 800, mapped value in Ink 3) with supporting chunk chips visible even when closed; opening reveals the used passages, and a text button reveals the unused ones.
 
 ### Buttons
 - **Primary** (Cari kandidat): full-width, 48px tall, navy, 10px radius, 800 weight, leading lucide icon. Hover Ink 2, active scales to .99, disabled Line 2 fill with Ink 3 text and not-allowed cursor; while running shows a spinning loader and "Menjalankan pipeline...".
@@ -301,10 +301,10 @@ Meter: 8px Rail track, rounded full, filled in the relevant stage hue (Model Blu
 Station symbols for value source: eksplisit is a filled navy stop; pemetaan_dokumen a teal interchange ring with a teal core; asumsi a dashed ochre ring; tidak_diketahui a dotted hollow Ink 4 ring. Always shown with its label in the legend.
 
 ### Top Bar
-Navy, 60px, sticky. Brand mark (navy tile with a three-station teal-ochre-blue line), product name in 800, case-study subtitle in Cabin Muted Text. Page nav links are semibold, muted until active; the active link turns white with a 3px white underline. Below `sm` the nav wraps to a second 40px row divided by a Cabin Raised hairline. The API pill at right is always neutral Cabin Raised: when live it gains a 1px Cabin Ring and an 8px Live Signal dot plus the index version in mono; when connecting it shows a spinner; when offline it is a button with WifiOff, a retry icon and #d5dceb text, hovering to #2d3f60.
+Navy, 60px, sticky. Brand mark (navy tile with a three-station teal-ochre-blue line), product name in 800, case-study subtitle in Cabin Muted Text. Page nav links are semibold, muted until active; the active link turns white with a 3px white underline. Below `sm` the nav wraps to a second 40px row divided by a Cabin Raised hairline. At right, a Live Signal dot with "Online"; a spinner while connecting; a "Sambungkan ulang" button when disconnected.
 
 ### Text Origin Icon
-Generated text is labelled by origin: lucide Sparkles only when the text came from the LLM (Claude), lucide FileText when it came from the template. Both sit at 14px before the origin label.
+Lucide Sparkles with the model name appears only when the text came from the LLM. Other text carries no label.
 
 ### Chunk Drawer
 A native `<dialog>` sliding in from the right (260ms), up to 560px wide and full height, over a 34% navy backdrop, holding the chunk text at reading measure.
@@ -318,7 +318,8 @@ A native `<dialog>` sliding in from the right (260ms), up to 560px wide and full
 - **Do** set IDs, ranks, scores and chunk IDs in Overpass Mono with tabular numerals, and everything else in Overpass.
 - **Do** keep panels flat (1px #dcdfd6 border, 14px radius, no shadow) on the #f3f4ef ground.
 - **Do** show where a value came from with the four provenance glyphs and their legend.
-- **Do** mark LLM-written text with Sparkles and template text with FileText, and never use Sparkles as decoration.
+- **Do** mark LLM-written text with Sparkles, and never use Sparkles as decoration.
+- **Do** say each thing once, in the organizer's language: no pipeline logs, guardrail reports, missing-key notices or repeated disclaimers in the interface.
 - **Do** run each stage section's 6px rail in its stage hue from its 30px ring to the next section.
 - **Do** turn off route-draw, station-in, pulse, shimmer and drawer slide under `prefers-reduced-motion`.
 

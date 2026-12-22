@@ -1,13 +1,13 @@
-import { Loader2, Play, RefreshCw, Wifi, WifiOff } from 'lucide-react'
+import { Loader2, RefreshCw, Search } from 'lucide-react'
 import type { ApiState, DemoBundle } from '../lib/types'
-import { EXAMPLES, POLICY_LABELS, STATUS_META } from '../lib/meta'
+import { EXAMPLES, POLICY_LABELS, STATUS_META, scenarioName } from '../lib/meta'
 import { cx } from '../lib/format'
 
 export type View = 'rekomendasi' | 'evaluasi' | 'korpus'
-const VIEWS: { id: View; label: string; short: string }[] = [
-  { id: 'rekomendasi', label: 'Rekomendasi', short: 'Rekomendasi' },
-  { id: 'evaluasi', label: 'Evaluasi', short: 'Evaluasi' },
-  { id: 'korpus', label: 'Korpus & kontrak', short: 'Korpus' },
+const VIEWS: { id: View; label: string }[] = [
+  { id: 'rekomendasi', label: 'Rekomendasi' },
+  { id: 'evaluasi', label: 'Evaluasi' },
+  { id: 'korpus', label: 'Korpus' },
 ]
 
 export function BrandMark() {
@@ -32,7 +32,7 @@ export function TopBar({ view, onView, api, onRetry }: { view: View; onView: (v:
           <BrandMark />
           <span className="block leading-tight">
             <span className="block text-[1.05rem] font-extrabold tracking-[-0.01em] whitespace-nowrap">Audience Fit</span>
-            <span className="hidden text-[0.72rem] text-[#b8c3d6] md:block">Studi kasus Telkom AI Connect · Arkavidia 11.0 · Milestone 2</span>
+            <span className="hidden text-[0.72rem] text-[#b8c3d6] md:block">Studi kasus Telkom AI Connect · Arkavidia 11.0</span>
           </span>
         </a>
         <nav className="order-last flex h-10 w-full min-w-0 items-stretch gap-0.5 overflow-x-auto border-t border-[#22324f] sm:order-none sm:ml-6 sm:h-full sm:w-auto sm:gap-1 sm:border-t-0" aria-label="Halaman">
@@ -47,8 +47,7 @@ export function TopBar({ view, onView, api, onRetry }: { view: View; onView: (v:
                 view === v.id ? 'text-white' : 'text-[#b8c3d6] hover:text-white',
               )}
             >
-              <span className="hidden lg:inline">{v.label}</span>
-              <span className="lg:hidden">{v.label === v.short ? v.label : v.short}</span>
+              {v.label}
               {view === v.id && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t bg-white" aria-hidden />}
             </a>
           ))}
@@ -60,33 +59,21 @@ export function TopBar({ view, onView, api, onRetry }: { view: View; onView: (v:
 }
 
 function ApiPill({ api, onRetry }: { api: ApiState; onRetry: () => void }) {
-  if (api.kind === 'connecting')
+  if (api.kind === 'offline')
     return (
-      <span className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#22324f] px-3 py-1.5 text-[0.78rem] font-semibold">
-        <Loader2 size={14} className="animate-spin" aria-hidden /> <span>Menghubungkan…</span>
-      </span>
-    )
-  if (api.kind === 'live')
-    return (
-      <span
-        className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-[#22324f] px-3 py-1.5 text-[0.78rem] font-semibold ring-1 ring-[#3b4d6e]"
-        title={`${api.health.model} · ${api.health.embed_model} · paket ${api.health.bundle_sha256}`}
+      <button
+        type="button"
+        onClick={onRetry}
+        className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#22324f] px-3 py-1.5 text-[0.78rem] font-semibold text-[#d5dceb] hover:bg-[#2d3f60]"
       >
-        <span className="h-2 w-2 rounded-full bg-[#4fd08f]" aria-hidden />
-        <Wifi size={14} aria-hidden /> <span>API langsung</span>
-        <span className="hidden font-mono text-[#b8c3d6] md:inline">{api.health.index_version}</span>
-      </span>
+        <RefreshCw size={13} aria-hidden /> Sambungkan ulang
+      </button>
     )
   return (
-    <button
-      type="button"
-      onClick={onRetry}
-      title={api.reason}
-      className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#22324f] px-3 py-1.5 text-[0.78rem] font-semibold text-[#d5dceb] hover:bg-[#2d3f60]"
-    >
-      <WifiOff size={14} aria-hidden /> <span>Demo offline</span>
-      <RefreshCw size={13} aria-hidden />
-    </button>
+    <span className="ml-auto inline-flex shrink-0 items-center gap-2 text-[0.8rem] font-semibold text-[#b8c3d6]" role="status">
+      {api.kind === 'live' ? <span className="h-2 w-2 rounded-full bg-[#4fd08f]" aria-hidden /> : <Loader2 size={14} className="animate-spin" aria-hidden />}
+      {api.kind === 'live' ? 'Online' : 'Menghubungkan…'}
+    </span>
   )
 }
 
@@ -94,7 +81,6 @@ export interface FormState {
   description: string
   topK: string
   policy: 'flag' | 'filter' | 'ignore'
-  useLlm: boolean
 }
 
 export function InputPanel({
@@ -106,7 +92,6 @@ export function InputPanel({
   bundle,
   activeScenario,
   onScenario,
-  onRetry,
 }: {
   form: FormState
   setForm: (f: FormState) => void
@@ -116,11 +101,9 @@ export function InputPanel({
   bundle: DemoBundle | null
   activeScenario?: string
   onScenario: (id: string) => void
-  onRetry: () => void
 }) {
   const live = api.kind === 'live'
-  const llmAvailable = live && api.health.llm_available
-  const provider = live ? (api.health.llm_provider ?? 'Claude') : 'LLM'
+  const scenarios = bundle && [...bundle.scenarios].sort((a, b) => Number(b.id === 'DEMO') - Number(a.id === 'DEMO'))
   const tooShort = form.description.trim().length < 5
   const k = form.topK === '' ? null : Number(form.topK)
   const badK = k !== null && (!Number.isInteger(k) || k < 1 || k > 100)
@@ -132,8 +115,8 @@ export function InputPanel({
           if (live && !tooShort && !badK && !running) onRun()
         }}
       >
-        <label htmlFor="desc" className="label-caps">
-          Deskripsi target event
+        <label htmlFor="desc" className="text-[1.05rem] font-extrabold">
+          Target event
         </label>
         <textarea
           id="desc"
@@ -142,16 +125,27 @@ export function InputPanel({
           onKeyDown={(e) => {
             if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) (e.currentTarget.form as HTMLFormElement).requestSubmit()
           }}
-          rows={4}
+          rows={5}
           maxLength={2000}
           placeholder="Contoh: Workshop AI coding di Bandung pada 20 Februari 2027 untuk developer, kuota 25 undangan."
           className="mt-2 h-[104px] w-full resize-y rounded-[10px] lg:h-auto border-[1.5px] border-line-2 bg-paper px-3.5 py-3 text-[0.98rem] leading-relaxed text-ink placeholder:text-ink-4 hover:border-ink-4 focus:border-ink focus:outline-none"
         />
-        <p className="mt-1.5 hidden text-[0.78rem] leading-snug text-ink-3 lg:block">Tulis format, topik, tanggal, lokasi, atau kuota bila ada. Ctrl + Enter untuk menjalankan.</p>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label="Isi dengan contoh">
+          {EXAMPLES.map((ex) => (
+            <button
+              key={ex.label}
+              type="button"
+              onClick={() => setForm({ ...form, description: ex.text })}
+              className="rounded-md border border-line-2 bg-paper px-2.5 py-1 text-[0.8rem] font-semibold text-ink-2 hover:border-ink-4 hover:text-ink"
+            >
+              {ex.label}
+            </button>
+          ))}
+        </div>
 
-        <div className="mt-3 grid grid-cols-[96px_minmax(0,1fr)] gap-3 lg:mt-4">
+        <div className="mt-3 grid grid-cols-[96px_minmax(0,1fr)] gap-3 lg:mt-5">
           <div>
-            <label htmlFor="topk" className="text-[0.8rem] font-bold text-ink-2">
+            <label htmlFor="topk" className="block text-[0.8rem] font-bold text-ink-2">
               Kuota
             </label>
             <input
@@ -171,7 +165,7 @@ export function InputPanel({
             />
           </div>
           <fieldset>
-            <legend className="text-[0.8rem] font-bold text-ink-2">Kebijakan lokasi</legend>
+            <legend className="text-[0.8rem] font-bold text-ink-2">Domisili</legend>
             <div className="mt-1 grid h-10 grid-cols-3 rounded-lg border-[1.5px] border-line-2 bg-paper p-[3px]">
               {(Object.keys(POLICY_LABELS) as FormState['policy'][]).map((p) => (
                 <label
@@ -191,67 +185,20 @@ export function InputPanel({
         </div>
         {badK && <p className="mt-1.5 text-[0.78rem] font-semibold text-stop">Kuota harus bilangan bulat 1–100.</p>}
 
-        <label className={cx('mt-4 items-center gap-2.5 text-[0.86rem]', llmAvailable ? 'flex' : 'hidden lg:flex', !llmAvailable && 'text-ink-4')}>
-          <input
-            type="checkbox"
-            checked={form.useLlm && llmAvailable}
-            disabled={!llmAvailable}
-            onChange={(e) => setForm({ ...form, useLlm: e.target.checked })}
-            className="h-4 w-4 accent-[#15233b]"
-          />
-          <span>
-            Susun penjelasan dengan {provider}
-            <span className="block text-[0.76rem] text-ink-3">
-              {llmAvailable ? 'Hanya teks penjelasan; skor tetap dari model M1.' : `Tidak aktif: ${(live && api.health.llm_key_name) || 'API key'} belum diatur di server. Penjelasan memakai template.`}
-            </span>
-          </span>
-        </label>
-
         <button
           type="submit"
           disabled={!live || tooShort || badK || running}
           className="mt-4 flex h-12 w-full items-center lg:mt-5 justify-center gap-2 rounded-[10px] bg-ink text-[1rem] font-extrabold text-white transition-[background-color,transform] hover:bg-ink-2 active:scale-[.99] disabled:cursor-not-allowed disabled:bg-line-2 disabled:text-ink-3"
         >
-          {running ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Play size={17} aria-hidden />}
-          {running ? 'Menjalankan pipeline…' : 'Cari kandidat'}
+          {running ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Search size={17} aria-hidden />}
+          {running ? 'Mencari kandidat…' : 'Cari kandidat'}
         </button>
-        {!live && (
-          <p className="mt-2 rounded-lg bg-rail px-3 py-2 text-[0.8rem] leading-snug text-ink-2">
-            {api.kind === 'connecting' ? (
-              'Menghubungkan ke API. Panggilan pertama setelah lama tidak dipakai perlu memuat model (± 10–30 detik).'
-            ) : (
-              <>
-                API tidak terhubung, jadi deskripsi baru belum dapat dijalankan. Pilih skenario tersimpan di bawah, atau{' '}
-                <button type="button" onClick={onRetry} className="font-bold underline underline-offset-2">
-                  coba hubungkan
-                </button>
-                .
-              </>
-            )}
-          </p>
-        )}
-        {live && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {EXAMPLES.map((ex, i) => (
-              <button
-                key={ex}
-                type="button"
-                onClick={() => setForm({ ...form, description: ex })}
-                className="rounded-md border border-line-1 bg-paper px-2 py-1 text-[0.76rem] font-semibold text-ink-3 hover:border-line-2 hover:text-ink"
-                title={ex}
-              >
-                Contoh {i + 1}
-              </button>
-            ))}
-          </div>
-        )}
       </form>
 
       <div>
-        <p className="label-caps">Skenario evaluasi tersimpan</p>
-        <p className="mt-1 hidden text-[0.78rem] leading-snug text-ink-3 lg:block">Hasil eksekusi notebook, dapat dibuka tanpa backend.</p>
+        <h2 className="text-[0.95rem] font-extrabold">Skenario</h2>
         <ul className="-mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 pb-1 lg:mx-0 lg:mt-2.5 lg:block lg:space-y-1.5 lg:overflow-visible lg:px-0 lg:pb-0">
-          {bundle?.scenarios.map((s) => {
+          {scenarios?.map((s) => {
             const on = activeScenario === s.id
             const st = STATUS_META[s.result.status]
             return (
@@ -261,28 +208,21 @@ export function InputPanel({
                   onClick={() => onScenario(s.id)}
                   aria-pressed={on}
                   className={cx(
-                    'flex w-full items-center gap-2 rounded-[10px] border bg-paper px-3 py-2 text-left transition-colors lg:grid lg:grid-cols-[46px_minmax(0,1fr)_12px] lg:py-2.5',
+                    'flex w-full items-center gap-2.5 rounded-[10px] border bg-paper px-3 py-2.5 text-left transition-colors',
                     on ? 'border-ink shadow-[inset_0_0_0_1px_var(--color-ink)]' : 'border-line-1 hover:border-line-2',
                   )}
                 >
-                  <span className="font-mono text-[0.78rem] font-semibold text-ink-3">{s.id}</span>
-                  <span className="hidden truncate text-[0.86rem] font-semibold lg:block" title={s.name}>
-                    {s.id === 'DEMO' ? 'Demo: workshop AI coding' : s.name}
-                  </span>
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: st.color }} title={st.label} aria-label={st.label} />
+                  <span className="max-w-[220px] flex-1 truncate text-[0.86rem] font-semibold lg:max-w-none lg:whitespace-normal lg:leading-snug">{scenarioName(s)}</span>
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: st.color }} title={st.label} role="img" aria-label={st.label} />
                 </button>
               </li>
             )
           }) ??
             Array.from({ length: 6 }).map((_, i) => (
-              <li key={i} className="skeleton h-[42px] w-16 shrink-0 lg:w-auto" />
+              <li key={i} className="skeleton h-[42px] w-32 shrink-0 lg:w-auto" />
             ))}
         </ul>
       </div>
-
-      <p className="hidden border-t border-line-1 pt-4 text-[0.76rem] lg:block leading-relaxed text-ink-3">
-        Data peserta bersifat <strong>sintetis</strong> (ID G0001…). Keputusan akhir untuk mengundang tetap pada tim penyelenggara.
-      </p>
     </div>
   )
 }

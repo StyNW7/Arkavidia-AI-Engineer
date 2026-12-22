@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import type { Chunk, DemoBundle } from '../lib/types'
 import { ChunkChip } from '../components/primitives'
-import { STATUS_META } from '../lib/meta'
-import { cx, shortDoc } from '../lib/format'
+import { FIELD_LABELS, INPUT_FIELDS } from '../lib/meta'
+import { shortDoc } from '../lib/format'
 
 export function CorpusView({ bundle, chunks }: { bundle: DemoBundle; chunks: Chunk[] }) {
   const [q, setQ] = useState('')
@@ -40,72 +40,58 @@ export function CorpusView({ bundle, chunks }: { bundle: DemoBundle; chunks: Chu
   return (
     <div className="mx-auto max-w-[1280px] space-y-12 pb-20">
       <header className="pt-2">
-        <h1 className="text-[1.6rem] font-extrabold tracking-[-0.015em]">Korpus, taksonomi, dan kontrak</h1>
-        <p className="mt-1.5 max-w-[78ch] text-[0.98rem] leading-relaxed text-ink-3">
-          Sumber retrieval: 10 PDF Telkom AI Connect, diekstrak per halaman, dipecah per bagian (≤ 900 karakter, overlap satu kalimat), lalu diindeks dengan{' '}
-          <span className="font-mono text-[0.9em]">{bundle.meta.embed_model}</span> (FAISS) dan BM25. Bagian logistik dan kontak tidak diindeks.
+        <h1 className="text-[1.6rem] font-extrabold tracking-[-0.015em]">Korpus</h1>
+        <p className="mt-1.5 max-w-[72ch] text-[0.98rem] leading-relaxed text-ink-3">
+          {bundle.documents.length} dokumen Telkom AI Connect dalam {chunks.length} potongan teks, dicari dengan embedding E5 dan BM25.
         </p>
       </header>
 
       <section>
-        <h2 className="text-[1.2rem] font-extrabold">Inventaris dokumen</h2>
+        <h2 className="text-[1.2rem] font-extrabold">Dokumen</h2>
         <div className="panel mt-4 overflow-x-auto">
-          <table className="w-full min-w-[900px] text-[0.88rem]">
+          <table className="w-full min-w-[720px] text-[0.88rem]">
             <thead>
-              <tr className="text-left text-[0.72rem] font-bold tracking-wide text-ink-3 uppercase">
+              <tr className="text-left text-[0.8rem] text-ink-3 [&>th]:font-semibold">
                 <th className="py-2.5 pl-5">ID</th>
                 <th className="py-2.5">Dokumen</th>
-                <th className="py-2.5">Peran dalam prototype</th>
+                <th className="py-2.5">Isi</th>
                 <th className="py-2.5 text-right">Halaman</th>
-                <th className="py-2.5 text-right">Chunk</th>
-                <th className="py-2.5 pr-5 pl-4">Status</th>
+                <th className="py-2.5 pr-5 text-right">Potongan</th>
               </tr>
             </thead>
             <tbody>
               {bundle.documents.map((d) => {
-                const indexed = d.status === 'diindeks'
                 return (
                   <tr key={d.doc_id} className="border-t border-line-1 align-top">
-                    <td className="py-3 pl-5 font-mono font-semibold">{d.doc_id}</td>
+                    <td className="py-3 pr-4 pl-5 font-mono font-semibold">{d.doc_id}</td>
                     <td className="py-3 pr-4">
                       <span className="font-bold">{d.title}</span>
                       <span className="block text-[0.8rem] text-ink-3">{d.group}</span>
                     </td>
                     <td className="max-w-[360px] py-3 pr-4 leading-snug text-ink-2">{d.role}</td>
                     <td className="py-3 text-right font-mono tnum">
-                      {d.text_pages}/{d.pages}
+                      {d.pages}
                     </td>
-                    <td className="py-3 text-right font-mono tnum">{perDoc.get(d.doc_id) ?? 0}</td>
-                    <td className="py-3 pr-5 pl-4">
-                      <span
-                        className={cx('rounded px-1.5 py-0.5 text-[0.76rem] font-bold', indexed ? 'bg-ok-tint text-ok' : 'bg-rail text-ink-3')}
-                      >
-                        {indexed ? 'diindeks' : 'tanpa lapisan teks'}
-                      </span>
-                    </td>
+                    <td className="py-3 pr-5 text-right font-mono tnum">{perDoc.get(d.doc_id) ?? 0}</td>
                   </tr>
                 )
               })}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 max-w-[90ch] text-[0.84rem] leading-relaxed text-ink-3">
-          Versi slide company profile berupa gambar dan memuat angka skala program yang berbeda dari versi teks. Versi teks yang dipakai, dan angka skala
-          program tidak disebut dalam penjelasan.
-        </p>
       </section>
 
       <section>
         <div className="flex flex-wrap items-end gap-3">
           <div>
-            <h2 className="text-[1.2rem] font-extrabold">Penjelajah chunk</h2>
+            <h2 className="text-[1.2rem] font-extrabold">Cari isi dokumen</h2>
             <p className="mt-1 text-[0.92rem] text-ink-3">
-              {filtered.length} dari {chunks.length} chunk · klik ID untuk membaca teks lengkap.
+              {filtered.length} potongan teks
             </p>
           </div>
           <div className="ml-auto flex flex-wrap gap-2">
-            <label className="relative">
-              <span className="sr-only">Cari teks chunk</span>
+            <label className="relative w-full sm:w-auto">
+              <span className="sr-only">Cari isi dokumen</span>
               <Search size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-ink-4" aria-hidden />
               <input
                 value={q}
@@ -114,7 +100,7 @@ export function CorpusView({ bundle, chunks }: { bundle: DemoBundle; chunks: Chu
                   setLimit(12)
                 }}
                 placeholder="Cari: workshop, Business Owner, lokasi…"
-                className="h-10 w-[300px] rounded-lg border-[1.5px] border-line-2 bg-paper pr-3 pl-9 text-[0.9rem] focus:border-ink focus:outline-none"
+                className="h-10 w-full sm:w-[300px] rounded-lg border-[1.5px] border-line-2 bg-paper pr-3 pl-9 text-[0.9rem] focus:border-ink focus:outline-none"
               />
             </label>
             <select
@@ -158,14 +144,14 @@ export function CorpusView({ bundle, chunks }: { bundle: DemoBundle; chunks: Chu
               </button>
             </li>
           )}
-          {!filtered.length && <li className="px-5 py-8 text-center text-[0.9rem] text-ink-3">Tidak ada chunk yang memuat “{q}”. Coba kata lain atau pilih “Semua dokumen”.</li>}
+          {!filtered.length && <li className="px-5 py-8 text-center text-[0.9rem] text-ink-3">“{q}” tidak ditemukan. Coba kata lain atau pilih “Semua dokumen”.</li>}
         </ul>
       </section>
 
       <section>
-        <h2 className="text-[1.2rem] font-extrabold">Event Topic Taxonomy</h2>
-        <p className="mt-1 max-w-[78ch] text-[0.92rem] text-ink-3">
-          {tax.children.length} child topic dalam {parents.length} parent, diverifikasi terhadap teks PDF. Kode acara historis menunjukkan primary topic-nya.
+        <h2 className="text-[1.2rem] font-extrabold">Taksonomi topik</h2>
+        <p className="mt-1 text-[0.92rem] text-ink-3">
+          {tax.children.length} topik dalam {parents.length} kelompok. Label abu-abu adalah event terdahulu pada topik itu.
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {parents.map(([code, p]) => (
@@ -193,44 +179,29 @@ export function CorpusView({ bundle, chunks }: { bundle: DemoBundle; chunks: Chu
       </section>
 
       <section>
-        <h2 className="text-[1.2rem] font-extrabold">Kontrak input dan status (Panduan 4.1)</h2>
+        <h2 className="text-[1.2rem] font-extrabold">Karakteristik yang dikenali</h2>
         <div className="panel mt-4 overflow-x-auto">
-          <table className="w-full min-w-[980px] text-[0.86rem]">
+          <table className="w-full min-w-[720px] text-[0.88rem]">
             <thead>
-              <tr className="text-left text-[0.72rem] font-bold tracking-wide text-ink-3 uppercase">
+              <tr className="text-left text-[0.8rem] text-ink-3 [&>th]:font-semibold">
                 <th className="py-2.5 pl-5">Karakteristik</th>
-                <th className="py-2.5">Tipe & nilai</th>
-                <th className="py-2.5">Dipakai model</th>
-                <th className="py-2.5 pr-5">Bila tidak tersedia</th>
+                <th className="py-2.5">Nilai</th>
+                <th className="py-2.5 pr-5">Bila tidak disebut</th>
               </tr>
             </thead>
             <tbody>
-              {bundle.contract.map((c) => (
-                <tr key={c.field} className="border-t border-line-1 align-top">
-                  <td className="py-3 pl-5 font-mono font-semibold">{c.field}</td>
-                  <td className="max-w-[260px] py-3 pr-4 leading-snug">
-                    <span className="font-semibold">{c.type}</span>
-                    <span className="block text-ink-3">{c.values}</span>
+              {INPUT_FIELDS.map((f) => (
+                <tr key={f.key} className="border-t border-line-1 align-top">
+                  <td className="py-3 pr-4 pl-5 font-semibold whitespace-nowrap">
+                    {FIELD_LABELS[f.key]}
+                    {f.model && <span className="ml-2 rounded bg-st-model-tint px-1.5 py-px text-[0.72rem] font-bold text-st-model-ink">Input model</span>}
                   </td>
-                  <td className={cx('max-w-[280px] py-3 pr-4 leading-snug', c.model_use.startsWith('YA') ? 'font-semibold text-st-model-ink' : 'text-ink-2')}>
-                    {c.model_use}
-                  </td>
-                  <td className="max-w-[360px] py-3 pr-5 leading-snug text-ink-2">{c.missing}</td>
+                  <td className="py-3 pr-4 text-ink-2">{f.values}</td>
+                  <td className="py-3 pr-5 text-ink-2">{f.fallback}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          {bundle.statuses.map((s) => (
-            <div key={s.status} className="panel p-4">
-              <span className="inline-block rounded px-2 py-0.5 text-[0.78rem] font-bold" style={{ color: STATUS_META[s.status].color, background: STATUS_META[s.status].tint }}>
-                {STATUS_META[s.status].label}
-              </span>
-              <p className="mt-2 text-[0.88rem] leading-relaxed text-ink-2">{s.meaning}</p>
-              <p className="mt-1.5 text-[0.84rem] leading-relaxed text-ink-3">{s.system_response}</p>
-            </div>
-          ))}
         </div>
       </section>
     </div>

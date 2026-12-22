@@ -13,7 +13,7 @@ Skor dan urutan selalu berasal dari `rank_audience` Milestone 1 (XGBoost, atau a
 | **API lokal** | Python 3.12 | Deskripsi baru apa pun, jawab klarifikasi format, kuota, kebijakan lokasi |
 | **Demo (offline)** | tidak ada | 7 eksekusi tersimpan dari notebook (S1–S6 + DEMO) dari `public/data/demo_bundle.json` |
 
-Mode dipilih otomatis: aplikasi memanggil `GET /api/health`. Bila API tidak menjawab, penanda kanan atas menjadi **Demo offline** dan skenario tersimpan tetap dapat ditelusuri.
+Mode dipilih otomatis: aplikasi memanggil `GET /api/health`. Bila API tidak menjawab, tombol **Sambungkan ulang** muncul di kanan atas dan skenario tersimpan tetap dapat ditelusuri.
 
 ## Deploy gratis ke Vercel
 
@@ -40,7 +40,7 @@ Periksa `https://<domain>/api/health`: `llm_available` harus `true`. Panggilan p
 
 `../api/index.py` menjalankan `../service/audiencefit` (hasil notebook) tanpa perubahan. Hanya dua komponen di `../hosted/` yang diganti:
 
-- **Embedding.** Model E5 (± 1,1 GB) tidak dimuat. Kueri baku per facet memakai vektor E5 yang dihitung di muka (`query_vectors.npz`); teks bebas di luar itu memakai BM25 dan ditandai pada hasil. Bila index atau aturan pemetaan berubah: `python -m hosted.build_query_vectors`.
+- **Embedding.** Model E5 (± 1,1 GB) tidak dimuat. Kueri baku per facet memakai vektor E5 yang dihitung di muka (`query_vectors.npz`); teks bebas di luar itu memakai BM25 (dicatat di `target.notes` pada respons API). Bila index atau aturan pemetaan berubah: `python -m hosted.build_query_vectors`.
 - **LLM.** Groq hanya menulis alasan kandidat; ringkasan target, asumsi, dan keterbatasan tetap deterministik. Guardrail notebook memulihkan urutan model dan menolak klaim profesi, angka, atau rujukan di luar bukti. Lapisan hosted juga menolak kalimat yang menyiratkan kehadiran, membaca kontribusi faktor sebagai nilai, atau menyebut riwayat sebagai sebab skor.
 
 ## Menjalankan lokal
@@ -71,9 +71,12 @@ Variabel lingkungan (opsional): `API_PROXY_TARGET` (target proksi dev/preview, b
 
 ## Struktur halaman
 
-- **Rekomendasi** — panel masukan dan skenario di kiri; jalur berstasiun di atas hasil (klik stasiun untuk melompat). Bagian: Deskripsi & status · Rujukan korpus per facet (uji dukungan, chunk yang ditolak) · Karakteristik hasil pemetaan (asal setiap nilai, fitur M1 vs konteks) · Input model M1 · Ranking + detail kandidat (faktor TreeSHAP, riwayat registrasi) · Penjelasan, keterbatasan, guardrail.
-- **Evaluasi** — matriks skenario uji, ablation retrieval, putar ulang 6 acara uji M1 dari deskripsi bahasa sehari-hari.
-- **Korpus & kontrak** — inventaris 10 PDF, penjelajah 127 chunk, Event Topic Taxonomy, kontrak input dan status.
+- **Rekomendasi** — panel masukan dan skenario di kiri; jalur berstasiun di atas hasil (klik stasiun untuk melompat). Bagian: Ringkasan · Rujukan dokumen · Karakteristik event (asal setiap nilai) · Input model · Peringkat kandidat + detail (faktor TreeSHAP, riwayat registrasi) · Alasan rekomendasi.
+
+Halaman hanya menampilkan yang dibutuhkan penyelenggara. Temuan guardrail, `generation.error`, dan versi index tetap ada di respons `/api/recommend` dan log notebook. Skenario tersimpan dan alasan non-LLM ditulis ulang dari data ranking oleh `src/lib/text.ts`; label Groq hanya muncul bila teks memang disusun Groq.
+
+- **Evaluasi** — skenario uji, kualitas retrieval, uji pada 6 event terdahulu.
+- **Korpus** — 10 PDF, pencarian 127 chunk, taksonomi topik, karakteristik yang dikenali.
 
 Glyph asal nilai: ● eksplisit · ◉ pemetaan dokumen · ◌ (putus-putus jingga) asumsi · ◌ (titik abu) tidak diketahui.
 
@@ -85,8 +88,9 @@ src/
   lib/api.ts                 /api/health, /api/recommend, pesan kesalahan
   lib/audiencefit-types.ts   tipe dari notebook (disalin otomatis)
   lib/types.ts, meta.ts      tipe bundle, label & warna per tahap
+  lib/text.ts                bahasa antarmuka untuk catatan pipeline
   components/RouteStrip.tsx  jalur pipeline berstasiun
   components/*Section.tsx    bagian-bagian hasil
   components/ChunkDrawer.tsx lembar baca teks chunk
-  views/                     Rekomendasi, Evaluasi, Korpus & kontrak
+  views/                     Rekomendasi, Evaluasi, Korpus
 ```

@@ -1,66 +1,32 @@
 import { useEffect, useState } from 'react'
 import type { RecommendResult } from '../lib/types'
-import { STAGES, type StageId } from '../lib/meta'
+import { STAGES, STATUS_META, type StageId } from '../lib/meta'
+import { formatName, scoringOf } from '../lib/text'
 import { cx } from '../lib/format'
 
-type Health = 'ok' | 'warn' | 'stop' | 'idle'
+type Health = 'ok' | 'stop' | 'idle'
 interface Station {
   id: StageId
   metric: string
   health: Health
-  note?: string
 }
 
 function stationsFor(r: RecommendResult): Station[] {
-  const fields = Object.values(r.target.fields)
-  const nAssume = fields.filter((f) => f.source === 'asumsi').length
-  const nUnknown = fields.filter((f) => f.source === 'tidak_diketahui' && f.model_feature).length
-  const rows = Object.values(r.retrieval).flatMap((b) => b.rows)
-  const supported = new Set(rows.filter((x) => x.supported).map((x) => x.chunk_id))
-  const all = new Set(rows.map((x) => x.chunk_id))
-  const sc = r.scoring as unknown as { primary_method: string; n_candidates: number; provisional: boolean }
-  const words = r.input.trim().split(/\s+/).length
+  const supported = new Set(Object.values(r.retrieval).flatMap((b) => b.rows.filter((x) => x.supported).map((x) => x.chunk_id)))
+  const filled = Object.values(r.target.fields).filter((f) => f.source !== 'tidak_diketahui').length
+  const sc = scoringOf(r)
+  const format = r.model_input.event_format
   return [
-    { id: 'desc', metric: `${words} kata`, health: 'ok' },
-    {
-      id: 'retr',
-      metric: `${supported.size}/${all.size} chunk lolos`,
-      health: r.target.unknown_terms.length ? 'warn' : supported.size ? 'ok' : 'stop',
-      note: r.target.unknown_terms.length ? `${r.target.unknown_terms.length} istilah tanpa rujukan` : undefined,
-    },
-    {
-      id: 'map',
-      metric: nAssume ? `${nAssume} asumsi` : 'tanpa asumsi',
-      health: nUnknown ? 'stop' : nAssume ? 'warn' : 'ok',
-      note: nUnknown ? `${nUnknown} nilai model kosong` : undefined,
-    },
-    {
-      id: 'model',
-      metric: r.model_input.event_format ? `format ${r.model_input.event_format}` : 'format belum ada',
-      health: r.model_input.event_format ? 'ok' : 'stop',
-    },
-    {
-      id: 'rank',
-      metric: `${sc.primary_method} · ${sc.n_candidates} kandidat`,
-      health: sc.provisional ? 'stop' : 'ok',
-      note: sc.provisional ? 'urutan sementara' : undefined,
-    },
-    {
-      id: 'expl',
-      metric: `${r.generation.mode === 'llm' ? (r.generation.provider === 'groq' ? 'Groq' : 'Claude') : 'template'} · ${r.guardrail.length} temuan`,
-      health: r.guardrail.length ? 'warn' : 'ok',
-    },
+    { id: 'desc', metric: STATUS_META[r.status].label, health: 'ok' },
+    { id: 'retr', metric: `${supported.size} rujukan`, health: 'ok' },
+    { id: 'map', metric: `${filled} karakteristik`, health: 'ok' },
+    { id: 'model', metric: format ? formatName(format).split(' / ')[0] : 'Pilih format', health: format ? 'ok' : 'stop' },
+    { id: 'rank', metric: `${sc.n_shown} dari ${sc.n_candidates}`, health: sc.provisional ? 'stop' : 'ok' },
+    { id: 'expl', metric: `${r.explanation.candidates.length} alasan`, health: 'ok' },
   ]
 }
 
 const SHORT: Record<StageId, string> = { desc: 'Teks', retr: 'Rujukan', map: 'Peta', model: 'Input', rank: 'Ranking', expl: 'Alasan' }
-
-const HEALTH_DOT: Record<Health, string | null> = {
-  ok: null,
-  idle: null,
-  warn: 'var(--color-st-map)',
-  stop: 'var(--color-stop)',
-}
 
 /** Jalur pipeline: satu stasiun per tahap. Klik stasiun untuk melompat ke bagiannya. */
 export function RouteStrip({ result, runKey, loading }: { result: RecommendResult | null; runKey: string; loading?: boolean }) {
@@ -117,33 +83,14 @@ export function RouteStrip({ result, runKey, loading }: { result: RecommendResul
                     animationDelay: `${i * 60}ms`,
                   }}
                 >
-                  {HEALTH_DOT[st.health] && !loading && (
-                    <span
-                      className="absolute -top-2 -right-2.5 h-[15px] w-[15px] rounded-full"
-                      style={
-                        st.health === 'stop'
-                          ? { background: 'var(--color-stop)', boxShadow: '0 0 0 2.5px #fff' }
-                          : { background: '#fff', border: '3.5px solid var(--color-ink)', boxShadow: '0 0 0 2px #fff' }
-                      }
-                      aria-hidden
-                    />
+                  {st.health === 'stop' && !loading && (
+                    <span className="absolute -top-2 -right-2.5 h-[15px] w-[15px] rounded-full bg-stop shadow-[0_0_0_2.5px_#fff]" aria-hidden />
                   )}
                 </span>
                 <span className="mt-2 text-[0.72rem] leading-tight font-extrabold sm:hidden">{SHORT[st.id]}</span>
                 <span className="mt-2 hidden text-[0.86rem] leading-tight font-extrabold sm:block">{s.name}</span>
                 <span className="mt-0.5 hidden text-[0.78rem] leading-tight text-ink-3 sm:block tnum">{st.metric}</span>
-                {st.note && !loading && (
-                  <span
-                    className="mt-1 hidden rounded px-1.5 py-px text-[0.7rem] font-bold sm:block"
-                    style={{
-                      color: st.health === 'stop' ? 'var(--color-stop)' : 'var(--color-warn)',
-                      background: st.health === 'stop' ? 'var(--color-stop-tint)' : 'var(--color-warn-tint)',
-                    }}
-                  >
-                    {st.note}
-                  </span>
-                )}
-                <span className="sr-only">{st.health === 'stop' ? ' (perlu perhatian)' : st.health === 'warn' ? ' (ada catatan)' : ''}</span>
+                {st.health === 'stop' && <span className="sr-only"> (perlu klarifikasi)</span>}
               </a>
             </li>
           )

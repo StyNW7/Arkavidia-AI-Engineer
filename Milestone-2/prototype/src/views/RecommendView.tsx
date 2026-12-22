@@ -30,14 +30,9 @@ export function RecommendView({
     setPicked({ run: runKey, pid })
     if (scroll) document.getElementById('sec-rank')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-  const origin =
-    shown?.origin === 'live'
-      ? `Hasil langsung dari API · ${new Date(r!.created_utc.replace(/(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})/, '$1-$2-$3T$4:$5:$6Z')).toLocaleString('id-ID')}`
-      : `Hasil tersimpan notebook · skenario ${shown?.scenarioId}`
-
   return (
     <div className="min-w-0">
-      <div className="z-30 -mx-4 lg:sticky lg:top-[60px] bg-ground/95 px-4 pt-4 pb-3 backdrop-blur-[2px] sm:-mx-6 sm:px-6">
+      <div className="z-30 -mx-4 lg:sticky lg:top-[60px] bg-ground px-4 pt-4 pb-3 sm:-mx-6 sm:px-6">
         <RouteStrip result={r} runKey={runKey} loading={running} />
       </div>
 
@@ -55,7 +50,7 @@ export function RecommendView({
       )}
 
       {running ? (
-        <div className="mt-4 space-y-4" aria-busy="true" aria-label="Menjalankan pipeline">
+        <div className="mt-4 space-y-4" aria-busy="true" aria-label="Mencari kandidat">
           <div className="panel space-y-3 p-6">
             <div className="skeleton h-5 w-3/4" />
             <div className="skeleton h-10 w-full" />
@@ -65,11 +60,10 @@ export function RecommendView({
               <div key={i} className="skeleton h-7 w-full" />
             ))}
           </div>
-          <p className="text-center text-[0.86rem] text-ink-3">Retrieval → pemetaan → scoring M1 → penjelasan…</p>
         </div>
       ) : r ? (
         <div key={runKey} className="mt-4 space-y-10 pb-16">
-          <DescriptionSection r={r} origin={origin} canRefine={canRefine} onRefine={onRefine} onSelect={select} />
+          <DescriptionSection r={r} canRefine={canRefine} onRefine={onRefine} onSelect={select} />
           <RetrievalSection r={r} />
           <MappingSection r={r} />
           <ModelInputSection r={r} />
@@ -77,7 +71,7 @@ export function RecommendView({
           <ExplanationSection r={r} onSelect={select} />
         </div>
       ) : (
-        <div className="mt-4 panel p-8 text-ink-3">Memuat skenario…</div>
+        <div className="mt-4 panel p-8 text-ink-3">Memuat…</div>
       )}
     </div>
   )

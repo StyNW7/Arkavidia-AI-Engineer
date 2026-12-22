@@ -95,13 +95,6 @@ export function SectionHead({
       <span className="absolute top-0 left-0 block h-[30px] w-[30px] rounded-full border-[7px] bg-white" style={{ borderColor: s.color }} aria-hidden />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h2 className="text-[1.25rem] leading-tight font-extrabold tracking-[-0.015em] sm:text-[1.45rem]">{title}</h2>
-        <span
-          className="rounded px-1.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider"
-          style={{ color: s.changesModel ? 'var(--color-st-model-ink)' : 'var(--color-ink-3)', background: s.changesModel ? 'var(--color-st-model-tint)' : 'var(--color-rail)' }}
-          title={s.changesModel ? 'Tahap ini menentukan nilai yang masuk ke model M1.' : 'Tahap ini tidak pernah mengubah skor atau urutan.'}
-        >
-          {s.changesModel ? 'Mengubah input model' : 'Hanya penjelasan'}
-        </span>
         {aside && <div className="ml-auto">{aside}</div>}
       </div>
       {children && <p className="mt-1.5 max-w-[72ch] text-[0.94rem] leading-relaxed text-ink-3">{children}</p>}
