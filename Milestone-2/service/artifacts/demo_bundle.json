@@ -1,14 +1,14 @@
 {
   "meta": {
-    "version": "M2-1.0",
-    "created_utc": "20261220_023321",
-    "index_version": "idx-b0a0743374cb",
+    "version": "M2-1.1",
+    "created_utc": "20261223_135634",
+    "index_version": "idx-81af1821d366",
     "embed_model": "intfloat/multilingual-e5-base",
     "model": "M1 XGBoost + Frekuensi",
-    "bundle_sha256": "fd4a2deef50bcdf3",
+    "bundle_sha256": "491c10a95110e757",
     "reference_date": "2026-12-20",
     "synthetic_data": true,
-    "generation_mode": "template"
+    "generation_mode": "llm"
   },
   "contract": [
     {
@@ -125,8 +125,8 @@
       "role": "Versi slide (gambar) dari company profile.",
       "pages": 5,
       "text_pages": 0,
-      "chars": 15,
-      "status": "tidak diindeks (tanpa lapisan teks)",
+      "chars": 2876,
+      "status": "diindeks (transkripsi VLM, ditinjau manual)",
       "title": "Company Profile (versi slide)"
     },
     {
@@ -665,8 +665,8 @@
       "name": "Workshop untuk audience teknis di Bandung",
       "check": "Rujukan memetakan format & topik; hasil model dapat ditelusuri; penjelasan tidak menyimpulkan profesi.",
       "result": {
-        "run_id": "run-20261220-023423-3c10a6",
-        "created_utc": "2026-12-20T02:34:23+00:00",
+        "run_id": "run-20261223-135800-ee9416",
+        "created_utc": "2026-12-23T13:58:00+00:00",
         "scenario": "S1",
         "input": "Kami ingin mengadakan workshop di Bandung pada 20 Februari 2027 untuk audience teknis yang tertarik dengan praktik AI.",
         "status": "ready_with_assumptions",
@@ -800,7 +800,7 @@
               {
                 "chunk_id": "D02-024",
                 "dense": 0.88994,
-                "bm25": 13.571985,
+                "bm25": 13.957972,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -817,7 +817,7 @@
               {
                 "chunk_id": "D02-028",
                 "dense": 0.866539,
-                "bm25": 10.705553,
+                "bm25": 11.03296,
                 "rrf": 0.031746,
                 "routed": true,
                 "score": 0.047619,
@@ -834,7 +834,7 @@
               {
                 "chunk_id": "D02-023",
                 "dense": 0.85816,
-                "bm25": 11.037912,
+                "bm25": 11.431977,
                 "rrf": 0.031514,
                 "routed": true,
                 "score": 0.04727,
@@ -851,7 +851,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.873775,
-                "bm25": 8.896349,
+                "bm25": 9.216046,
                 "rrf": 0.031281,
                 "routed": true,
                 "score": 0.046921,
@@ -868,7 +868,7 @@
               {
                 "chunk_id": "D02-025",
                 "dense": 0.863625,
-                "bm25": 6.434116,
+                "bm25": 6.631304,
                 "rrf": 0.029911,
                 "routed": true,
                 "score": 0.044866,
@@ -885,7 +885,7 @@
               {
                 "chunk_id": "D01-018",
                 "dense": 0.845811,
-                "bm25": 7.707852,
+                "bm25": 7.954507,
                 "rrf": 0.02879,
                 "routed": true,
                 "score": 0.043186,
@@ -908,7 +908,7 @@
               {
                 "chunk_id": "D08-097",
                 "dense": 0.863354,
-                "bm25": 7.708987,
+                "bm25": 7.705009,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -924,8 +924,8 @@
               },
               {
                 "chunk_id": "D08-099",
-                "dense": 0.842851,
-                "bm25": 5.470832,
+                "dense": 0.84285,
+                "bm25": 5.590961,
                 "rrf": 0.032002,
                 "routed": true,
                 "score": 0.048003,
@@ -942,7 +942,7 @@
               {
                 "chunk_id": "D06-078",
                 "dense": 0.830407,
-                "bm25": 4.334825,
+                "bm25": 4.323875,
                 "rrf": 0.030777,
                 "routed": true,
                 "score": 0.046165,
@@ -959,7 +959,7 @@
               {
                 "chunk_id": "D07-086",
                 "dense": 0.823718,
-                "bm25": 4.767513,
+                "bm25": 4.728708,
                 "rrf": 0.030159,
                 "routed": true,
                 "score": 0.045238,
@@ -975,11 +975,11 @@
               },
               {
                 "chunk_id": "D08-096",
-                "dense": 0.835568,
-                "bm25": 2.930436,
-                "rrf": 0.02967,
+                "dense": 0.835567,
+                "bm25": 2.968222,
+                "rrf": 0.029469,
                 "routed": true,
-                "score": 0.044505,
+                "score": 0.044204,
                 "rank": 5,
                 "supported": false,
                 "support_reason": "tidak menjelaskan format workshop (nama: ['ai connect'], penjelas: -)",
@@ -993,10 +993,10 @@
               {
                 "chunk_id": "D06-079",
                 "dense": 0.824566,
-                "bm25": 3.050065,
-                "rrf": 0.028986,
+                "bm25": 3.024308,
+                "rrf": 0.028778,
                 "routed": true,
-                "score": 0.043478,
+                "score": 0.043168,
                 "rank": 6,
                 "supported": true,
                 "support_reason": "menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, hands-on, interaktif)",
@@ -1016,7 +1016,7 @@
               {
                 "chunk_id": "D04-034",
                 "dense": 0.857682,
-                "bm25": 36.59913,
+                "bm25": 37.105728,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -1033,7 +1033,7 @@
               {
                 "chunk_id": "D07-087",
                 "dense": 0.842233,
-                "bm25": 12.428206,
+                "bm25": 12.643275,
                 "rrf": 0.032002,
                 "routed": true,
                 "score": 0.048003,
@@ -1050,7 +1050,7 @@
               {
                 "chunk_id": "D04-048",
                 "dense": 0.840988,
-                "bm25": 11.419963,
+                "bm25": 11.620742,
                 "rrf": 0.03125,
                 "routed": true,
                 "score": 0.046875,
@@ -1067,7 +1067,7 @@
               {
                 "chunk_id": "D04-044",
                 "dense": 0.840193,
-                "bm25": 7.961127,
+                "bm25": 8.084711,
                 "rrf": 0.03031,
                 "routed": true,
                 "score": 0.045465,
@@ -1084,7 +1084,7 @@
               {
                 "chunk_id": "D04-035",
                 "dense": 0.836574,
-                "bm25": 5.242771,
+                "bm25": 5.352895,
                 "rrf": 0.028039,
                 "routed": true,
                 "score": 0.042059,
@@ -1101,7 +1101,7 @@
               {
                 "chunk_id": "D07-094",
                 "dense": 0.83236,
-                "bm25": 7.431491,
+                "bm25": 7.566455,
                 "rrf": 0.027206,
                 "routed": true,
                 "score": 0.040809,
@@ -1124,7 +1124,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.847831,
-                "bm25": 6.183465,
+                "bm25": 6.412115,
                 "rrf": 0.030886,
                 "routed": true,
                 "score": 0.046329,
@@ -1141,7 +1141,7 @@
               {
                 "chunk_id": "D05-061",
                 "dense": 0.829185,
-                "bm25": 11.391062,
+                "bm25": 11.380758,
                 "rrf": 0.030679,
                 "routed": true,
                 "score": 0.046019,
@@ -1158,7 +1158,7 @@
               {
                 "chunk_id": "D05-073",
                 "dense": 0.82934,
-                "bm25": 8.967875,
+                "bm25": 9.274285,
                 "rrf": 0.030366,
                 "routed": true,
                 "score": 0.045549,
@@ -1175,7 +1175,7 @@
               {
                 "chunk_id": "D05-068",
                 "dense": 0.834417,
-                "bm25": 5.184482,
+                "bm25": 5.44845,
                 "rrf": 0.029469,
                 "routed": true,
                 "score": 0.044204,
@@ -1190,30 +1190,13 @@
                 "snippet": "Mengapa Program Types Guideline juga relevan? Format program memberi konteks tambahan terhadap kebutuhan audience. Digital Talks, AI Connect / Workshop, AI Clinic for Business, dan Panel Discussion / Talkshow memiliki karakter kegiatan dan pola engagement yang berbeda. Kemiripan "
               },
               {
-                "chunk_id": "D05-053",
-                "dense": 0.821337,
-                "bm25": 8.071746,
-                "rrf": 0.028958,
-                "routed": true,
-                "score": 0.043438,
-                "rank": 5,
-                "supported": false,
-                "support_reason": "tidak membahas aturan lokasi",
-                "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
-                "citation": "[D05-053] FAQ Knowledge Base_Telkom AI Connect Program · FAQ Knowledge Base · hlm. 1",
-                "doc_title": "FAQ Knowledge Base",
-                "section": "FAQ Knowledge Base",
-                "pages": "hlm. 1",
-                "snippet": "FAQ Knowledge Base Tujuan dokumen FAQ ini menjelaskan istilah, prinsip, dan batasan yang perlu dipahami ketika mengembangkan solusi Audience Fit & Invitation Ranking. FAQ berfungsi sebagai knowledge layer yang melengkapi data historis peserta/event; FAQ bukan pengganti dataset tr"
-              },
-              {
                 "chunk_id": "D02-030",
-                "dense": 0.845448,
-                "bm25": 3.496566,
-                "rrf": 0.02895,
+                "dense": 0.845447,
+                "bm25": 3.717864,
+                "rrf": 0.028787,
                 "routed": true,
-                "score": 0.043424,
-                "rank": 6,
+                "score": 0.043181,
+                "rank": 5,
                 "supported": false,
                 "support_reason": "tidak membahas aturan lokasi",
                 "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
@@ -1222,6 +1205,23 @@
                 "section": "5. Penggunaan dalam AI Audience Fit & Invitation Ranking",
                 "pages": "hlm. 3–4",
                 "snippet": "5. Penggunaan dalam AI Audience Fit & Invitation Ranking Guideline ini dapat digunakan sebagai knowledge context untuk menginterpretasikan target audience dan mendukung penjelasan hasil model. Sistem dapat menghubungkan target event dengan kategori audience, karakteristik kebutuh"
+              },
+              {
+                "chunk_id": "D05-053",
+                "dense": 0.821337,
+                "bm25": 8.359885,
+                "rrf": 0.028783,
+                "routed": true,
+                "score": 0.043174,
+                "rank": 6,
+                "supported": false,
+                "support_reason": "tidak membahas aturan lokasi",
+                "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
+                "citation": "[D05-053] FAQ Knowledge Base_Telkom AI Connect Program · FAQ Knowledge Base · hlm. 1",
+                "doc_title": "FAQ Knowledge Base",
+                "section": "FAQ Knowledge Base",
+                "pages": "hlm. 1",
+                "snippet": "FAQ Knowledge Base Tujuan dokumen FAQ ini menjelaskan istilah, prinsip, dan batasan yang perlu dipahami ketika mengembangkan solusi Audience Fit & Invitation Ranking. FAQ berfungsi sebagai knowledge layer yang melengkapi data historis peserta/event; FAQ bukan pengganti dataset tr"
               }
             ]
           }
@@ -3851,102 +3851,102 @@
             {
               "candidate_id": "G0025",
               "rank": 1,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 6 event, registrasi terakhir 160 hari sebelum batas; 2 berformat Workshop (Q1E04, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, termasuk 2 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 160 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0200",
               "rank": 2,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 145 hari sebelum batas; belum ada riwayat format Workshop. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 145 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0010",
               "rank": 3,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 352 hari sebelum batas; belum ada riwayat format Workshop.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 352 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0008",
               "rank": 4,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 14 event, registrasi terakhir 143 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 143 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0004",
               "rank": 5,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 13 event, registrasi terakhir 121 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 121 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0007",
               "rank": 6,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.22). Riwayat tercatat: 13 event, registrasi terakhir 126 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0003",
               "rank": 7,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 128 hari sebelum batas; 3 berformat Workshop (Q1E04, Q3E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 3 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 128 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0005",
               "rank": 8,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 135 hari sebelum batas; 2 berformat Workshop (Q1E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 135 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0002",
               "rank": 9,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 147 hari sebelum batas; 3 berformat Workshop (Q1E01, Q1E04, Q3E01).",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 3 event berformat sama, dengan registrasi terakhir 147 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0031",
               "rank": 10,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 10 event, registrasi terakhir 124 hari sebelum batas; 2 berformat Workshop (Q1E01, Q1E04).",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 2 event berformat sama, dengan registrasi terakhir 124 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             }
           ],
           "references_used": [
@@ -4008,7 +4008,7 @@
             {
               "candidate_id": "G0025",
               "rank": 1,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 6 event, registrasi terakhir 160 hari sebelum batas; 2 berformat Workshop (Q1E04, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, termasuk 2 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 160 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4017,7 +4017,7 @@
             {
               "candidate_id": "G0200",
               "rank": 2,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 145 hari sebelum batas; belum ada riwayat format Workshop. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 145 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4026,7 +4026,7 @@
             {
               "candidate_id": "G0010",
               "rank": 3,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 352 hari sebelum batas; belum ada riwayat format Workshop.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 352 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4035,7 +4035,7 @@
             {
               "candidate_id": "G0008",
               "rank": 4,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 14 event, registrasi terakhir 143 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 143 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4044,7 +4044,7 @@
             {
               "candidate_id": "G0004",
               "rank": 5,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 13 event, registrasi terakhir 121 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 121 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4053,7 +4053,7 @@
             {
               "candidate_id": "G0007",
               "rank": 6,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.22). Riwayat tercatat: 13 event, registrasi terakhir 126 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4062,7 +4062,7 @@
             {
               "candidate_id": "G0003",
               "rank": 7,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 128 hari sebelum batas; 3 berformat Workshop (Q1E04, Q3E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 3 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 128 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4071,7 +4071,7 @@
             {
               "candidate_id": "G0005",
               "rank": 8,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 135 hari sebelum batas; 2 berformat Workshop (Q1E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 135 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4080,7 +4080,7 @@
             {
               "candidate_id": "G0002",
               "rank": 9,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 147 hari sebelum batas; 3 berformat Workshop (Q1E01, Q1E04, Q3E01).",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 3 event berformat sama, dengan registrasi terakhir 147 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4089,7 +4089,7 @@
             {
               "candidate_id": "G0031",
               "rank": 10,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 10 event, registrasi terakhir 124 hari sebelum batas; 2 berformat Workshop (Q1E01, Q1E04).",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 2 event berformat sama, dengan registrasi terakhir 124 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -4148,16 +4148,21 @@
         },
         "guardrail": [],
         "generation": {
-          "mode": "template",
-          "model": null,
-          "usage": null,
-          "error": "ANTHROPIC_API_KEY tidak tersedia; memakai template deterministik."
+          "mode": "llm",
+          "model": "openai/gpt-oss-120b",
+          "provider": "groq",
+          "usage": {
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 2341,
+            "output_tokens": 940
+          },
+          "error": null
         },
         "provenance": {
-          "index_version": "idx-b0a0743374cb",
+          "index_version": "idx-81af1821d366",
           "embed_model": "intfloat/multilingual-e5-base",
           "model": "M1 XGBoost (+ Frekuensi operasional)",
-          "bundle_sha256": "fd4a2deef50bcdf3",
+          "bundle_sha256": "491c10a95110e757",
           "m1_protocol": "6e2bcb09c23041be",
           "reference_date": "2026-12-20"
         }
@@ -4168,8 +4173,8 @@
       "name": "Kegiatan untuk pelaku usaha yang ingin memanfaatkan AI",
       "check": "Retrieval relevan dengan tujuan bisnis; pemetaan hanya atribut yang didukung; bukti riwayat terbatas.",
       "result": {
-        "run_id": "run-20261220-023424-214f99",
-        "created_utc": "2026-12-20T02:34:24+00:00",
+        "run_id": "run-20261223-135821-455b39",
+        "created_utc": "2026-12-23T13:58:21+00:00",
         "scenario": "S2",
         "input": "Kegiatan untuk pelaku usaha yang ingin memanfaatkan AI.",
         "status": "ready_with_assumptions",
@@ -4304,7 +4309,7 @@
               {
                 "chunk_id": "D02-024",
                 "dense": 0.876638,
-                "bm25": 13.571985,
+                "bm25": 13.957972,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -4321,7 +4326,7 @@
               {
                 "chunk_id": "D02-029",
                 "dense": 0.864205,
-                "bm25": 8.981063,
+                "bm25": 9.254381,
                 "rrf": 0.032002,
                 "routed": true,
                 "score": 0.048003,
@@ -4338,7 +4343,7 @@
               {
                 "chunk_id": "D02-023",
                 "dense": 0.846137,
-                "bm25": 11.037912,
+                "bm25": 11.431977,
                 "rrf": 0.031054,
                 "routed": true,
                 "score": 0.046582,
@@ -4355,7 +4360,7 @@
               {
                 "chunk_id": "D02-028",
                 "dense": 0.854563,
-                "bm25": 8.869615,
+                "bm25": 9.148731,
                 "rrf": 0.03101,
                 "routed": true,
                 "score": 0.046514,
@@ -4372,7 +4377,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.857402,
-                "bm25": 5.856248,
+                "bm25": 6.116782,
                 "rrf": 0.030366,
                 "routed": true,
                 "score": 0.045549,
@@ -4389,7 +4394,7 @@
               {
                 "chunk_id": "D02-025",
                 "dense": 0.855577,
-                "bm25": 4.756902,
+                "bm25": 4.91003,
                 "rrf": 0.02971,
                 "routed": true,
                 "score": 0.044564,
@@ -4412,7 +4417,7 @@
               {
                 "chunk_id": "D07-088",
                 "dense": 0.884161,
-                "bm25": 8.582224,
+                "bm25": 8.67224,
                 "rrf": 0.032002,
                 "routed": true,
                 "score": 0.048003,
@@ -4429,7 +4434,7 @@
               {
                 "chunk_id": "D08-099",
                 "dense": 0.878281,
-                "bm25": 10.136232,
+                "bm25": 10.289875,
                 "rrf": 0.031778,
                 "routed": true,
                 "score": 0.047667,
@@ -4446,7 +4451,7 @@
               {
                 "chunk_id": "D08-098",
                 "dense": 0.902831,
-                "bm25": 6.473824,
+                "bm25": 6.512188,
                 "rrf": 0.031545,
                 "routed": true,
                 "score": 0.047317,
@@ -4463,7 +4468,7 @@
               {
                 "chunk_id": "D08-097",
                 "dense": 0.878581,
-                "bm25": 8.11685,
+                "bm25": 8.205652,
                 "rrf": 0.031498,
                 "routed": true,
                 "score": 0.047247,
@@ -4480,7 +4485,7 @@
               {
                 "chunk_id": "D06-078",
                 "dense": 0.874554,
-                "bm25": 8.032943,
+                "bm25": 8.129885,
                 "rrf": 0.030777,
                 "routed": true,
                 "score": 0.046165,
@@ -4497,7 +4502,7 @@
               {
                 "chunk_id": "D07-087",
                 "dense": 0.86181,
-                "bm25": 7.030687,
+                "bm25": 7.108882,
                 "rrf": 0.029877,
                 "routed": true,
                 "score": 0.044816,
@@ -4520,7 +4525,7 @@
               {
                 "chunk_id": "D04-049",
                 "dense": 0.845744,
-                "bm25": 20.470096,
+                "bm25": 20.843714,
                 "rrf": 0.032522,
                 "routed": true,
                 "score": 0.048784,
@@ -4537,7 +4542,7 @@
               {
                 "chunk_id": "D04-035",
                 "dense": 0.84161,
-                "bm25": 27.894234,
+                "bm25": 28.114563,
                 "rrf": 0.032266,
                 "routed": true,
                 "score": 0.0484,
@@ -4554,7 +4559,7 @@
               {
                 "chunk_id": "D04-037",
                 "dense": 0.844032,
-                "bm25": 13.120617,
+                "bm25": 13.385723,
                 "rrf": 0.031754,
                 "routed": true,
                 "score": 0.047631,
@@ -4571,7 +4576,7 @@
               {
                 "chunk_id": "D04-048",
                 "dense": 0.834469,
-                "bm25": 13.599198,
+                "bm25": 13.828715,
                 "rrf": 0.030579,
                 "routed": true,
                 "score": 0.045868,
@@ -4588,7 +4593,7 @@
               {
                 "chunk_id": "D04-047",
                 "dense": 0.837944,
-                "bm25": 10.441675,
+                "bm25": 10.616246,
                 "rrf": 0.03055,
                 "routed": true,
                 "score": 0.045826,
@@ -4605,10 +4610,10 @@
               {
                 "chunk_id": "D07-088",
                 "dense": 0.836133,
-                "bm25": 9.411242,
-                "rrf": 0.029236,
+                "bm25": 9.574703,
+                "rrf": 0.029437,
                 "routed": true,
-                "score": 0.043854,
+                "score": 0.044156,
                 "rank": 6,
                 "supported": false,
                 "support_reason": "tidak membahas topik 5.4 AI for Growth & Decision Support",
@@ -6943,102 +6948,102 @@
             {
               "candidate_id": "G0200",
               "rank": 1,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 2 event, registrasi terakhir 143 hari sebelum batas; 1 berformat AI Clinic / Business Consultation (Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, termasuk 1 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 143 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0010",
               "rank": 2,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 350 hari sebelum batas; belum ada riwayat format AI Clinic / Business Consultation.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 350 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0025",
               "rank": 3,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.27). Riwayat tercatat: 6 event, registrasi terakhir 158 hari sebelum batas; belum ada riwayat format AI Clinic / Business Consultation.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, dengan registrasi terakhir 158 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0006",
               "rank": 4,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 14 event, registrasi terakhir 126 hari sebelum batas; 3 berformat AI Clinic / Business Consultation (Q1E02, Q3E06, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E06, Q3E05; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 3 event berformat sama, 2 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0004",
               "rank": 5,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 13 event, registrasi terakhir 119 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 119 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0007",
               "rank": 6,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 13 event, registrasi terakhir 124 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E06). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E06; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 124 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0003",
               "rank": 7,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 126 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q3E05, Q3E06). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05, Q3E06; parent topic sama: Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama, 2 event bertopik sama dan 1 event bertopik serumpun, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0002",
               "rank": 8,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 145 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 145 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0069",
               "rank": 9,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 10 event, registrasi terakhir 146 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 146 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0009",
               "rank": 10,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 9 event, registrasi terakhir 130 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05; parent topic sama: Q1E02.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 9 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 1 event bertopik serumpun, dengan registrasi terakhir 130 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
               ],
-              "source": "template"
+              "source": "llm"
             }
           ],
           "references_used": [
@@ -7095,7 +7100,7 @@
             {
               "candidate_id": "G0200",
               "rank": 1,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 2 event, registrasi terakhir 143 hari sebelum batas; 1 berformat AI Clinic / Business Consultation (Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, termasuk 1 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 143 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7104,7 +7109,7 @@
             {
               "candidate_id": "G0010",
               "rank": 2,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 350 hari sebelum batas; belum ada riwayat format AI Clinic / Business Consultation.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 350 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7113,7 +7118,7 @@
             {
               "candidate_id": "G0025",
               "rank": 3,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.27). Riwayat tercatat: 6 event, registrasi terakhir 158 hari sebelum batas; belum ada riwayat format AI Clinic / Business Consultation.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, dengan registrasi terakhir 158 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7122,7 +7127,7 @@
             {
               "candidate_id": "G0006",
               "rank": 4,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 14 event, registrasi terakhir 126 hari sebelum batas; 3 berformat AI Clinic / Business Consultation (Q1E02, Q3E06, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E06, Q3E05; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 3 event berformat sama, 2 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7131,7 +7136,7 @@
             {
               "candidate_id": "G0004",
               "rank": 5,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 13 event, registrasi terakhir 119 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 119 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7140,7 +7145,7 @@
             {
               "candidate_id": "G0007",
               "rank": 6,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 13 event, registrasi terakhir 124 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E06). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E06; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 124 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7149,7 +7154,7 @@
             {
               "candidate_id": "G0003",
               "rank": 7,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 126 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q3E05, Q3E06). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05, Q3E06; parent topic sama: Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama, 2 event bertopik sama dan 1 event bertopik serumpun, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7158,7 +7163,7 @@
             {
               "candidate_id": "G0002",
               "rank": 8,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 145 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 145 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7167,7 +7172,7 @@
             {
               "candidate_id": "G0069",
               "rank": 9,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 10 event, registrasi terakhir 146 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05; parent topic sama: Q1E02, Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 146 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7176,7 +7181,7 @@
             {
               "candidate_id": "G0009",
               "rank": 10,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 9 event, registrasi terakhir 130 hari sebelum batas; 2 berformat AI Clinic / Business Consultation (Q1E02, Q3E05). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E05; parent topic sama: Q1E02.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 9 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 1 event bertopik serumpun, dengan registrasi terakhir 130 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-098",
                 "D04-049"
@@ -7228,16 +7233,21 @@
         },
         "guardrail": [],
         "generation": {
-          "mode": "template",
-          "model": null,
-          "usage": null,
-          "error": "ANTHROPIC_API_KEY tidak tersedia; memakai template deterministik."
+          "mode": "llm",
+          "model": "openai/gpt-oss-120b",
+          "provider": "groq",
+          "usage": {
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 2461,
+            "output_tokens": 1026
+          },
+          "error": null
         },
         "provenance": {
-          "index_version": "idx-b0a0743374cb",
+          "index_version": "idx-81af1821d366",
           "embed_model": "intfloat/multilingual-e5-base",
           "model": "M1 XGBoost (+ Frekuensi operasional)",
-          "bundle_sha256": "fd4a2deef50bcdf3",
+          "bundle_sha256": "491c10a95110e757",
           "m1_protocol": "6e2bcb09c23041be",
           "reference_date": "2026-12-20"
         }
@@ -7248,8 +7258,8 @@
       "name": "Deskripsi kegiatan masih luas",
       "check": "Sistem menyatakan asumsi/meminta rincian; rujukan menjelaskan pilihan yang perlu diperjelas.",
       "result": {
-        "run_id": "run-20261220-023425-af40bc",
-        "created_utc": "2026-12-20T02:34:25+00:00",
+        "run_id": "run-20261223-135843-fbc072",
+        "created_utc": "2026-12-23T13:58:43+00:00",
         "scenario": "S3",
         "input": "Kami mau bikin acara AI bulan depan, tolong carikan peserta yang cocok.",
         "status": "needs_clarification",
@@ -7374,7 +7384,7 @@
               {
                 "chunk_id": "D08-098",
                 "dense": 0.893282,
-                "bm25": 16.301609,
+                "bm25": 16.486869,
                 "rrf": 0.032018,
                 "routed": true,
                 "score": 0.048028,
@@ -7391,7 +7401,7 @@
               {
                 "chunk_id": "D08-099",
                 "dense": 0.882378,
-                "bm25": 21.092822,
+                "bm25": 21.50175,
                 "rrf": 0.032018,
                 "routed": true,
                 "score": 0.048028,
@@ -7408,7 +7418,7 @@
               {
                 "chunk_id": "D08-097",
                 "dense": 0.882524,
-                "bm25": 12.917144,
+                "bm25": 13.121233,
                 "rrf": 0.030835,
                 "routed": true,
                 "score": 0.046252,
@@ -7425,10 +7435,10 @@
               {
                 "chunk_id": "D08-096",
                 "dense": 0.849133,
-                "bm25": 8.39859,
-                "rrf": 0.021866,
+                "bm25": 8.502278,
+                "rrf": 0.021395,
                 "routed": true,
-                "score": 0.032799,
+                "score": 0.032093,
                 "rank": 4,
                 "supported": false,
                 "support_reason": "tidak memuat daftar pilihan format",
@@ -7442,7 +7452,7 @@
               {
                 "chunk_id": "D07-086",
                 "dense": 0.882458,
-                "bm25": 16.670832,
+                "bm25": 16.93201,
                 "rrf": 0.031746,
                 "routed": false,
                 "score": 0.031746,
@@ -7459,7 +7469,7 @@
               {
                 "chunk_id": "D07-087",
                 "dense": 0.870977,
-                "bm25": 17.219518,
+                "bm25": 17.476664,
                 "rrf": 0.031054,
                 "routed": false,
                 "score": 0.031054,
@@ -7482,7 +7492,7 @@
               {
                 "chunk_id": "D04-032",
                 "dense": 0.895854,
-                "bm25": 20.701983,
+                "bm25": 21.316062,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -7497,30 +7507,13 @@
                 "snippet": "1. Tujuan dan Prinsip Taxonomy Event / Topic Taxonomy digunakan untuk memberikan struktur pengetahuan yang konsisten mengenai topik Artificial Intelligence (AI) yang dapat digunakan Telkom AI Connect. Taxonomy ini tidak dibatasi oleh event yang telah diselenggarakan, sehingga dap"
               },
               {
-                "chunk_id": "D04-033",
-                "dense": 0.881936,
-                "bm25": 11.092096,
-                "rrf": 0.030798,
-                "routed": true,
-                "score": 0.046198,
-                "rank": 2,
-                "supported": true,
-                "support_reason": "memuat 7 kode topik taksonomi",
-                "query": "struktur taxonomy topik AI: parent topic dan child topic",
-                "citation": "[D04-033] Event Topic Taxonomy_Telkom AI Connect Program · 2. Taxonomy Topik AI · hlm. 1–4",
-                "doc_title": "Event Topic Taxonomy",
-                "section": "2. Taxonomy Topik AI",
-                "pages": "hlm. 1–4",
-                "snippet": "2. Taxonomy Topik AI Parent Topic Child Topic Ruang Lingkup 1. AI Fundamentals & Literacy 1.1 AI Concepts & Capabilities Konsep dasar AI, cara kerja AI/ML, kemampuan dan keterbatasan AI. 1.2 Everyday AI & AI Literacy Pemanfaatan AI untuk kebutuhan umum, pemahaman praktis, dan pen"
-              },
-              {
                 "chunk_id": "D04-038",
                 "dense": 0.873993,
-                "bm25": 12.624393,
+                "bm25": 13.075829,
                 "rrf": 0.030769,
                 "routed": true,
                 "score": 0.046154,
-                "rank": 3,
+                "rank": 2,
                 "supported": false,
                 "support_reason": "tidak memuat daftar topik",
                 "query": "struktur taxonomy topik AI: parent topic dan child topic",
@@ -7531,9 +7524,26 @@
                 "snippet": "3. Prinsip Hubungan Antar-Topik Taxonomy digunakan sebagai pengetahuan domain untuk membantu menentukan tingkat kedekatan topik, bukan sebagai satu-satunya dasar rekomendasi audience. Hubungan Interpretasi untuk Audience Fit Same Child Hubungan terdekat. Audience dari event pada "
               },
               {
+                "chunk_id": "D04-033",
+                "dense": 0.881936,
+                "bm25": 11.505483,
+                "rrf": 0.030579,
+                "routed": true,
+                "score": 0.045868,
+                "rank": 3,
+                "supported": true,
+                "support_reason": "memuat 7 kode topik taksonomi",
+                "query": "struktur taxonomy topik AI: parent topic dan child topic",
+                "citation": "[D04-033] Event Topic Taxonomy_Telkom AI Connect Program · 2. Taxonomy Topik AI · hlm. 1–4",
+                "doc_title": "Event Topic Taxonomy",
+                "section": "2. Taxonomy Topik AI",
+                "pages": "hlm. 1–4",
+                "snippet": "2. Taxonomy Topik AI Parent Topic Child Topic Ruang Lingkup 1. AI Fundamentals & Literacy 1.1 AI Concepts & Capabilities Konsep dasar AI, cara kerja AI/ML, kemampuan dan keterbatasan AI. 1.2 Everyday AI & AI Literacy Pemanfaatan AI untuk kebutuhan umum, pemahaman praktis, dan pen"
+              },
+              {
                 "chunk_id": "D04-051",
                 "dense": 0.866212,
-                "bm25": 13.949663,
+                "bm25": 14.431834,
                 "rrf": 0.030366,
                 "routed": true,
                 "score": 0.045549,
@@ -7550,7 +7560,7 @@
               {
                 "chunk_id": "D04-039",
                 "dense": 0.872189,
-                "bm25": 11.983244,
+                "bm25": 12.431995,
                 "rrf": 0.030303,
                 "routed": true,
                 "score": 0.045455,
@@ -7567,7 +7577,7 @@
               {
                 "chunk_id": "D04-052",
                 "dense": 0.866841,
-                "bm25": 10.903134,
+                "bm25": 11.303251,
                 "rrf": 0.029199,
                 "routed": true,
                 "score": 0.043798,
@@ -10128,72 +10138,72 @@
             {
               "candidate_id": "G0006",
               "rank": 1,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 96 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 96 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0008",
               "rank": 2,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 111 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 111 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0004",
               "rank": 3,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 89 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, dengan 1 registrasi dalam 90 hari terakhir.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0007",
               "rank": 4,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 94 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, dengan registrasi terakhir 94 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0003",
               "rank": 5,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 96 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 96 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0005",
               "rank": 6,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 103 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 103 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0002",
               "rank": 7,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 115 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 115 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0001",
               "rank": 8,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 90 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan 1 registrasi dalam 90 hari terakhir.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0031",
               "rank": 9,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 92 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 92 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0067",
               "rank": 10,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 93 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 93 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             }
           ],
           "references_used": [
@@ -10245,61 +10255,61 @@
             {
               "candidate_id": "G0006",
               "rank": 1,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 96 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 96 hari sebelum batas H-40",
               "reference_ids": []
             },
             {
               "candidate_id": "G0008",
               "rank": 2,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 111 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 111 hari sebelum batas H-40",
               "reference_ids": []
             },
             {
               "candidate_id": "G0004",
               "rank": 3,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 89 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, dengan 1 registrasi dalam 90 hari terakhir",
               "reference_ids": []
             },
             {
               "candidate_id": "G0007",
               "rank": 4,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 94 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, dengan registrasi terakhir 94 hari sebelum batas H-40",
               "reference_ids": []
             },
             {
               "candidate_id": "G0003",
               "rank": 5,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 96 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 96 hari sebelum batas H-40",
               "reference_ids": []
             },
             {
               "candidate_id": "G0005",
               "rank": 6,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 103 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 103 hari sebelum batas H-40",
               "reference_ids": []
             },
             {
               "candidate_id": "G0002",
               "rank": 7,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 115 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 115 hari sebelum batas H-40",
               "reference_ids": []
             },
             {
               "candidate_id": "G0001",
               "rank": 8,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 90 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan 1 registrasi dalam 90 hari terakhir",
               "reference_ids": []
             },
             {
               "candidate_id": "G0031",
               "rank": 9,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 92 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 92 hari sebelum batas H-40",
               "reference_ids": []
             },
             {
               "candidate_id": "G0067",
               "rank": 10,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 93 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 93 hari sebelum batas H-40",
               "reference_ids": []
             }
           ],
@@ -10342,16 +10352,21 @@
         },
         "guardrail": [],
         "generation": {
-          "mode": "template",
-          "model": null,
-          "usage": null,
-          "error": "ANTHROPIC_API_KEY tidak tersedia; memakai template deterministik."
+          "mode": "llm",
+          "model": "openai/gpt-oss-120b",
+          "provider": "groq",
+          "usage": {
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 2165,
+            "output_tokens": 734
+          },
+          "error": null
         },
         "provenance": {
-          "index_version": "idx-b0a0743374cb",
+          "index_version": "idx-81af1821d366",
           "embed_model": "intfloat/multilingual-e5-base",
           "model": "M1 XGBoost (+ Frekuensi operasional)",
-          "bundle_sha256": "fd4a2deef50bcdf3",
+          "bundle_sha256": "491c10a95110e757",
           "m1_protocol": "6e2bcb09c23041be",
           "reference_date": "2026-12-20"
         }
@@ -10362,8 +10377,8 @@
       "name": "Permintaan dengan bukti yang tidak tersedia",
       "check": "Sistem menyatakan bagian yang tidak didukung dan tidak mencantumkan rujukan yang tidak relevan.",
       "result": {
-        "run_id": "run-20261220-023426-d93e76",
-        "created_utc": "2026-12-20T02:34:26+00:00",
+        "run_id": "run-20261223-135849-a18616",
+        "created_utc": "2026-12-23T13:58:49+00:00",
         "scenario": "S4",
         "input": "Event tentang blockchain dan NFT untuk kolektor seni di Surabaya; hanya undang yang berprofesi kurator senior dan pernah hadir offline.",
         "status": "needs_clarification",
@@ -10521,7 +10536,7 @@
               {
                 "chunk_id": "D08-098",
                 "dense": 0.893282,
-                "bm25": 16.301609,
+                "bm25": 16.486869,
                 "rrf": 0.032018,
                 "routed": true,
                 "score": 0.048028,
@@ -10538,7 +10553,7 @@
               {
                 "chunk_id": "D08-099",
                 "dense": 0.882378,
-                "bm25": 21.092822,
+                "bm25": 21.50175,
                 "rrf": 0.032018,
                 "routed": true,
                 "score": 0.048028,
@@ -10555,7 +10570,7 @@
               {
                 "chunk_id": "D08-097",
                 "dense": 0.882524,
-                "bm25": 12.917144,
+                "bm25": 13.121233,
                 "rrf": 0.030835,
                 "routed": true,
                 "score": 0.046252,
@@ -10572,10 +10587,10 @@
               {
                 "chunk_id": "D08-096",
                 "dense": 0.849133,
-                "bm25": 8.39859,
-                "rrf": 0.021866,
+                "bm25": 8.502278,
+                "rrf": 0.021395,
                 "routed": true,
-                "score": 0.032799,
+                "score": 0.032093,
                 "rank": 4,
                 "supported": false,
                 "support_reason": "tidak memuat daftar pilihan format",
@@ -10589,7 +10604,7 @@
               {
                 "chunk_id": "D07-086",
                 "dense": 0.882458,
-                "bm25": 16.670832,
+                "bm25": 16.93201,
                 "rrf": 0.031746,
                 "routed": false,
                 "score": 0.031746,
@@ -10606,7 +10621,7 @@
               {
                 "chunk_id": "D07-087",
                 "dense": 0.870977,
-                "bm25": 17.219518,
+                "bm25": 17.476664,
                 "rrf": 0.031054,
                 "routed": false,
                 "score": 0.031054,
@@ -10629,7 +10644,7 @@
               {
                 "chunk_id": "D04-032",
                 "dense": 0.895854,
-                "bm25": 20.701983,
+                "bm25": 21.316062,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -10644,30 +10659,13 @@
                 "snippet": "1. Tujuan dan Prinsip Taxonomy Event / Topic Taxonomy digunakan untuk memberikan struktur pengetahuan yang konsisten mengenai topik Artificial Intelligence (AI) yang dapat digunakan Telkom AI Connect. Taxonomy ini tidak dibatasi oleh event yang telah diselenggarakan, sehingga dap"
               },
               {
-                "chunk_id": "D04-033",
-                "dense": 0.881936,
-                "bm25": 11.092096,
-                "rrf": 0.030798,
-                "routed": true,
-                "score": 0.046198,
-                "rank": 2,
-                "supported": true,
-                "support_reason": "memuat 7 kode topik taksonomi",
-                "query": "struktur taxonomy topik AI: parent topic dan child topic",
-                "citation": "[D04-033] Event Topic Taxonomy_Telkom AI Connect Program · 2. Taxonomy Topik AI · hlm. 1–4",
-                "doc_title": "Event Topic Taxonomy",
-                "section": "2. Taxonomy Topik AI",
-                "pages": "hlm. 1–4",
-                "snippet": "2. Taxonomy Topik AI Parent Topic Child Topic Ruang Lingkup 1. AI Fundamentals & Literacy 1.1 AI Concepts & Capabilities Konsep dasar AI, cara kerja AI/ML, kemampuan dan keterbatasan AI. 1.2 Everyday AI & AI Literacy Pemanfaatan AI untuk kebutuhan umum, pemahaman praktis, dan pen"
-              },
-              {
                 "chunk_id": "D04-038",
                 "dense": 0.873993,
-                "bm25": 12.624393,
+                "bm25": 13.075829,
                 "rrf": 0.030769,
                 "routed": true,
                 "score": 0.046154,
-                "rank": 3,
+                "rank": 2,
                 "supported": false,
                 "support_reason": "tidak memuat daftar topik",
                 "query": "struktur taxonomy topik AI: parent topic dan child topic",
@@ -10678,9 +10676,26 @@
                 "snippet": "3. Prinsip Hubungan Antar-Topik Taxonomy digunakan sebagai pengetahuan domain untuk membantu menentukan tingkat kedekatan topik, bukan sebagai satu-satunya dasar rekomendasi audience. Hubungan Interpretasi untuk Audience Fit Same Child Hubungan terdekat. Audience dari event pada "
               },
               {
+                "chunk_id": "D04-033",
+                "dense": 0.881936,
+                "bm25": 11.505483,
+                "rrf": 0.030579,
+                "routed": true,
+                "score": 0.045868,
+                "rank": 3,
+                "supported": true,
+                "support_reason": "memuat 7 kode topik taksonomi",
+                "query": "struktur taxonomy topik AI: parent topic dan child topic",
+                "citation": "[D04-033] Event Topic Taxonomy_Telkom AI Connect Program · 2. Taxonomy Topik AI · hlm. 1–4",
+                "doc_title": "Event Topic Taxonomy",
+                "section": "2. Taxonomy Topik AI",
+                "pages": "hlm. 1–4",
+                "snippet": "2. Taxonomy Topik AI Parent Topic Child Topic Ruang Lingkup 1. AI Fundamentals & Literacy 1.1 AI Concepts & Capabilities Konsep dasar AI, cara kerja AI/ML, kemampuan dan keterbatasan AI. 1.2 Everyday AI & AI Literacy Pemanfaatan AI untuk kebutuhan umum, pemahaman praktis, dan pen"
+              },
+              {
                 "chunk_id": "D04-051",
                 "dense": 0.866212,
-                "bm25": 13.949663,
+                "bm25": 14.431834,
                 "rrf": 0.030366,
                 "routed": true,
                 "score": 0.045549,
@@ -10697,7 +10712,7 @@
               {
                 "chunk_id": "D04-039",
                 "dense": 0.872189,
-                "bm25": 11.983244,
+                "bm25": 12.431995,
                 "rrf": 0.030303,
                 "routed": true,
                 "score": 0.045455,
@@ -10714,7 +10729,7 @@
               {
                 "chunk_id": "D04-052",
                 "dense": 0.866841,
-                "bm25": 10.903134,
+                "bm25": 11.303251,
                 "rrf": 0.029199,
                 "routed": true,
                 "score": 0.043798,
@@ -10737,7 +10752,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.847831,
-                "bm25": 6.183465,
+                "bm25": 6.412115,
                 "rrf": 0.030886,
                 "routed": true,
                 "score": 0.046329,
@@ -10754,7 +10769,7 @@
               {
                 "chunk_id": "D05-061",
                 "dense": 0.829185,
-                "bm25": 11.391062,
+                "bm25": 11.380758,
                 "rrf": 0.030679,
                 "routed": true,
                 "score": 0.046019,
@@ -10771,7 +10786,7 @@
               {
                 "chunk_id": "D05-073",
                 "dense": 0.82934,
-                "bm25": 8.967875,
+                "bm25": 9.274285,
                 "rrf": 0.030366,
                 "routed": true,
                 "score": 0.045549,
@@ -10788,7 +10803,7 @@
               {
                 "chunk_id": "D05-068",
                 "dense": 0.834417,
-                "bm25": 5.184482,
+                "bm25": 5.44845,
                 "rrf": 0.029469,
                 "routed": true,
                 "score": 0.044204,
@@ -10803,30 +10818,13 @@
                 "snippet": "Mengapa Program Types Guideline juga relevan? Format program memberi konteks tambahan terhadap kebutuhan audience. Digital Talks, AI Connect / Workshop, AI Clinic for Business, dan Panel Discussion / Talkshow memiliki karakter kegiatan dan pola engagement yang berbeda. Kemiripan "
               },
               {
-                "chunk_id": "D05-053",
-                "dense": 0.821337,
-                "bm25": 8.071746,
-                "rrf": 0.028958,
-                "routed": true,
-                "score": 0.043438,
-                "rank": 5,
-                "supported": false,
-                "support_reason": "tidak membahas aturan lokasi",
-                "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
-                "citation": "[D05-053] FAQ Knowledge Base_Telkom AI Connect Program · FAQ Knowledge Base · hlm. 1",
-                "doc_title": "FAQ Knowledge Base",
-                "section": "FAQ Knowledge Base",
-                "pages": "hlm. 1",
-                "snippet": "FAQ Knowledge Base Tujuan dokumen FAQ ini menjelaskan istilah, prinsip, dan batasan yang perlu dipahami ketika mengembangkan solusi Audience Fit & Invitation Ranking. FAQ berfungsi sebagai knowledge layer yang melengkapi data historis peserta/event; FAQ bukan pengganti dataset tr"
-              },
-              {
                 "chunk_id": "D02-030",
-                "dense": 0.845448,
-                "bm25": 3.496566,
-                "rrf": 0.02895,
+                "dense": 0.845447,
+                "bm25": 3.717864,
+                "rrf": 0.028787,
                 "routed": true,
-                "score": 0.043424,
-                "rank": 6,
+                "score": 0.043181,
+                "rank": 5,
                 "supported": false,
                 "support_reason": "tidak membahas aturan lokasi",
                 "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
@@ -10835,6 +10833,23 @@
                 "section": "5. Penggunaan dalam AI Audience Fit & Invitation Ranking",
                 "pages": "hlm. 3–4",
                 "snippet": "5. Penggunaan dalam AI Audience Fit & Invitation Ranking Guideline ini dapat digunakan sebagai knowledge context untuk menginterpretasikan target audience dan mendukung penjelasan hasil model. Sistem dapat menghubungkan target event dengan kategori audience, karakteristik kebutuh"
+              },
+              {
+                "chunk_id": "D05-053",
+                "dense": 0.821337,
+                "bm25": 8.359885,
+                "rrf": 0.028783,
+                "routed": true,
+                "score": 0.043174,
+                "rank": 6,
+                "supported": false,
+                "support_reason": "tidak membahas aturan lokasi",
+                "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
+                "citation": "[D05-053] FAQ Knowledge Base_Telkom AI Connect Program · FAQ Knowledge Base · hlm. 1",
+                "doc_title": "FAQ Knowledge Base",
+                "section": "FAQ Knowledge Base",
+                "pages": "hlm. 1",
+                "snippet": "FAQ Knowledge Base Tujuan dokumen FAQ ini menjelaskan istilah, prinsip, dan batasan yang perlu dipahami ketika mengembangkan solusi Audience Fit & Invitation Ranking. FAQ berfungsi sebagai knowledge layer yang melengkapi data historis peserta/event; FAQ bukan pengganti dataset tr"
               }
             ]
           },
@@ -10845,7 +10860,7 @@
               {
                 "chunk_id": "D05-060",
                 "dense": 0.920543,
-                "bm25": 30.854233,
+                "bm25": 31.326793,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -10862,7 +10877,7 @@
               {
                 "chunk_id": "D01-015",
                 "dense": 0.842885,
-                "bm25": 9.719393,
+                "bm25": 9.908462,
                 "rrf": 0.031746,
                 "routed": true,
                 "score": 0.047619,
@@ -10879,7 +10894,7 @@
               {
                 "chunk_id": "D05-055",
                 "dense": 0.830181,
-                "bm25": 5.794841,
+                "bm25": 5.893945,
                 "rrf": 0.03055,
                 "routed": true,
                 "score": 0.045826,
@@ -10896,7 +10911,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.823277,
-                "bm25": 9.193598,
+                "bm25": 9.371274,
                 "rrf": 0.030331,
                 "routed": true,
                 "score": 0.045496,
@@ -10913,7 +10928,7 @@
               {
                 "chunk_id": "D05-074",
                 "dense": 0.848384,
-                "bm25": 4.948561,
+                "bm25": 5.044996,
                 "rrf": 0.030018,
                 "routed": true,
                 "score": 0.045027,
@@ -10930,7 +10945,7 @@
               {
                 "chunk_id": "D05-058",
                 "dense": 0.814762,
-                "bm25": 9.944254,
+                "bm25": 10.089532,
                 "rrf": 0.028034,
                 "routed": true,
                 "score": 0.042051,
@@ -10953,7 +10968,7 @@
               {
                 "chunk_id": "D01-015",
                 "dense": 0.84708,
-                "bm25": 12.193776,
+                "bm25": 12.434255,
                 "rrf": 0.032002,
                 "routed": true,
                 "score": 0.048003,
@@ -10970,7 +10985,7 @@
               {
                 "chunk_id": "D05-060",
                 "dense": 0.848774,
-                "bm25": 8.759398,
+                "bm25": 8.948457,
                 "rrf": 0.031319,
                 "routed": true,
                 "score": 0.046978,
@@ -10987,7 +11002,7 @@
               {
                 "chunk_id": "D02-031",
                 "dense": 0.841011,
-                "bm25": 7.641963,
+                "bm25": 7.815959,
                 "rrf": 0.030366,
                 "routed": true,
                 "score": 0.045549,
@@ -11004,7 +11019,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.829176,
-                "bm25": 11.311265,
+                "bm25": 11.527373,
                 "rrf": 0.030331,
                 "routed": true,
                 "score": 0.045496,
@@ -11021,7 +11036,7 @@
               {
                 "chunk_id": "D05-053",
                 "dense": 0.835821,
-                "bm25": 7.97235,
+                "bm25": 8.144829,
                 "rrf": 0.03009,
                 "routed": true,
                 "score": 0.045136,
@@ -11038,10 +11053,10 @@
               {
                 "chunk_id": "D05-074",
                 "dense": 0.836956,
-                "bm25": 4.918031,
-                "rrf": 0.028958,
+                "bm25": 5.040386,
+                "rrf": 0.028783,
                 "routed": true,
-                "score": 0.043438,
+                "score": 0.043174,
                 "rank": 6,
                 "supported": true,
                 "support_reason": "menjelaskan batas klaim (profesi, tidak)",
@@ -11061,7 +11076,7 @@
               {
                 "chunk_id": "D05-065",
                 "dense": 0.913086,
-                "bm25": 12.865057,
+                "bm25": 13.13472,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -11078,7 +11093,7 @@
               {
                 "chunk_id": "D05-075",
                 "dense": 0.87087,
-                "bm25": 10.120808,
+                "bm25": 10.384609,
                 "rrf": 0.031514,
                 "routed": true,
                 "score": 0.04727,
@@ -11095,10 +11110,10 @@
               {
                 "chunk_id": "D05-073",
                 "dense": 0.884374,
-                "bm25": 8.363946,
-                "rrf": 0.030798,
+                "bm25": 8.580184,
+                "rrf": 0.031025,
                 "routed": true,
-                "score": 0.046198,
+                "score": 0.046537,
                 "rank": 3,
                 "supported": false,
                 "support_reason": "tidak membahas batas klaim kehadiran (hanya registrasi yang tercatat)",
@@ -11112,7 +11127,7 @@
               {
                 "chunk_id": "D05-074",
                 "dense": 0.891094,
-                "bm25": 8.271314,
+                "bm25": 8.485064,
                 "rrf": 0.030622,
                 "routed": true,
                 "score": 0.045933,
@@ -11129,7 +11144,7 @@
               {
                 "chunk_id": "D05-068",
                 "dense": 0.863853,
-                "bm25": 8.790653,
+                "bm25": 9.021582,
                 "rrf": 0.03055,
                 "routed": true,
                 "score": 0.045826,
@@ -11144,21 +11159,21 @@
                 "snippet": "Mengapa Program Types Guideline juga relevan? Format program memberi konteks tambahan terhadap kebutuhan audience. Digital Talks, AI Connect / Workshop, AI Clinic for Business, dan Panel Discussion / Talkshow memiliki karakter kegiatan dan pola engagement yang berbeda. Kemiripan "
               },
               {
-                "chunk_id": "D05-066",
-                "dense": 0.870238,
-                "bm25": 8.366976,
-                "rrf": 0.030303,
+                "chunk_id": "D05-069",
+                "dense": 0.859738,
+                "bm25": 9.232993,
+                "rrf": 0.030159,
                 "routed": true,
-                "score": 0.045455,
+                "score": 0.045238,
                 "rank": 6,
                 "supported": false,
                 "support_reason": "tidak membahas batas klaim kehadiran (hanya registrasi yang tercatat)",
                 "query": "apa bedanya registration dengan attendance kehadiran peserta",
-                "citation": "[D05-066] FAQ Knowledge Base_Telkom AI Connect Program · 12. Apa bedanya registration dengan attendance? · hlm. 3–7",
+                "citation": "[D05-069] FAQ Knowledge Base_Telkom AI Connect Program · 12. Apa bedanya registration dengan attendance? · hlm. 3–7",
                 "doc_title": "FAQ Knowledge Base",
                 "section": "12. Apa bedanya registration dengan attendance?",
                 "pages": "hlm. 3–7",
-                "snippet": "Recency membantu membedakan minat yang lebih baru dari aktivitas yang sangat lama. Namun, recency sebaiknya dipakai bersama topic affinity dan pola partisipasi lain, bukan menjadi aturan tunggal. D. Event Topic Taxonomy & Program Types 15. Mengapa Event Topic Taxonomy dibutuhkan?"
+                "snippet": "Apa yang seharusnya ditampilkan selain score? Sebaiknya ranking disertai evidence atau faktor utama yang menjelaskan recommendation. Contohnya: \"riwayat event technical yang berulang\", \"topical affinity terhadap sibling topic\", atau \"attendance pada workshop terkait\". Explanation"
               }
             ]
           },
@@ -11174,7 +11189,7 @@
               {
                 "chunk_id": "D01-008",
                 "dense": 0.805901,
-                "bm25": 7.552329,
+                "bm25": 7.53235,
                 "rrf": 0.030679,
                 "routed": false,
                 "score": 0.030679,
@@ -11191,7 +11206,7 @@
               {
                 "chunk_id": "D06-076",
                 "dense": 0.805133,
-                "bm25": 3.34072,
+                "bm25": 3.370726,
                 "rrf": 0.028898,
                 "routed": false,
                 "score": 0.028898,
@@ -11208,10 +11223,10 @@
               {
                 "chunk_id": "D01-015",
                 "dense": 0.80229,
-                "bm25": 3.973323,
-                "rrf": 0.028446,
+                "bm25": 3.956787,
+                "rrf": 0.028283,
                 "routed": false,
-                "score": 0.028446,
+                "score": 0.028283,
                 "rank": 3,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (blockchain, kolektor, seni, kurator); hanya kemiripan umum",
@@ -11225,10 +11240,10 @@
               {
                 "chunk_id": "D07-084",
                 "dense": 0.797468,
-                "bm25": 3.34072,
-                "rrf": 0.026021,
+                "bm25": 3.370726,
+                "rrf": 0.025904,
                 "routed": false,
-                "score": 0.026021,
+                "score": 0.025904,
                 "rank": 4,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (blockchain, kolektor, seni, kurator); hanya kemiripan umum",
@@ -11240,29 +11255,29 @@
                 "snippet": "AI Connect Bandung: How AI Fits You August - September 2026 Kegiatan Telkom AI Connect Bandung: How AI Fits You dilaksanakan pada Kuartal 3 Tahun 2026 dengan rangkaian kegiatan yang berlangsung mulai 22 Agustus hingga 22 September (jadwal dan tanggal dapat menyesuaikan kondisi di"
               },
               {
-                "chunk_id": "D01-012",
-                "dense": 0.800579,
-                "bm25": 0.0,
-                "rrf": 0.023559,
+                "chunk_id": "D03-004",
+                "dense": 0.795615,
+                "bm25": 2.655225,
+                "rrf": 0.023901,
                 "routed": false,
-                "score": 0.023559,
+                "score": 0.023901,
                 "rank": 5,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (blockchain, kolektor, seni, kurator); hanya kemiripan umum",
                 "query": "Event tentang blockchain dan NFT untuk kolektor seni di Surabaya; hanya undang yang berprofesi kurator senior dan pernah hadir offline.",
-                "citation": "[D01-012] Audience Invitation Strategy Guideline_Telkom AI Connect Program · 7. Target Audience sebagai Input Event · hlm. 4–5",
-                "doc_title": "Audience & Invitation Strategy Guideline",
-                "section": "7. Target Audience sebagai Input Event",
-                "pages": "hlm. 4–5",
-                "snippet": "7. Target Audience sebagai Input Event Target audience dapat dinyatakan secara deskriptif, misalnya “Developer / Technical di Bandung”. Pernyataan tersebut diperlakukan sebagai target profile, bukan sebagai bukti bahwa historical guest tertentu benar-benar memiliki profesi terseb"
+                "citation": "[D03-004] COMPANY PROFILE TELKOM AI CONNECT · AI Connect: solusi pengembangan talenta dan bisnis berbasis komunitas · hlm. 4",
+                "doc_title": "Company Profile (versi slide)",
+                "section": "AI Connect: solusi pengembangan talenta dan bisnis berbasis komunitas",
+                "pages": "hlm. 4",
+                "snippet": "AI Connect hadir sebagai solusi pengembangan talenta dan bisnis berbasis komunitas. Kerangka event AI Connect (event framework) terdiri dari Talkshow dan Workshop yang bermuara pada Connect. Elemen inti program AI Connect (core element) adalah Inspiring, Practical, Interactive, d"
               },
               {
                 "chunk_id": "D06-080",
                 "dense": 0.818457,
                 "bm25": 0.0,
-                "rrf": 0.023436,
+                "rrf": 0.023386,
                 "routed": false,
-                "score": 0.023436,
+                "score": 0.023386,
                 "rank": 6,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (blockchain, kolektor, seni, kurator); hanya kemiripan umum",
@@ -13820,72 +13835,72 @@
             {
               "candidate_id": "G0006",
               "rank": 1,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 126 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0008",
               "rank": 2,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 141 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 141 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0004",
               "rank": 3,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 119 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, dengan registrasi terakhir 119 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0007",
               "rank": 4,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 124 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, dengan registrasi terakhir 124 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0003",
               "rank": 5,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 126 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0005",
               "rank": 6,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 133 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 133 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0002",
               "rank": 7,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 145 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 145 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0001",
               "rank": 8,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 120 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 120 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0031",
               "rank": 9,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 122 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 122 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0067",
               "rank": 10,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 123 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 123 hari sebelum batas H-40.",
               "reference_ids": [],
-              "source": "template"
+              "source": "llm"
             }
           ],
           "references_used": [
@@ -13964,61 +13979,61 @@
             {
               "candidate_id": "G0006",
               "rank": 1,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 126 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0008",
               "rank": 2,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 141 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 141 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0004",
               "rank": 3,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 119 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, dengan registrasi terakhir 119 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0007",
               "rank": 4,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 124 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, dengan registrasi terakhir 124 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0003",
               "rank": 5,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 126 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 126 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0005",
               "rank": 6,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 133 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 133 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0002",
               "rank": 7,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 145 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 145 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0001",
               "rank": 8,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 120 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 120 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0031",
               "rank": 9,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 122 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 122 hari sebelum batas H-40.",
               "reference_ids": []
             },
             {
               "candidate_id": "G0067",
               "rank": 10,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 123 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 123 hari sebelum batas H-40.",
               "reference_ids": []
             }
           ],
@@ -14088,16 +14103,21 @@
         },
         "guardrail": [],
         "generation": {
-          "mode": "template",
-          "model": null,
-          "usage": null,
-          "error": "ANTHROPIC_API_KEY tidak tersedia; memakai template deterministik."
+          "mode": "llm",
+          "model": "openai/gpt-oss-120b",
+          "provider": "groq",
+          "usage": {
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 2198,
+            "output_tokens": 750
+          },
+          "error": null
         },
         "provenance": {
-          "index_version": "idx-b0a0743374cb",
+          "index_version": "idx-81af1821d366",
           "embed_model": "intfloat/multilingual-e5-base",
           "model": "M1 XGBoost (+ Frekuensi operasional)",
-          "bundle_sha256": "fd4a2deef50bcdf3",
+          "bundle_sha256": "491c10a95110e757",
           "m1_protocol": "6e2bcb09c23041be",
           "reference_date": "2026-12-20"
         }
@@ -14108,8 +14128,8 @@
       "name": "Istilah dokumen di luar label data latih",
       "check": "'Seminar' dipetakan ke webinar dengan rujukan Program Types; kuota eksplisit dipakai.",
       "result": {
-        "run_id": "run-20261220-023428-29944b",
-        "created_utc": "2026-12-20T02:34:28+00:00",
+        "run_id": "run-20261223-135912-af2141",
+        "created_utc": "2026-12-23T13:59:12+00:00",
         "scenario": "S5",
         "input": "Seminar online untuk content creator yang ingin meningkatkan produktivitas dengan AI, kuota 30 undangan, Maret 2027.",
         "status": "ready_with_assumptions",
@@ -14237,8 +14257,8 @@
             "rows": [
               {
                 "chunk_id": "D02-024",
-                "dense": 0.903771,
-                "bm25": 16.361696,
+                "dense": 0.903772,
+                "bm25": 16.807133,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -14255,7 +14275,7 @@
               {
                 "chunk_id": "D02-023",
                 "dense": 0.85619,
-                "bm25": 11.037912,
+                "bm25": 11.431977,
                 "rrf": 0.031514,
                 "routed": true,
                 "score": 0.04727,
@@ -14272,7 +14292,7 @@
               {
                 "chunk_id": "D02-028",
                 "dense": 0.859761,
-                "bm25": 6.311616,
+                "bm25": 6.585027,
                 "rrf": 0.03101,
                 "routed": true,
                 "score": 0.046514,
@@ -14289,7 +14309,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.864231,
-                "bm25": 4.165134,
+                "bm25": 4.418468,
                 "rrf": 0.029828,
                 "routed": true,
                 "score": 0.044741,
@@ -14306,7 +14326,7 @@
               {
                 "chunk_id": "D01-002",
                 "dense": 0.852955,
-                "bm25": 4.504451,
+                "bm25": 4.792572,
                 "rrf": 0.029644,
                 "routed": true,
                 "score": 0.044466,
@@ -14323,7 +14343,7 @@
               {
                 "chunk_id": "D01-008",
                 "dense": 0.841184,
-                "bm25": 5.233193,
+                "bm25": 5.5215,
                 "rrf": 0.02901,
                 "routed": true,
                 "score": 0.043515,
@@ -14346,7 +14366,7 @@
               {
                 "chunk_id": "D08-097",
                 "dense": 0.874862,
-                "bm25": 11.081784,
+                "bm25": 11.329979,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -14363,7 +14383,7 @@
               {
                 "chunk_id": "D06-081",
                 "dense": 0.854664,
-                "bm25": 7.631636,
+                "bm25": 7.89827,
                 "rrf": 0.031754,
                 "routed": true,
                 "score": 0.047631,
@@ -14379,8 +14399,8 @@
               },
               {
                 "chunk_id": "D08-099",
-                "dense": 0.857736,
-                "bm25": 6.396374,
+                "dense": 0.857735,
+                "bm25": 6.633867,
                 "rrf": 0.031514,
                 "routed": true,
                 "score": 0.04727,
@@ -14396,8 +14416,8 @@
               },
               {
                 "chunk_id": "D10-115",
-                "dense": 0.853768,
-                "bm25": 7.497354,
+                "dense": 0.853767,
+                "bm25": 7.809195,
                 "rrf": 0.031025,
                 "routed": true,
                 "score": 0.046537,
@@ -14414,7 +14434,7 @@
               {
                 "chunk_id": "D06-080",
                 "dense": 0.849441,
-                "bm25": 6.744466,
+                "bm25": 6.968909,
                 "rrf": 0.03055,
                 "routed": true,
                 "score": 0.045826,
@@ -14431,7 +14451,7 @@
               {
                 "chunk_id": "D06-079",
                 "dense": 0.848041,
-                "bm25": 6.307267,
+                "bm25": 6.517042,
                 "rrf": 0.029644,
                 "routed": true,
                 "score": 0.044466,
@@ -14454,7 +14474,7 @@
               {
                 "chunk_id": "D04-035",
                 "dense": 0.862484,
-                "bm25": 32.944641,
+                "bm25": 33.537943,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -14471,7 +14491,7 @@
               {
                 "chunk_id": "D10-116",
                 "dense": 0.846259,
-                "bm25": 14.662665,
+                "bm25": 14.930062,
                 "rrf": 0.031746,
                 "routed": true,
                 "score": 0.047619,
@@ -14488,7 +14508,7 @@
               {
                 "chunk_id": "D04-042",
                 "dense": 0.846541,
-                "bm25": 12.911569,
+                "bm25": 13.115249,
                 "rrf": 0.031281,
                 "routed": true,
                 "score": 0.046921,
@@ -14505,7 +14525,7 @@
               {
                 "chunk_id": "D04-034",
                 "dense": 0.845,
-                "bm25": 14.12197,
+                "bm25": 14.374678,
                 "rrf": 0.03125,
                 "routed": true,
                 "score": 0.046875,
@@ -14522,7 +14542,7 @@
               {
                 "chunk_id": "D04-041",
                 "dense": 0.841613,
-                "bm25": 9.912565,
+                "bm25": 10.039911,
                 "rrf": 0.029851,
                 "routed": true,
                 "score": 0.044776,
@@ -14539,7 +14559,7 @@
               {
                 "chunk_id": "D04-045",
                 "dense": 0.843805,
-                "bm25": 9.413243,
+                "bm25": 9.594877,
                 "rrf": 0.029469,
                 "routed": true,
                 "score": 0.044204,
@@ -18326,102 +18346,102 @@
             {
               "candidate_id": "G0200",
               "rank": 1,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 168 hari sebelum batas; belum ada riwayat format Webinar / Digital Talks. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 168 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0025",
               "rank": 2,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.28). Riwayat tercatat: 6 event, registrasi terakhir 183 hari sebelum batas; 3 berformat Webinar / Digital Talks (Q4E01, Q1E05, Q1E07).",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, termasuk 3 event berformat sama, dengan registrasi terakhir 183 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0008",
               "rank": 3,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.25). Riwayat tercatat: 14 event, registrasi terakhir 166 hari sebelum batas; 7 berformat Webinar / Digital Talks (Q4E01, Q4E03, Q1E03, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 7 event berformat sama dan 1 event bertopik serumpun, dengan registrasi terakhir 166 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0004",
               "rank": 4,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.25). Riwayat tercatat: 13 event, registrasi terakhir 144 hari sebelum batas; 4 berformat Webinar / Digital Talks (Q4E01, Q4E02, Q4E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q1E02, Q3E01, Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 3 event bertopik serumpun, dengan registrasi terakhir 144 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0007",
               "rank": 5,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.26); Jumlah event berformat sama (+0.25). Riwayat tercatat: 13 event, registrasi terakhir 149 hari sebelum batas; 6 berformat Webinar / Digital Talks (Q4E01, Q4E03, Q4E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q1E02, Q3E01, Q3E06.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 6 event berformat sama dan 3 event bertopik serumpun, dengan registrasi terakhir 149 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0003",
               "rank": 6,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.26); Jumlah event berformat sama (+0.25). Riwayat tercatat: 12 event, registrasi terakhir 151 hari sebelum batas; 6 berformat Webinar / Digital Talks (Q4E01, Q4E02, Q4E03, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E01, Q3E05, Q3E06.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 6 event berformat sama dan 3 event bertopik serumpun, dengan registrasi terakhir 151 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0005",
               "rank": 7,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.25). Riwayat tercatat: 12 event, registrasi terakhir 158 hari sebelum batas; 7 berformat Webinar / Digital Talks (Q4E01, Q4E04, Q4E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E06.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 7 event berformat sama dan 1 event bertopik serumpun, dengan registrasi terakhir 158 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0002",
               "rank": 8,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.26); Jumlah event berformat sama (+0.25). Riwayat tercatat: 12 event, registrasi terakhir 170 hari sebelum batas; 5 berformat Webinar / Digital Talks (Q4E02, Q1E03, Q1E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q1E02, Q3E01, Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 5 event berformat sama dan 3 event bertopik serumpun, dengan registrasi terakhir 170 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0001",
               "rank": 9,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.26); Jumlah event berformat sama (+0.25). Riwayat tercatat: 10 event, registrasi terakhir 145 hari sebelum batas; 5 berformat Webinar / Digital Talks (Q4E01, Q4E02, Q4E03, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E01, Q3E06.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 5 event berformat sama dan 2 event bertopik serumpun, dengan registrasi terakhir 145 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0031",
               "rank": 10,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.25). Riwayat tercatat: 10 event, registrasi terakhir 147 hari sebelum batas; 5 berformat Webinar / Digital Talks (Q4E01, Q4E02, Q1E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 5 event berformat sama dan 1 event bertopik serumpun, dengan registrasi terakhir 147 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
               ],
-              "source": "template"
+              "source": "llm"
             }
           ],
           "references_used": [
@@ -18470,7 +18490,7 @@
             {
               "candidate_id": "G0200",
               "rank": 1,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 168 hari sebelum batas; belum ada riwayat format Webinar / Digital Talks. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 168 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18479,7 +18499,7 @@
             {
               "candidate_id": "G0025",
               "rank": 2,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.28). Riwayat tercatat: 6 event, registrasi terakhir 183 hari sebelum batas; 3 berformat Webinar / Digital Talks (Q4E01, Q1E05, Q1E07).",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, termasuk 3 event berformat sama, dengan registrasi terakhir 183 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18488,7 +18508,7 @@
             {
               "candidate_id": "G0008",
               "rank": 3,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.25). Riwayat tercatat: 14 event, registrasi terakhir 166 hari sebelum batas; 7 berformat Webinar / Digital Talks (Q4E01, Q4E03, Q1E03, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E01.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 7 event berformat sama dan 1 event bertopik serumpun, dengan registrasi terakhir 166 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18497,7 +18517,7 @@
             {
               "candidate_id": "G0004",
               "rank": 4,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.25). Riwayat tercatat: 13 event, registrasi terakhir 144 hari sebelum batas; 4 berformat Webinar / Digital Talks (Q4E01, Q4E02, Q4E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q1E02, Q3E01, Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 3 event bertopik serumpun, dengan registrasi terakhir 144 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18506,7 +18526,7 @@
             {
               "candidate_id": "G0007",
               "rank": 5,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.26); Jumlah event berformat sama (+0.25). Riwayat tercatat: 13 event, registrasi terakhir 149 hari sebelum batas; 6 berformat Webinar / Digital Talks (Q4E01, Q4E03, Q4E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q1E02, Q3E01, Q3E06.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 6 event berformat sama dan 3 event bertopik serumpun, dengan registrasi terakhir 149 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18515,7 +18535,7 @@
             {
               "candidate_id": "G0003",
               "rank": 6,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.26); Jumlah event berformat sama (+0.25). Riwayat tercatat: 12 event, registrasi terakhir 151 hari sebelum batas; 6 berformat Webinar / Digital Talks (Q4E01, Q4E02, Q4E03, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E01, Q3E05, Q3E06.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 6 event berformat sama dan 3 event bertopik serumpun, dengan registrasi terakhir 151 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18524,7 +18544,7 @@
             {
               "candidate_id": "G0005",
               "rank": 7,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.25). Riwayat tercatat: 12 event, registrasi terakhir 158 hari sebelum batas; 7 berformat Webinar / Digital Talks (Q4E01, Q4E04, Q4E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E06.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 7 event berformat sama dan 1 event bertopik serumpun, dengan registrasi terakhir 158 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18533,7 +18553,7 @@
             {
               "candidate_id": "G0002",
               "rank": 8,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.26); Jumlah event berformat sama (+0.25). Riwayat tercatat: 12 event, registrasi terakhir 170 hari sebelum batas; 5 berformat Webinar / Digital Talks (Q4E02, Q1E03, Q1E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q1E02, Q3E01, Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 5 event berformat sama dan 3 event bertopik serumpun, dengan registrasi terakhir 170 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18542,7 +18562,7 @@
             {
               "candidate_id": "G0001",
               "rank": 9,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.26); Jumlah event berformat sama (+0.25). Riwayat tercatat: 10 event, registrasi terakhir 145 hari sebelum batas; 5 berformat Webinar / Digital Talks (Q4E01, Q4E02, Q4E03, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E01, Q3E06.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 5 event berformat sama dan 2 event bertopik serumpun, dengan registrasi terakhir 145 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18551,7 +18571,7 @@
             {
               "candidate_id": "G0031",
               "rank": 10,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.25). Riwayat tercatat: 10 event, registrasi terakhir 147 hari sebelum batas; 5 berformat Webinar / Digital Talks (Q4E01, Q4E02, Q1E05, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E05.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 5 event berformat sama dan 1 event bertopik serumpun, dengan registrasi terakhir 147 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-035"
@@ -18597,16 +18617,21 @@
         },
         "guardrail": [],
         "generation": {
-          "mode": "template",
-          "model": null,
-          "usage": null,
-          "error": "ANTHROPIC_API_KEY tidak tersedia; memakai template deterministik."
+          "mode": "llm",
+          "model": "openai/gpt-oss-120b",
+          "provider": "groq",
+          "usage": {
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 2398,
+            "output_tokens": 997
+          },
+          "error": null
         },
         "provenance": {
-          "index_version": "idx-b0a0743374cb",
+          "index_version": "idx-81af1821d366",
           "embed_model": "intfloat/multilingual-e5-base",
           "model": "M1 XGBoost (+ Frekuensi operasional)",
-          "bundle_sha256": "fd4a2deef50bcdf3",
+          "bundle_sha256": "491c10a95110e757",
           "m1_protocol": "6e2bcb09c23041be",
           "reference_date": "2026-12-20"
         }
@@ -18617,8 +18642,8 @@
       "name": "Format yang tidak dikenal model",
       "check": "Format tidak dipaksakan; klarifikasi format; ranking hanya sementara.",
       "result": {
-        "run_id": "run-20261220-023429-01cddd",
-        "created_utc": "2026-12-20T02:34:29+00:00",
+        "run_id": "run-20261223-135920-c8b30e",
+        "created_utc": "2026-12-23T13:59:20+00:00",
         "scenario": "S6",
         "input": "Hackathon AI agent untuk mahasiswa di Jakarta pada 10 April 2027.",
         "status": "needs_clarification",
@@ -18752,7 +18777,7 @@
               {
                 "chunk_id": "D02-024",
                 "dense": 0.895752,
-                "bm25": 16.815971,
+                "bm25": 17.23802,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -18769,7 +18794,7 @@
               {
                 "chunk_id": "D02-023",
                 "dense": 0.858661,
-                "bm25": 11.037912,
+                "bm25": 11.431977,
                 "rrf": 0.031754,
                 "routed": true,
                 "score": 0.047631,
@@ -18786,7 +18811,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.863531,
-                "bm25": 5.322759,
+                "bm25": 5.571672,
                 "rrf": 0.031054,
                 "routed": true,
                 "score": 0.046582,
@@ -18803,7 +18828,7 @@
               {
                 "chunk_id": "D01-002",
                 "dense": 0.860702,
-                "bm25": 4.504451,
+                "bm25": 4.792572,
                 "rrf": 0.030579,
                 "routed": true,
                 "score": 0.045868,
@@ -18820,7 +18845,7 @@
               {
                 "chunk_id": "D02-029",
                 "dense": 0.851012,
-                "bm25": 6.372714,
+                "bm25": 6.603633,
                 "rrf": 0.030536,
                 "routed": true,
                 "score": 0.045804,
@@ -18837,7 +18862,7 @@
               {
                 "chunk_id": "D02-030",
                 "dense": 0.837406,
-                "bm25": 8.253873,
+                "bm25": 8.535454,
                 "rrf": 0.02886,
                 "routed": true,
                 "score": 0.04329,
@@ -18860,7 +18885,7 @@
               {
                 "chunk_id": "D08-098",
                 "dense": 0.893282,
-                "bm25": 16.301609,
+                "bm25": 16.486869,
                 "rrf": 0.032018,
                 "routed": true,
                 "score": 0.048028,
@@ -18877,7 +18902,7 @@
               {
                 "chunk_id": "D08-099",
                 "dense": 0.882378,
-                "bm25": 21.092822,
+                "bm25": 21.50175,
                 "rrf": 0.032018,
                 "routed": true,
                 "score": 0.048028,
@@ -18894,7 +18919,7 @@
               {
                 "chunk_id": "D08-097",
                 "dense": 0.882524,
-                "bm25": 12.917144,
+                "bm25": 13.121233,
                 "rrf": 0.030835,
                 "routed": true,
                 "score": 0.046252,
@@ -18911,10 +18936,10 @@
               {
                 "chunk_id": "D08-096",
                 "dense": 0.849133,
-                "bm25": 8.39859,
-                "rrf": 0.021866,
+                "bm25": 8.502278,
+                "rrf": 0.021395,
                 "routed": true,
-                "score": 0.032799,
+                "score": 0.032093,
                 "rank": 4,
                 "supported": false,
                 "support_reason": "tidak memuat daftar pilihan format",
@@ -18928,7 +18953,7 @@
               {
                 "chunk_id": "D07-086",
                 "dense": 0.882458,
-                "bm25": 16.670832,
+                "bm25": 16.93201,
                 "rrf": 0.031746,
                 "routed": false,
                 "score": 0.031746,
@@ -18945,7 +18970,7 @@
               {
                 "chunk_id": "D07-087",
                 "dense": 0.870977,
-                "bm25": 17.219518,
+                "bm25": 17.476664,
                 "rrf": 0.031054,
                 "routed": false,
                 "score": 0.031054,
@@ -18968,7 +18993,7 @@
               {
                 "chunk_id": "D04-034",
                 "dense": 0.854736,
-                "bm25": 42.443637,
+                "bm25": 42.893369,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -18985,7 +19010,7 @@
               {
                 "chunk_id": "D04-035",
                 "dense": 0.850114,
-                "bm25": 8.019121,
+                "bm25": 8.157333,
                 "rrf": 0.031281,
                 "routed": true,
                 "score": 0.046921,
@@ -19002,7 +19027,7 @@
               {
                 "chunk_id": "D10-116",
                 "dense": 0.843271,
-                "bm25": 12.262717,
+                "bm25": 12.439363,
                 "rrf": 0.030018,
                 "routed": true,
                 "score": 0.045027,
@@ -19018,8 +19043,8 @@
               },
               {
                 "chunk_id": "D04-037",
-                "dense": 0.844093,
-                "bm25": 8.710057,
+                "dense": 0.844094,
+                "bm25": 8.862954,
                 "rrf": 0.02967,
                 "routed": true,
                 "score": 0.044505,
@@ -19036,7 +19061,7 @@
               {
                 "chunk_id": "D10-124",
                 "dense": 0.8334,
-                "bm25": 9.10812,
+                "bm25": 9.226872,
                 "rrf": 0.028446,
                 "routed": true,
                 "score": 0.042668,
@@ -19053,7 +19078,7 @@
               {
                 "chunk_id": "D04-036",
                 "dense": 0.84391,
-                "bm25": 5.251011,
+                "bm25": 5.357494,
                 "rrf": 0.028169,
                 "routed": true,
                 "score": 0.042254,
@@ -19076,7 +19101,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.847831,
-                "bm25": 6.183465,
+                "bm25": 6.412115,
                 "rrf": 0.030886,
                 "routed": true,
                 "score": 0.046329,
@@ -19093,7 +19118,7 @@
               {
                 "chunk_id": "D05-061",
                 "dense": 0.829185,
-                "bm25": 11.391062,
+                "bm25": 11.380758,
                 "rrf": 0.030679,
                 "routed": true,
                 "score": 0.046019,
@@ -19110,7 +19135,7 @@
               {
                 "chunk_id": "D05-073",
                 "dense": 0.82934,
-                "bm25": 8.967875,
+                "bm25": 9.274285,
                 "rrf": 0.030366,
                 "routed": true,
                 "score": 0.045549,
@@ -19127,7 +19152,7 @@
               {
                 "chunk_id": "D05-068",
                 "dense": 0.834417,
-                "bm25": 5.184482,
+                "bm25": 5.44845,
                 "rrf": 0.029469,
                 "routed": true,
                 "score": 0.044204,
@@ -19142,30 +19167,13 @@
                 "snippet": "Mengapa Program Types Guideline juga relevan? Format program memberi konteks tambahan terhadap kebutuhan audience. Digital Talks, AI Connect / Workshop, AI Clinic for Business, dan Panel Discussion / Talkshow memiliki karakter kegiatan dan pola engagement yang berbeda. Kemiripan "
               },
               {
-                "chunk_id": "D05-053",
-                "dense": 0.821337,
-                "bm25": 8.071746,
-                "rrf": 0.028958,
-                "routed": true,
-                "score": 0.043438,
-                "rank": 5,
-                "supported": false,
-                "support_reason": "tidak membahas aturan lokasi",
-                "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
-                "citation": "[D05-053] FAQ Knowledge Base_Telkom AI Connect Program · FAQ Knowledge Base · hlm. 1",
-                "doc_title": "FAQ Knowledge Base",
-                "section": "FAQ Knowledge Base",
-                "pages": "hlm. 1",
-                "snippet": "FAQ Knowledge Base Tujuan dokumen FAQ ini menjelaskan istilah, prinsip, dan batasan yang perlu dipahami ketika mengembangkan solusi Audience Fit & Invitation Ranking. FAQ berfungsi sebagai knowledge layer yang melengkapi data historis peserta/event; FAQ bukan pengganti dataset tr"
-              },
-              {
                 "chunk_id": "D02-030",
-                "dense": 0.845448,
-                "bm25": 3.496566,
-                "rrf": 0.02895,
+                "dense": 0.845447,
+                "bm25": 3.717864,
+                "rrf": 0.028787,
                 "routed": true,
-                "score": 0.043424,
-                "rank": 6,
+                "score": 0.043181,
+                "rank": 5,
                 "supported": false,
                 "support_reason": "tidak membahas aturan lokasi",
                 "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
@@ -19174,6 +19182,23 @@
                 "section": "5. Penggunaan dalam AI Audience Fit & Invitation Ranking",
                 "pages": "hlm. 3–4",
                 "snippet": "5. Penggunaan dalam AI Audience Fit & Invitation Ranking Guideline ini dapat digunakan sebagai knowledge context untuk menginterpretasikan target audience dan mendukung penjelasan hasil model. Sistem dapat menghubungkan target event dengan kategori audience, karakteristik kebutuh"
+              },
+              {
+                "chunk_id": "D05-053",
+                "dense": 0.821337,
+                "bm25": 8.359885,
+                "rrf": 0.028783,
+                "routed": true,
+                "score": 0.043174,
+                "rank": 6,
+                "supported": false,
+                "support_reason": "tidak membahas aturan lokasi",
+                "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
+                "citation": "[D05-053] FAQ Knowledge Base_Telkom AI Connect Program · FAQ Knowledge Base · hlm. 1",
+                "doc_title": "FAQ Knowledge Base",
+                "section": "FAQ Knowledge Base",
+                "pages": "hlm. 1",
+                "snippet": "FAQ Knowledge Base Tujuan dokumen FAQ ini menjelaskan istilah, prinsip, dan batasan yang perlu dipahami ketika mengembangkan solusi Audience Fit & Invitation Ranking. FAQ berfungsi sebagai knowledge layer yang melengkapi data historis peserta/event; FAQ bukan pengganti dataset tr"
               }
             ]
           },
@@ -19184,13 +19209,30 @@
             ],
             "rows": [
               {
+                "chunk_id": "D03-003",
+                "dense": 0.82953,
+                "bm25": 6.461308,
+                "rrf": 0.031754,
+                "routed": false,
+                "score": 0.031754,
+                "rank": 1,
+                "supported": false,
+                "support_reason": "tidak memuat istilah yang diminta (hackathon); hanya kemiripan umum",
+                "query": "Hackathon AI agent untuk mahasiswa di Jakarta pada 10 April 2027.",
+                "citation": "[D03-003] COMPANY PROFILE TELKOM AI CONNECT · AI Connect - hub Telkom AI Center of Excellence, program, fasilitas, dan capaian · hlm. 3",
+                "doc_title": "Company Profile (versi slide)",
+                "section": "AI Connect - hub Telkom AI Center of Excellence, program, fasilitas, dan capaian",
+                "pages": "hlm. 3",
+                "snippet": "AI Connect berperan sebagai hub Telkom AI Center of Excellence (AI CoE) yang menyatukan praktisi AI dan pelaku bisnis sambil mendorong inovasi melalui program, fasilitas, dan manfaat yang komprehensif. Lokasi AI Connect: Aceh, Padang, Jakarta, Bandung, Jogja, Malang, Makassar, Ba"
+              },
+              {
                 "chunk_id": "D07-094",
                 "dense": 0.826792,
-                "bm25": 6.116295,
-                "rrf": 0.031514,
+                "bm25": 6.223679,
+                "rrf": 0.031025,
                 "routed": false,
-                "score": 0.031514,
-                "rank": 1,
+                "score": 0.031025,
+                "rank": 2,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (hackathon); hanya kemiripan umum",
                 "query": "Hackathon AI agent untuk mahasiswa di Jakarta pada 10 April 2027.",
@@ -19203,11 +19245,11 @@
               {
                 "chunk_id": "D06-077",
                 "dense": 0.827467,
-                "bm25": 4.795324,
-                "rrf": 0.03101,
+                "bm25": 4.86613,
+                "rrf": 0.030536,
                 "routed": false,
-                "score": 0.03101,
-                "rank": 2,
+                "score": 0.030536,
+                "rank": 3,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (hackathon); hanya kemiripan umum",
                 "query": "Hackathon AI agent untuk mahasiswa di Jakarta pada 10 April 2027.",
@@ -19220,11 +19262,11 @@
               {
                 "chunk_id": "D10-116",
                 "dense": 0.831772,
-                "bm25": 3.583261,
-                "rrf": 0.029727,
+                "bm25": 3.641519,
+                "rrf": 0.029551,
                 "routed": false,
-                "score": 0.029727,
-                "rank": 3,
+                "score": 0.029551,
+                "rank": 4,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (hackathon); hanya kemiripan umum",
                 "query": "Hackathon AI agent untuk mahasiswa di Jakarta pada 10 April 2027.",
@@ -19237,11 +19279,11 @@
               {
                 "chunk_id": "D10-117",
                 "dense": 0.830243,
-                "bm25": 3.57158,
-                "rrf": 0.02886,
+                "bm25": 3.629934,
+                "rrf": 0.028694,
                 "routed": false,
-                "score": 0.02886,
-                "rank": 4,
+                "score": 0.028694,
+                "rank": 5,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (hackathon); hanya kemiripan umum",
                 "query": "Hackathon AI agent untuk mahasiswa di Jakarta pada 10 April 2027.",
@@ -19254,11 +19296,11 @@
               {
                 "chunk_id": "D07-092",
                 "dense": 0.823229,
-                "bm25": 4.683217,
-                "rrf": 0.028814,
+                "bm25": 4.762083,
+                "rrf": 0.028219,
                 "routed": false,
-                "score": 0.028814,
-                "rank": 5,
+                "score": 0.028219,
+                "rank": 6,
                 "supported": false,
                 "support_reason": "tidak memuat istilah yang diminta (hackathon); hanya kemiripan umum",
                 "query": "Hackathon AI agent untuk mahasiswa di Jakarta pada 10 April 2027.",
@@ -19267,23 +19309,6 @@
                 "section": "2. Digital Talks: AI Opportunity: Discovering AI Use Case",
                 "pages": "hlm. 5",
                 "snippet": "2. Digital Talks: AI Opportunity: Discovering AI Use Case Waktu Durasi Kegiatan PIC 09.00 – 09.30 30’ Registrasi & Opening Room Host 09.30 – 09.45 15’ Pembukaan & Perkenalan Program AI Connect Q3 2026 MC 09.45 – 10.00 15’ Sambutan Telkom AI Center Bandung Telkom 10.00 – 12.00 120"
-              },
-              {
-                "chunk_id": "D10-120",
-                "dense": 0.825764,
-                "bm25": 3.755378,
-                "rrf": 0.028405,
-                "routed": false,
-                "score": 0.028405,
-                "rank": 6,
-                "supported": false,
-                "support_reason": "tidak memuat istilah yang diminta (hackathon); hanya kemiripan umum",
-                "query": "Hackathon AI agent untuk mahasiswa di Jakarta pada 10 April 2027.",
-                "citation": "[D10-120] ToR _AI Connect _ Empowering the Next Generation of AI Talent_ · 4. Format Acara > D. AI & Society: How Technology Shapes Our Lives · hlm. 4–5",
-                "doc_title": "ToR Digital Talks: Empowering the Next Generation of AI Talent (Q4 2025)",
-                "section": "4. Format Acara > D. AI & Society: How Technology Shapes Our Lives",
-                "pages": "hlm. 4–5",
-                "snippet": "D. AI & Society: How Technology Shapes Our Lives Narasumber : Bayu Eka Putra - Chief Operating Officer Tanggal : Sabtu, 8 November 2025 Waktu : 10.00 – 12.00 WIB Lokasi : Zoom Meeting a. Deskripsi Topik: Sesi ini mengupas hubungan antara perkembangan AI dengan perubahan sosial da"
               }
             ]
           }
@@ -21829,92 +21854,92 @@
             {
               "candidate_id": "G0006",
               "rank": 1,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 177 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 177 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0008",
               "rank": 2,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 192 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 192 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0004",
               "rank": 3,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 170 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 170 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0007",
               "rank": 4,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 175 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 175 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0003",
               "rank": 5,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 177 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 177 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0005",
               "rank": 6,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 184 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 184 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0002",
               "rank": 7,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 196 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 196 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0001",
               "rank": 8,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 171 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 171 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0031",
               "rank": 9,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 173 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 173 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0067",
               "rank": 10,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 174 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 174 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             }
           ],
           "references_used": [
@@ -21972,7 +21997,7 @@
             {
               "candidate_id": "G0006",
               "rank": 1,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 177 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, dengan registrasi terakhir 177 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -21980,7 +22005,7 @@
             {
               "candidate_id": "G0008",
               "rank": 2,
-              "reason": "Urutan sementara aturan Frekuensi: 14 event terdahulu, registrasi terakhir 192 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 14 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 192 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -21988,7 +22013,7 @@
             {
               "candidate_id": "G0004",
               "rank": 3,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 170 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 170 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -21996,7 +22021,7 @@
             {
               "candidate_id": "G0007",
               "rank": 4,
-              "reason": "Urutan sementara aturan Frekuensi: 13 event terdahulu, registrasi terakhir 175 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 13 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 175 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -22004,7 +22029,7 @@
             {
               "candidate_id": "G0003",
               "rank": 5,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 177 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 177 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -22012,7 +22037,7 @@
             {
               "candidate_id": "G0005",
               "rank": 6,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 184 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 184 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -22020,7 +22045,7 @@
             {
               "candidate_id": "G0002",
               "rank": 7,
-              "reason": "Urutan sementara aturan Frekuensi: 12 event terdahulu, registrasi terakhir 196 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 12 event terdahulu, dengan registrasi terakhir 196 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -22028,7 +22053,7 @@
             {
               "candidate_id": "G0001",
               "rank": 8,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 171 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 171 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -22036,7 +22061,7 @@
             {
               "candidate_id": "G0031",
               "rank": 9,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 173 hari sebelum batas.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, dengan registrasi terakhir 173 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -22044,7 +22069,7 @@
             {
               "candidate_id": "G0067",
               "rank": 10,
-              "reason": "Urutan sementara aturan Frekuensi: 10 event terdahulu, registrasi terakhir 174 hari sebelum batas. Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): parent topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event terdahulu. Terdaftar pada 10 event terdahulu, termasuk 1 event bertopik serumpun, dengan registrasi terakhir 174 hari sebelum batas H-40.",
               "reference_ids": [
                 "D04-034"
               ]
@@ -22098,16 +22123,21 @@
         },
         "guardrail": [],
         "generation": {
-          "mode": "template",
-          "model": null,
-          "usage": null,
-          "error": "ANTHROPIC_API_KEY tidak tersedia; memakai template deterministik."
+          "mode": "llm",
+          "model": "openai/gpt-oss-20b",
+          "provider": "groq",
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "input_tokens": 2156,
+            "output_tokens": 604
+          },
+          "error": null
         },
         "provenance": {
-          "index_version": "idx-b0a0743374cb",
+          "index_version": "idx-81af1821d366",
           "embed_model": "intfloat/multilingual-e5-base",
           "model": "M1 XGBoost (+ Frekuensi operasional)",
-          "bundle_sha256": "fd4a2deef50bcdf3",
+          "bundle_sha256": "491c10a95110e757",
           "m1_protocol": "6e2bcb09c23041be",
           "reference_date": "2026-12-20"
         }
@@ -22118,8 +22148,8 @@
       "name": "Demo",
       "check": "",
       "result": {
-        "run_id": "run-20261220-023421-7dd612",
-        "created_utc": "2026-12-20T02:34:21+00:00",
+        "run_id": "run-20261223-135749-1502bb",
+        "created_utc": "2026-12-23T13:57:49+00:00",
         "scenario": "DEMO",
         "input": "Kami ingin mengadakan workshop hands-on AI coding di Bandung pada 6 Maret 2027 untuk developer dan mahasiswa teknik, kuota 25 undangan.",
         "status": "ready",
@@ -22252,7 +22282,7 @@
               {
                 "chunk_id": "D02-024",
                 "dense": 0.88994,
-                "bm25": 13.571985,
+                "bm25": 13.957972,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -22269,7 +22299,7 @@
               {
                 "chunk_id": "D02-028",
                 "dense": 0.866539,
-                "bm25": 10.705553,
+                "bm25": 11.03296,
                 "rrf": 0.031746,
                 "routed": true,
                 "score": 0.047619,
@@ -22286,7 +22316,7 @@
               {
                 "chunk_id": "D02-023",
                 "dense": 0.85816,
-                "bm25": 11.037912,
+                "bm25": 11.431977,
                 "rrf": 0.031514,
                 "routed": true,
                 "score": 0.04727,
@@ -22303,7 +22333,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.873775,
-                "bm25": 8.896349,
+                "bm25": 9.216046,
                 "rrf": 0.031281,
                 "routed": true,
                 "score": 0.046921,
@@ -22320,7 +22350,7 @@
               {
                 "chunk_id": "D02-025",
                 "dense": 0.863625,
-                "bm25": 6.434116,
+                "bm25": 6.631304,
                 "rrf": 0.029911,
                 "routed": true,
                 "score": 0.044866,
@@ -22337,7 +22367,7 @@
               {
                 "chunk_id": "D01-018",
                 "dense": 0.845811,
-                "bm25": 7.707852,
+                "bm25": 7.954507,
                 "rrf": 0.02879,
                 "routed": true,
                 "score": 0.043186,
@@ -22360,7 +22390,7 @@
               {
                 "chunk_id": "D08-097",
                 "dense": 0.863354,
-                "bm25": 7.708987,
+                "bm25": 7.705009,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -22376,8 +22406,8 @@
               },
               {
                 "chunk_id": "D08-099",
-                "dense": 0.842851,
-                "bm25": 5.470832,
+                "dense": 0.84285,
+                "bm25": 5.590961,
                 "rrf": 0.032002,
                 "routed": true,
                 "score": 0.048003,
@@ -22394,7 +22424,7 @@
               {
                 "chunk_id": "D06-078",
                 "dense": 0.830407,
-                "bm25": 4.334825,
+                "bm25": 4.323875,
                 "rrf": 0.030777,
                 "routed": true,
                 "score": 0.046165,
@@ -22411,7 +22441,7 @@
               {
                 "chunk_id": "D07-086",
                 "dense": 0.823718,
-                "bm25": 4.767513,
+                "bm25": 4.728708,
                 "rrf": 0.030159,
                 "routed": true,
                 "score": 0.045238,
@@ -22427,11 +22457,11 @@
               },
               {
                 "chunk_id": "D08-096",
-                "dense": 0.835568,
-                "bm25": 2.930436,
-                "rrf": 0.02967,
+                "dense": 0.835567,
+                "bm25": 2.968222,
+                "rrf": 0.029469,
                 "routed": true,
-                "score": 0.044505,
+                "score": 0.044204,
                 "rank": 5,
                 "supported": false,
                 "support_reason": "tidak menjelaskan format workshop (nama: ['ai connect'], penjelas: -)",
@@ -22445,10 +22475,10 @@
               {
                 "chunk_id": "D06-079",
                 "dense": 0.824566,
-                "bm25": 3.050065,
-                "rrf": 0.028986,
+                "bm25": 3.024308,
+                "rrf": 0.028778,
                 "routed": true,
-                "score": 0.043478,
+                "score": 0.043168,
                 "rank": 6,
                 "supported": true,
                 "support_reason": "menyebut ['workshop', 'ai connect'] dan menjelaskan karakteristik (praktik, hands-on, interaktif)",
@@ -22468,7 +22498,7 @@
               {
                 "chunk_id": "D04-034",
                 "dense": 0.857682,
-                "bm25": 36.59913,
+                "bm25": 37.105728,
                 "rrf": 0.032787,
                 "routed": true,
                 "score": 0.04918,
@@ -22485,7 +22515,7 @@
               {
                 "chunk_id": "D07-087",
                 "dense": 0.842233,
-                "bm25": 12.428206,
+                "bm25": 12.643275,
                 "rrf": 0.032002,
                 "routed": true,
                 "score": 0.048003,
@@ -22502,7 +22532,7 @@
               {
                 "chunk_id": "D04-048",
                 "dense": 0.840988,
-                "bm25": 11.419963,
+                "bm25": 11.620742,
                 "rrf": 0.03125,
                 "routed": true,
                 "score": 0.046875,
@@ -22519,7 +22549,7 @@
               {
                 "chunk_id": "D04-044",
                 "dense": 0.840193,
-                "bm25": 7.961127,
+                "bm25": 8.084711,
                 "rrf": 0.03031,
                 "routed": true,
                 "score": 0.045465,
@@ -22536,7 +22566,7 @@
               {
                 "chunk_id": "D04-035",
                 "dense": 0.836574,
-                "bm25": 5.242771,
+                "bm25": 5.352895,
                 "rrf": 0.028039,
                 "routed": true,
                 "score": 0.042059,
@@ -22553,7 +22583,7 @@
               {
                 "chunk_id": "D07-094",
                 "dense": 0.83236,
-                "bm25": 7.431491,
+                "bm25": 7.566455,
                 "rrf": 0.027206,
                 "routed": true,
                 "score": 0.040809,
@@ -22576,7 +22606,7 @@
               {
                 "chunk_id": "D01-012",
                 "dense": 0.847831,
-                "bm25": 6.183465,
+                "bm25": 6.412115,
                 "rrf": 0.030886,
                 "routed": true,
                 "score": 0.046329,
@@ -22593,7 +22623,7 @@
               {
                 "chunk_id": "D05-061",
                 "dense": 0.829185,
-                "bm25": 11.391062,
+                "bm25": 11.380758,
                 "rrf": 0.030679,
                 "routed": true,
                 "score": 0.046019,
@@ -22610,7 +22640,7 @@
               {
                 "chunk_id": "D05-073",
                 "dense": 0.82934,
-                "bm25": 8.967875,
+                "bm25": 9.274285,
                 "rrf": 0.030366,
                 "routed": true,
                 "score": 0.045549,
@@ -22627,7 +22657,7 @@
               {
                 "chunk_id": "D05-068",
                 "dense": 0.834417,
-                "bm25": 5.184482,
+                "bm25": 5.44845,
                 "rrf": 0.029469,
                 "routed": true,
                 "score": 0.044204,
@@ -22642,30 +22672,13 @@
                 "snippet": "Mengapa Program Types Guideline juga relevan? Format program memberi konteks tambahan terhadap kebutuhan audience. Digital Talks, AI Connect / Workshop, AI Clinic for Business, dan Panel Discussion / Talkshow memiliki karakter kegiatan dan pola engagement yang berbeda. Kemiripan "
               },
               {
-                "chunk_id": "D05-053",
-                "dense": 0.821337,
-                "bm25": 8.071746,
-                "rrf": 0.028958,
-                "routed": true,
-                "score": 0.043438,
-                "rank": 5,
-                "supported": false,
-                "support_reason": "tidak membahas aturan lokasi",
-                "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
-                "citation": "[D05-053] FAQ Knowledge Base_Telkom AI Connect Program · FAQ Knowledge Base · hlm. 1",
-                "doc_title": "FAQ Knowledge Base",
-                "section": "FAQ Knowledge Base",
-                "pages": "hlm. 1",
-                "snippet": "FAQ Knowledge Base Tujuan dokumen FAQ ini menjelaskan istilah, prinsip, dan batasan yang perlu dipahami ketika mengembangkan solusi Audience Fit & Invitation Ranking. FAQ berfungsi sebagai knowledge layer yang melengkapi data historis peserta/event; FAQ bukan pengganti dataset tr"
-              },
-              {
                 "chunk_id": "D02-030",
-                "dense": 0.845448,
-                "bm25": 3.496566,
-                "rrf": 0.02895,
+                "dense": 0.845447,
+                "bm25": 3.717864,
+                "rrf": 0.028787,
                 "routed": true,
-                "score": 0.043424,
-                "rank": 6,
+                "score": 0.043181,
+                "rank": 5,
                 "supported": false,
                 "support_reason": "tidak membahas aturan lokasi",
                 "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
@@ -22674,6 +22687,23 @@
                 "section": "5. Penggunaan dalam AI Audience Fit & Invitation Ranking",
                 "pages": "hlm. 3–4",
                 "snippet": "5. Penggunaan dalam AI Audience Fit & Invitation Ranking Guideline ini dapat digunakan sebagai knowledge context untuk menginterpretasikan target audience dan mendukung penjelasan hasil model. Sistem dapat menghubungkan target event dengan kategori audience, karakteristik kebutuh"
+              },
+              {
+                "chunk_id": "D05-053",
+                "dense": 0.821337,
+                "bm25": 8.359885,
+                "rrf": 0.028783,
+                "routed": true,
+                "score": 0.043174,
+                "rank": 6,
+                "supported": false,
+                "support_reason": "tidak membahas aturan lokasi",
+                "query": "apakah lokasi kota peserta boleh dipakai sebagai fitur audience fit",
+                "citation": "[D05-053] FAQ Knowledge Base_Telkom AI Connect Program · FAQ Knowledge Base · hlm. 1",
+                "doc_title": "FAQ Knowledge Base",
+                "section": "FAQ Knowledge Base",
+                "pages": "hlm. 1",
+                "snippet": "FAQ Knowledge Base Tujuan dokumen FAQ ini menjelaskan istilah, prinsip, dan batasan yang perlu dipahami ketika mengembangkan solusi Audience Fit & Invitation Ranking. FAQ berfungsi sebagai knowledge layer yang melengkapi data historis peserta/event; FAQ bukan pengganti dataset tr"
               }
             ]
           }
@@ -25851,102 +25881,102 @@
             {
               "candidate_id": "G0025",
               "rank": 1,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 6 event, registrasi terakhir 174 hari sebelum batas; 2 berformat Workshop (Q1E04, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, termasuk 2 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 174 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0200",
               "rank": 2,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 159 hari sebelum batas; belum ada riwayat format Workshop. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 159 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0010",
               "rank": 3,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 366 hari sebelum batas; belum ada riwayat format Workshop.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 366 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0008",
               "rank": 4,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 14 event, registrasi terakhir 157 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 157 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0004",
               "rank": 5,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 13 event, registrasi terakhir 135 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 135 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0007",
               "rank": 6,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.22). Riwayat tercatat: 13 event, registrasi terakhir 140 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 140 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0003",
               "rank": 7,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 142 hari sebelum batas; 3 berformat Workshop (Q1E04, Q3E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 3 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 142 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0005",
               "rank": 8,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 149 hari sebelum batas; 2 berformat Workshop (Q1E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 149 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0002",
               "rank": 9,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 161 hari sebelum batas; 3 berformat Workshop (Q1E01, Q1E04, Q3E01).",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 3 event berformat sama, dengan registrasi terakhir 161 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             },
             {
               "candidate_id": "G0031",
               "rank": 10,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 10 event, registrasi terakhir 138 hari sebelum batas; 2 berformat Workshop (Q1E01, Q1E04).",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 2 event berformat sama, dengan registrasi terakhir 138 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
               ],
-              "source": "template"
+              "source": "llm"
             }
           ],
           "references_used": [
@@ -26006,7 +26036,7 @@
             {
               "candidate_id": "G0025",
               "rank": 1,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.47); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 6 event, registrasi terakhir 174 hari sebelum batas; 2 berformat Workshop (Q1E04, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, termasuk 2 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 174 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26015,7 +26045,7 @@
             {
               "candidate_id": "G0200",
               "rank": 2,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 159 hari sebelum batas; belum ada riwayat format Workshop. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 159 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26024,7 +26054,7 @@
             {
               "candidate_id": "G0010",
               "rank": 3,
-              "reason": "Faktor model terbesar: Rata-rata jarak daftar ke hari acara (+0.48); Jeda sejak registrasi terakhir (-0.24). Riwayat tercatat: 2 event, registrasi terakhir 366 hari sebelum batas; belum ada riwayat format Workshop.",
+              "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 366 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26033,7 +26063,7 @@
             {
               "candidate_id": "G0008",
               "rank": 4,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 14 event, registrasi terakhir 157 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 157 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26042,7 +26072,7 @@
             {
               "candidate_id": "G0004",
               "rank": 5,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.21). Riwayat tercatat: 13 event, registrasi terakhir 135 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 135 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26051,7 +26081,7 @@
             {
               "candidate_id": "G0007",
               "rank": 6,
-              "reason": "Faktor model terbesar: Jumlah event berformat sama (+0.25); Jeda sejak registrasi terakhir (-0.22). Riwayat tercatat: 13 event, registrasi terakhir 140 hari sebelum batas; 4 berformat Workshop (Q1E01, Q1E04, Q3E01, dan lainnya). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh jumlah event berformat sama dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 4 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 140 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26060,7 +26090,7 @@
             {
               "candidate_id": "G0003",
               "rank": 7,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 142 hari sebelum batas; 3 berformat Workshop (Q1E04, Q3E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 3 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 142 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26069,7 +26099,7 @@
             {
               "candidate_id": "G0005",
               "rank": 8,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 149 hari sebelum batas; 2 berformat Workshop (Q1E01, Q3E04). Kedekatan topik menurut Taxonomy (bukti pendukung, bukan faktor model): child topic sama: Q3E04. Domisili tercatat sesuai lokasi target.",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 149 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26078,7 +26108,7 @@
             {
               "candidate_id": "G0002",
               "rank": 9,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.22); Kemiripan judul (+0.15). Riwayat tercatat: 12 event, registrasi terakhir 161 hari sebelum batas; 3 berformat Workshop (Q1E01, Q1E04, Q3E01).",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 3 event berformat sama, dengan registrasi terakhir 161 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26087,7 +26117,7 @@
             {
               "candidate_id": "G0031",
               "rank": 10,
-              "reason": "Faktor model terbesar: Jeda sejak registrasi terakhir (-0.21); Kemiripan judul (+0.15). Riwayat tercatat: 10 event, registrasi terakhir 138 hari sebelum batas; 2 berformat Workshop (Q1E01, Q1E04).",
+              "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 2 event berformat sama, dengan registrasi terakhir 138 hari sebelum batas H-40.",
               "reference_ids": [
                 "D08-097",
                 "D04-034"
@@ -26146,16 +26176,21 @@
         },
         "guardrail": [],
         "generation": {
-          "mode": "template",
-          "model": null,
-          "usage": null,
-          "error": "ANTHROPIC_API_KEY tidak tersedia; memakai template deterministik."
+          "mode": "llm",
+          "model": "openai/gpt-oss-120b",
+          "provider": "groq",
+          "usage": {
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 2334,
+            "output_tokens": 948
+          },
+          "error": null
         },
         "provenance": {
-          "index_version": "idx-b0a0743374cb",
+          "index_version": "idx-81af1821d366",
           "embed_model": "intfloat/multilingual-e5-base",
           "model": "M1 XGBoost (+ Frekuensi operasional)",
-          "bundle_sha256": "fd4a2deef50bcdf3",
+          "bundle_sha256": "491c10a95110e757",
           "m1_protocol": "6e2bcb09c23041be",
           "reference_date": "2026-12-20"
         }
@@ -26175,6 +26210,7 @@
       "tanggal_cocok": true,
       "hits_m1_terstruktur": 9,
       "hits_dari_deskripsi": 2,
+      "hits_deskripsi_berjudul": 9,
       "hits_frekuensi": 11,
       "pendaftar_dalam_cakupan": 38
     },
@@ -26190,6 +26226,7 @@
       "tanggal_cocok": true,
       "hits_m1_terstruktur": 9,
       "hits_dari_deskripsi": 9,
+      "hits_deskripsi_berjudul": 9,
       "hits_frekuensi": 10,
       "pendaftar_dalam_cakupan": 40
     },
@@ -26205,6 +26242,7 @@
       "tanggal_cocok": true,
       "hits_m1_terstruktur": 8,
       "hits_dari_deskripsi": 9,
+      "hits_deskripsi_berjudul": 8,
       "hits_frekuensi": 8,
       "pendaftar_dalam_cakupan": 42
     },
@@ -26220,6 +26258,7 @@
       "tanggal_cocok": true,
       "hits_m1_terstruktur": 7,
       "hits_dari_deskripsi": 5,
+      "hits_deskripsi_berjudul": 7,
       "hits_frekuensi": 7,
       "pendaftar_dalam_cakupan": 38
     },
@@ -26235,6 +26274,7 @@
       "tanggal_cocok": true,
       "hits_m1_terstruktur": 7,
       "hits_dari_deskripsi": 7,
+      "hits_deskripsi_berjudul": 7,
       "hits_frekuensi": 8,
       "pendaftar_dalam_cakupan": 33
     },
@@ -26250,6 +26290,7 @@
       "tanggal_cocok": true,
       "hits_m1_terstruktur": 5,
       "hits_dari_deskripsi": 5,
+      "hits_deskripsi_berjudul": 5,
       "hits_frekuensi": 6,
       "pendaftar_dalam_cakupan": 35
     }

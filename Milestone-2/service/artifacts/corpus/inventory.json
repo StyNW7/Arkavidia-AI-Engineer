@@ -32,10 +32,10 @@
     "group": "Company Profile & FAQ",
     "role": "Versi slide (gambar) dari company profile.",
     "pages": 5,
-    "text_pages": 5,
+    "text_pages": 0,
     "chars": 2876,
     "sha256": "b9893fdbb7f2fb8d657e9e655c9d3c4f9c6338de69fedf71aabbb1ce86848d47",
-    "status": "diindeks (VLM cache, non-kanonik)",
+    "status": "diindeks (transkripsi VLM, ditinjau manual)",
     "title": "Company Profile (versi slide)"
   },
   {

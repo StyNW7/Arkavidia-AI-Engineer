@@ -1,0 +1,3080 @@
+{
+  "run_id": "run-20261223-135821-455b39",
+  "created_utc": "2026-12-23T13:58:21+00:00",
+  "scenario": "S2",
+  "input": "Kegiatan untuk pelaku usaha yang ingin memanfaatkan AI.",
+  "status": "ready_with_assumptions",
+  "target": {
+    "fields": {
+      "audience_segment": {
+        "value": [
+          "Business Owner"
+        ],
+        "label": "Business Owner",
+        "source": "eksplisit",
+        "evidence": "kata pada input -> segmen Business Owner",
+        "chunk_ids": [
+          "D02-029",
+          "D02-028",
+          "D01-012"
+        ],
+        "confidence": "tinggi",
+        "model_feature": false,
+        "note": "Profil target event, bukan atribut individu kandidat."
+      },
+      "event_format": {
+        "value": "clinic",
+        "label": "AI Clinic / Business Consultation",
+        "source": "asumsi",
+        "evidence": "Targeting Guideline: contoh event segmen Business Owner (Q1E02, Q3E05, Q3E06) 3/3 berformat clinic",
+        "chunk_ids": [
+          "D02-029",
+          "D08-098",
+          "D06-078"
+        ],
+        "confidence": "sedang",
+        "model_feature": true,
+        "note": ""
+      },
+      "topic": {
+        "value": "5.4",
+        "label": "5.4 AI for Growth & Decision Support",
+        "source": "asumsi",
+        "evidence": "Targeting Guideline: contoh event segmen Business Owner -> Taxonomy primary topic {'5.2': 1, '5.4': 2}",
+        "chunk_ids": [
+          "D04-049",
+          "D04-035",
+          "D04-048"
+        ],
+        "confidence": "sedang",
+        "model_feature": false,
+        "note": "Parent: AI for Business & Productivity. Sekunder: -"
+      },
+      "event_title": {
+        "value": "AI for Growth & Decision Support",
+        "label": "AI for Growth & Decision Support",
+        "source": "asumsi",
+        "evidence": "nama child topic 5.4 sebagai judul kerja",
+        "chunk_ids": [
+          "D04-049",
+          "D04-035",
+          "D04-048"
+        ],
+        "confidence": "sedang",
+        "model_feature": true,
+        "note": "Judul kerja memengaruhi fitur title_similarity_max."
+      },
+      "event_date": {
+        "value": "2027-02-18",
+        "label": "2027-02-18",
+        "source": "asumsi",
+        "evidence": "tanggal tidak disebut -> acuan + 60 hari",
+        "chunk_ids": [],
+        "confidence": "rendah",
+        "model_feature": true,
+        "note": ""
+      },
+      "top_k": {
+        "value": 20,
+        "label": "20",
+        "source": "asumsi",
+        "evidence": "kuota bawaan M1 = 20",
+        "chunk_ids": [],
+        "confidence": null,
+        "model_feature": false,
+        "note": ""
+      },
+      "location": {
+        "value": null,
+        "label": "-",
+        "source": "tidak_diketahui",
+        "evidence": "lokasi tidak disebut",
+        "chunk_ids": [],
+        "confidence": null,
+        "model_feature": false,
+        "note": ""
+      },
+      "delivery_mode": {
+        "value": null,
+        "label": "-",
+        "source": "tidak_diketahui",
+        "evidence": "tidak disebut",
+        "chunk_ids": [],
+        "confidence": null,
+        "model_feature": false,
+        "note": ""
+      },
+      "unsupported_constraints": {
+        "value": null,
+        "label": "-",
+        "source": "tidak_diketahui",
+        "evidence": "-",
+        "chunk_ids": [],
+        "confidence": null,
+        "model_feature": false,
+        "note": ""
+      }
+    },
+    "assumptions": [
+      "Format diasumsikan AI Clinic / Business Consultation dari contoh event segmen Business Owner.",
+      "Topik diasumsikan 5.4 AI for Growth & Decision Support dari contoh event segmen Business Owner.",
+      "Tanggal acara: tanggal tidak disebut -> acuan + 60 hari."
+    ],
+    "clarifications": [
+      "Konfirmasi format: apakah AI Clinic / Business Consultation sesuai?"
+    ],
+    "unsupported": [],
+    "unknown_terms": [],
+    "notes": []
+  },
+  "retrieval": {
+    "audience": {
+      "query": "segmen audience Business Owner: definisi, karakteristik kebutuhan, dan contoh event relevan",
+      "value": "Business Owner",
+      "rows": [
+        {
+          "chunk_id": "D02-024",
+          "dense": 0.876638,
+          "bm25": 13.957972,
+          "rrf": 0.032787,
+          "routed": true,
+          "score": 0.04918,
+          "rank": 1,
+          "supported": false,
+          "support_reason": "tidak mendefinisikan segmen Business Owner",
+          "query": "segmen audience Business Owner: definisi, karakteristik kebutuhan, dan contoh event relevan",
+          "citation": "[D02-024] Audience Targetting Guideline_Telkom AI Connect Program · 2. Kategori Audience · hlm. 1–2",
+          "doc_title": "Audience Targeting Guideline",
+          "section": "2. Kategori Audience",
+          "pages": "hlm. 1–2",
+          "snippet": "2. Kategori Audience Segmen Definisi Karakteristik / Kebutuhan Contoh Event yang Relevan Student Pelajar atau mahasiswa yang berorientasi pada pembelajaran dan pengembangan kompetensi. Memiliki kebutuhan untuk memperoleh pengetahuan dasar hingga terapan; tertarik pada pengembanga"
+        },
+        {
+          "chunk_id": "D02-029",
+          "dense": 0.864205,
+          "bm25": 9.254381,
+          "rrf": 0.032002,
+          "routed": true,
+          "score": 0.048003,
+          "rank": 2,
+          "supported": true,
+          "support_reason": "mendefinisikan segmen Business Owner (cari audience)",
+          "query": "segmen audience Business Owner: definisi, karakteristik kebutuhan, dan contoh event relevan",
+          "citation": "[D02-029] Audience Targetting Guideline_Telkom AI Connect Program · 4. Contoh Pemetaan Target Event · hlm. 3",
+          "doc_title": "Audience Targeting Guideline",
+          "section": "4. Contoh Pemetaan Target Event",
+          "pages": "hlm. 3",
+          "snippet": "Business owner yang ingin menerapkan AI untuk pertumbuhan bisnis Business Owner Cari audience dengan riwayat pada AI Clinic, business problem solving, growth, monetization, atau business-oriented AI events. Mahasiswa yang mempersiapkan karier di era AI Student Cari audience denga"
+        },
+        {
+          "chunk_id": "D02-023",
+          "dense": 0.846137,
+          "bm25": 11.431977,
+          "rrf": 0.031054,
+          "routed": true,
+          "score": 0.046582,
+          "rank": 3,
+          "supported": false,
+          "support_reason": "tidak mendefinisikan segmen Business Owner",
+          "query": "segmen audience Business Owner: definisi, karakteristik kebutuhan, dan contoh event relevan",
+          "citation": "[D02-023] Audience Targetting Guideline_Telkom AI Connect Program · 1. Definisi Target Audience · hlm. 1",
+          "doc_title": "Audience Targeting Guideline",
+          "section": "1. Definisi Target Audience",
+          "pages": "hlm. 1",
+          "snippet": "1. Definisi Target Audience Target audience adalah kelompok individu yang secara konseptual menjadi sasaran utama suatu event berdasarkan kebutuhan, minat, aktivitas, konteks pekerjaan atau pembelajaran, serta karakteristik lain yang relevan dengan tujuan event. Target audience d"
+        },
+        {
+          "chunk_id": "D02-028",
+          "dense": 0.854563,
+          "bm25": 9.148731,
+          "rrf": 0.03101,
+          "routed": true,
+          "score": 0.046514,
+          "rank": 4,
+          "supported": true,
+          "support_reason": "mendefinisikan segmen Business Owner (kategori, indikasi relevansi)",
+          "query": "segmen audience Business Owner: definisi, karakteristik kebutuhan, dan contoh event relevan",
+          "citation": "[D02-028] Audience Targetting Guideline_Telkom AI Connect Program · 4. Contoh Pemetaan Target Event · hlm. 3",
+          "doc_title": "Audience Targeting Guideline",
+          "section": "4. Contoh Pemetaan Target Event",
+          "pages": "hlm. 3",
+          "snippet": "4. Contoh Pemetaan Target Event Contoh Target Kategori Utama Indikasi Relevansi Developer / Technical di Bandung Developer / Technical Prioritaskan audience dengan pola partisipasi pada event coding, technical workshop, startup, atau topik teknologi terapan. Lokasi hanya digunaka"
+        },
+        {
+          "chunk_id": "D01-012",
+          "dense": 0.857402,
+          "bm25": 6.116782,
+          "rrf": 0.030366,
+          "routed": true,
+          "score": 0.045549,
+          "rank": 5,
+          "supported": true,
+          "support_reason": "mendefinisikan segmen Business Owner (segmen, kebutuhan)",
+          "query": "segmen audience Business Owner: definisi, karakteristik kebutuhan, dan contoh event relevan",
+          "citation": "[D01-012] Audience Invitation Strategy Guideline_Telkom AI Connect Program · 7. Target Audience sebagai Input Event · hlm. 4–5",
+          "doc_title": "Audience & Invitation Strategy Guideline",
+          "section": "7. Target Audience sebagai Input Event",
+          "pages": "hlm. 4–5",
+          "snippet": "7. Target Audience sebagai Input Event Target audience dapat dinyatakan secara deskriptif, misalnya “Developer / Technical di Bandung”. Pernyataan tersebut diperlakukan sebagai target profile, bukan sebagai bukti bahwa historical guest tertentu benar-benar memiliki profesi terseb"
+        },
+        {
+          "chunk_id": "D02-025",
+          "dense": 0.855577,
+          "bm25": 4.91003,
+          "rrf": 0.02971,
+          "routed": true,
+          "score": 0.044564,
+          "rank": 6,
+          "supported": true,
+          "support_reason": "mendefinisikan segmen Business Owner (cenderung tertarik)",
+          "query": "segmen audience Business Owner: definisi, karakteristik kebutuhan, dan contoh event relevan",
+          "citation": "[D02-025] Audience Targetting Guideline_Telkom AI Connect Program · 2. Kategori Audience · hlm. 1–2",
+          "doc_title": "Audience Targeting Guideline",
+          "section": "2. Kategori Audience",
+          "pages": "hlm. 1–2",
+          "snippet": "Creative AI; AI for Content Ideation; AI-Assisted Content Production; Creator Economy. Developer / Technical Individu dengan minat atau aktivitas yang berkaitan dengan pengembangan teknologi, pemrograman, engineering, atau solusi teknis. Cenderung tertarik pada coding, AI applica"
+        }
+      ]
+    },
+    "format": {
+      "query": "format kegiatan AI Clinic / Business Consultation: pengertian dan karakteristik program",
+      "value": "clinic",
+      "rows": [
+        {
+          "chunk_id": "D07-088",
+          "dense": 0.884161,
+          "bm25": 8.67224,
+          "rrf": 0.032002,
+          "routed": true,
+          "score": 0.048003,
+          "rank": 1,
+          "supported": false,
+          "support_reason": "tidak menjelaskan format clinic (nama: ['ai clinic', 'clinic'], penjelas: ['bisnis'])",
+          "query": "format kegiatan AI Clinic / Business Consultation: pengertian dan karakteristik program",
+          "citation": "[D07-088] INT_ ToR How AI Fits You (Q3 Event) (3) · 3. Format Program · hlm. 3",
+          "doc_title": "ToR AI Connect Bandung: How AI Fits You (Q3 2026)",
+          "section": "3. Format Program",
+          "pages": "hlm. 3",
+          "snippet": "AI Clinic for Business: Tech for Growth: Build Smarter Solutions Coaching clinic yang berfokus pada implementasi teknologi dan AI untuk product development, validasi solusi, serta pengembangan use case sesuai kebutuhan bisnis startup. AI Clinic for Business: Grow Your Business: U"
+        },
+        {
+          "chunk_id": "D08-099",
+          "dense": 0.878281,
+          "bm25": 10.289875,
+          "rrf": 0.031778,
+          "routed": true,
+          "score": 0.047667,
+          "rank": 2,
+          "supported": false,
+          "support_reason": "tidak menjelaskan format clinic (nama: ['ai clinic', 'clinic'], penjelas: ['bisnis'])",
+          "query": "format kegiatan AI Clinic / Business Consultation: pengertian dan karakteristik program",
+          "citation": "[D08-099] Program Types Guideline_Telkom AI Connect Program · 2. Jenis Event / Program · hlm. 1–2",
+          "doc_title": "Program Types Guideline",
+          "section": "2. Jenis Event / Program",
+          "pages": "hlm. 1–2",
+          "snippet": "Catatan: 2. Karakteristik Program Lintas Format Rangkaian Telkom AI Connect menggunakan beberapa format dengan tujuan dan pola interaksi yang berbeda. Digital Talks berorientasi pada edukasi dan awareness; AI Connect berorientasi pada pembelajaran aplikatif; AI Clinic for Busines"
+        },
+        {
+          "chunk_id": "D08-098",
+          "dense": 0.902831,
+          "bm25": 6.512188,
+          "rrf": 0.031545,
+          "routed": true,
+          "score": 0.047317,
+          "rank": 3,
+          "supported": true,
+          "support_reason": "menyebut ['ai clinic', 'clinic'] dan menjelaskan karakteristik (1-on-1, konsultatif, permasalahan)",
+          "query": "format kegiatan AI Clinic / Business Consultation: pengertian dan karakteristik program",
+          "citation": "[D08-098] Program Types Guideline_Telkom AI Connect Program · 2. Jenis Event / Program · hlm. 1–2",
+          "doc_title": "Program Types Guideline",
+          "section": "2. Jenis Event / Program",
+          "pages": "hlm. 1–2",
+          "snippet": "Production; AI Coding – Build Your Best Startup. AI Clinic for Business Konsultasi bisnis 1-on-1 dengan expert Kegiatan konsultatif yang berfokus pada permasalahan nyata, kebutuhan pemanfaatan AI, dan pengembangan atau pertumbuhan usaha. AI Clinic for Business: Solving Real Busin"
+        },
+        {
+          "chunk_id": "D08-097",
+          "dense": 0.878581,
+          "bm25": 8.205652,
+          "rrf": 0.031498,
+          "routed": true,
+          "score": 0.047247,
+          "rank": 4,
+          "supported": false,
+          "support_reason": "tidak menjelaskan format clinic (nama: -, penjelas: -)",
+          "query": "format kegiatan AI Clinic / Business Consultation: pengertian dan karakteristik program",
+          "citation": "[D08-097] Program Types Guideline_Telkom AI Connect Program · 2. Jenis Event / Program · hlm. 1–2",
+          "doc_title": "Program Types Guideline",
+          "section": "2. Jenis Event / Program",
+          "pages": "hlm. 1–2",
+          "snippet": "2. Jenis Event / Program Nama Event / Program Jenis kegiatan Pengertian / karakteristik utama Contoh event Digital Talks Seminar atau Webinar Kegiatan edukatif, umumnya berbentuk webinar/online, untuk menyampaikan pengetahuan dan wawasan mengenai AI, kreativitas, creator economy,"
+        },
+        {
+          "chunk_id": "D06-078",
+          "dense": 0.874554,
+          "bm25": 8.129885,
+          "rrf": 0.030777,
+          "routed": true,
+          "score": 0.046165,
+          "rank": 5,
+          "supported": true,
+          "support_reason": "menyebut ['ai clinic', 'clinic'] dan menjelaskan karakteristik (permasalahan, bisnis, usaha)",
+          "query": "format kegiatan AI Clinic / Business Consultation: pengertian dan karakteristik program",
+          "citation": "[D06-078] INT_ ToR AI Connect Bandung · 3. Format Program · hlm. 3–4",
+          "doc_title": "ToR AI Connect Bandung: From Idea to Income (Q1 2026)",
+          "section": "3. Format Program",
+          "pages": "hlm. 3–4",
+          "snippet": "3. Format Program AI Connect: From Zero to Idea – AI for Content Ideation & Creative Thinking Kegiatan berbentuk workshop interaktif yang berfokus pada pengembangan ide konten menggunakan AI sebagai creative partner. Peserta diajak memahami peran AI dalam proses kreatif, menemuka"
+        },
+        {
+          "chunk_id": "D07-087",
+          "dense": 0.86181,
+          "bm25": 7.108882,
+          "rrf": 0.029877,
+          "routed": true,
+          "score": 0.044816,
+          "rank": 6,
+          "supported": false,
+          "support_reason": "tidak menjelaskan format clinic (nama: ['ai clinic', 'clinic'], penjelas: ['bisnis'])",
+          "query": "format kegiatan AI Clinic / Business Consultation: pengertian dan karakteristik program",
+          "citation": "[D07-087] INT_ ToR How AI Fits You (Q3 Event) (3) · 3. Format Program · hlm. 3",
+          "doc_title": "ToR AI Connect Bandung: How AI Fits You (Q3 2026)",
+          "section": "3. Format Program",
+          "pages": "hlm. 3",
+          "snippet": "Digital Talks: AI Forum: Where Innovation Meets Business Panel discussion bersama startup AI dan pelaku industri mengenai implementasi AI, peluang bisnis, tantangan adopsi, serta perkembangan AI di berbagai sektor industri. Digital Talks: AI Coding: Build Your Best Startup Hands-"
+        }
+      ]
+    },
+    "topic": {
+      "query": "topik 5.4 AI for Growth & Decision Support: Pemanfaatan AI untuk pertumbuhan, analisis, rekomendasi, dan dukungan keputusan.",
+      "value": "5.4",
+      "rows": [
+        {
+          "chunk_id": "D04-049",
+          "dense": 0.845744,
+          "bm25": 20.843714,
+          "rrf": 0.032522,
+          "routed": true,
+          "score": 0.048784,
+          "rank": 1,
+          "supported": true,
+          "support_reason": "memuat kode 5.4",
+          "query": "topik 5.4 AI for Growth & Decision Support: Pemanfaatan AI untuk pertumbuhan, analisis, rekomendasi, dan dukungan keputusan.",
+          "citation": "[D04-049] Event Topic Taxonomy_Telkom AI Connect Program · 5. Pemetaan Event Telkom AI Connect ke Taxonomy · hlm. 5–8",
+          "doc_title": "Event Topic Taxonomy",
+          "section": "5. Pemetaan Event Telkom AI Connect ke Taxonomy",
+          "pages": "hlm. 5–8",
+          "snippet": "Q3E05 AI Clinic for Business: Tech for Growth – Build Smarter Solutions 5.4 AI for Growth & Decision Support 5.2 AI Business Use Cases; 8.4 AI Implementation & Adoption Penerapan teknologi untuk menyelesaikan kebutuhan pertumbuhan bisnis. Q3E06 AI Clinic for Business: Grow Your B"
+        },
+        {
+          "chunk_id": "D04-035",
+          "dense": 0.84161,
+          "bm25": 28.114563,
+          "rrf": 0.032266,
+          "routed": true,
+          "score": 0.0484,
+          "rank": 2,
+          "supported": true,
+          "support_reason": "memuat kode 5.4",
+          "query": "topik 5.4 AI for Growth & Decision Support: Pemanfaatan AI untuk pertumbuhan, analisis, rekomendasi, dan dukungan keputusan.",
+          "citation": "[D04-035] Event Topic Taxonomy_Telkom AI Connect Program · 2. Taxonomy Topik AI · hlm. 1–4",
+          "doc_title": "Event Topic Taxonomy",
+          "section": "2. Taxonomy Topik AI",
+          "pages": "hlm. 1–4",
+          "snippet": "5. AI for Business & Productivity 5.1 AI for Workplace Productivity Pemanfaatan AI untuk efisiensi pekerjaan, knowledge work, dan produktivitas individu/tim. 5.2 AI Business Use Cases Identifikasi dan penerapan use case AI untuk permasalahan bisnis. 5.3 AI Strategy & Transformati"
+        },
+        {
+          "chunk_id": "D04-037",
+          "dense": 0.844032,
+          "bm25": 13.385723,
+          "rrf": 0.031754,
+          "routed": true,
+          "score": 0.047631,
+          "rank": 3,
+          "supported": false,
+          "support_reason": "tidak membahas topik 5.4 AI for Growth & Decision Support",
+          "query": "topik 5.4 AI for Growth & Decision Support: Pemanfaatan AI untuk pertumbuhan, analisis, rekomendasi, dan dukungan keputusan.",
+          "citation": "[D04-037] Event Topic Taxonomy_Telkom AI Connect Program · 2. Taxonomy Topik AI · hlm. 1–4",
+          "doc_title": "Event Topic Taxonomy",
+          "section": "2. Taxonomy Topik AI",
+          "pages": "hlm. 1–4",
+          "snippet": "8.3 AI Entrepreneurship & Startup Pemanfaatan AI untuk membangun, mengembangkan, dan menskalakan bisnis atau startup. 8.4 AI Implementation & Adoption Implementasi, integrasi, change management, dan adopsi solusi AI. 9. AI Data & Analytics 9.1 Data Foundations for AI Data prepara"
+        },
+        {
+          "chunk_id": "D04-048",
+          "dense": 0.834469,
+          "bm25": 13.828715,
+          "rrf": 0.030579,
+          "routed": true,
+          "score": 0.045868,
+          "rank": 4,
+          "supported": true,
+          "support_reason": "memuat kode 5.4",
+          "query": "topik 5.4 AI for Growth & Decision Support: Pemanfaatan AI untuk pertumbuhan, analisis, rekomendasi, dan dukungan keputusan.",
+          "citation": "[D04-048] Event Topic Taxonomy_Telkom AI Connect Program · 5. Pemetaan Event Telkom AI Connect ke Taxonomy · hlm. 5–8",
+          "doc_title": "Event Topic Taxonomy",
+          "section": "5. Pemetaan Event Telkom AI Connect ke Taxonomy",
+          "pages": "hlm. 5–8",
+          "snippet": "Q3E03 Digital Talks: AI Forum – Where Innovation Meets Business 8.2 AI Product Ideation 5.2 AI Business Use Cases; 8.3 AI Entrepreneurship & Startup Pertemuan antara inovasi dan kebutuhan bisnis, termasuk eksplorasi ide dan peluang. Q3E04 Digital Talks: AI Coding – Build Your Bes"
+        },
+        {
+          "chunk_id": "D04-047",
+          "dense": 0.837944,
+          "bm25": 10.616246,
+          "rrf": 0.03055,
+          "routed": true,
+          "score": 0.045826,
+          "rank": 5,
+          "supported": true,
+          "support_reason": "memuat kode 5.4",
+          "query": "topik 5.4 AI for Growth & Decision Support: Pemanfaatan AI untuk pertumbuhan, analisis, rekomendasi, dan dukungan keputusan.",
+          "citation": "[D04-047] Event Topic Taxonomy_Telkom AI Connect Program · 5. Pemetaan Event Telkom AI Connect ke Taxonomy · hlm. 5–8",
+          "doc_title": "Event Topic Taxonomy",
+          "section": "5. Pemetaan Event Telkom AI Connect ke Taxonomy",
+          "pages": "hlm. 5–8",
+          "snippet": "Q3E01 Digital Talks: AI Compass – Navigating the Future of Business 5.3 AI Strategy & Transformation 5.4 AI for Growth & Decision Support; 8.4 AI Implementation & Adoption Mengarahkan organisasi/bisnis dalam memahami peluang dan arah adopsi AI. Q3E02 Digital Talks: AI Opportunity"
+        },
+        {
+          "chunk_id": "D07-088",
+          "dense": 0.836133,
+          "bm25": 9.574703,
+          "rrf": 0.029437,
+          "routed": true,
+          "score": 0.044156,
+          "rank": 6,
+          "supported": false,
+          "support_reason": "tidak membahas topik 5.4 AI for Growth & Decision Support",
+          "query": "topik 5.4 AI for Growth & Decision Support: Pemanfaatan AI untuk pertumbuhan, analisis, rekomendasi, dan dukungan keputusan.",
+          "citation": "[D07-088] INT_ ToR How AI Fits You (Q3 Event) (3) · 3. Format Program · hlm. 3",
+          "doc_title": "ToR AI Connect Bandung: How AI Fits You (Q3 2026)",
+          "section": "3. Format Program",
+          "pages": "hlm. 3",
+          "snippet": "AI Clinic for Business: Tech for Growth: Build Smarter Solutions Coaching clinic yang berfokus pada implementasi teknologi dan AI untuk product development, validasi solusi, serta pengembangan use case sesuai kebutuhan bisnis startup. AI Clinic for Business: Grow Your Business: U"
+        }
+      ]
+    }
+  },
+  "model_input": {
+    "event_id": "M2-NEW",
+    "event_date": "2027-02-18",
+    "event_format": "clinic",
+    "title": "AI for Growth & Decision Support",
+    "top_k": 20
+  },
+  "scoring": {
+    "event_date": "2027-02-18",
+    "cutoff": "2027-01-09",
+    "fit_until": "2026-03-07",
+    "trained_model": "XGBoost",
+    "operational_model": "Frekuensi",
+    "top_k": 20,
+    "location": null,
+    "location_policy": "none",
+    "n_candidates": 253,
+    "provisional": false,
+    "primary_method": "XGBoost",
+    "n_shown": 20,
+    "n_domicile_match": null,
+    "n_domicile_match_in_top": null,
+    "overlap_with_operational": 7,
+    "n_limited_history_in_top": 0
+  },
+  "ranking": [
+    {
+      "display_rank": 1,
+      "rank": 1,
+      "pid": "G0200",
+      "score": 0.288243,
+      "percentile": 1.0,
+      "operational_rank": 139,
+      "prior_count": 2,
+      "recency_days": 143,
+      "recent_90_count": 0,
+      "same_format_count": 1,
+      "title_similarity_max": 0.125,
+      "domicile": "Bandung",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 0,
+      "factors": [
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.4778
+        },
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2056
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.2003
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1213
+        }
+      ],
+      "history": [
+        {
+          "event": "Q3E03",
+          "title": "Digital Talks: AI Forum – Where Innovation Meets Business",
+          "format": "panel",
+          "date": "2026-09-06",
+          "topic": "8.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 2,
+      "rank": 2,
+      "pid": "G0010",
+      "score": 0.254087,
+      "percentile": 0.996047,
+      "operational_rank": 167,
+      "prior_count": 2,
+      "recency_days": 350,
+      "recent_90_count": 0,
+      "same_format_count": 0,
+      "title_similarity_max": 0.0,
+      "domicile": "Surabaya",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 0,
+      "topic_same_parent": 0,
+      "factors": [
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.4792
+        },
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2422
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.2003
+        },
+        {
+          "feature": "recent_90_count",
+          "label": "Aktivitas 90 hari terakhir",
+          "contribution": -0.0835
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E03",
+          "title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential",
+          "format": "webinar",
+          "date": "2025-11-07",
+          "topic": "2.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E07",
+          "title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+          "format": "webinar",
+          "date": "2026-03-01",
+          "topic": "7.1",
+          "relation": "different_parent",
+          "same_format": false
+        }
+      ]
+    },
+    {
+      "display_rank": 3,
+      "rank": 3,
+      "pid": "G0025",
+      "score": 0.252556,
+      "percentile": 0.992095,
+      "operational_rank": 45,
+      "prior_count": 6,
+      "recency_days": 158,
+      "recent_90_count": 0,
+      "same_format_count": 0,
+      "title_similarity_max": 0.0,
+      "domicile": "Bandung",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 0,
+      "topic_same_parent": 0,
+      "factors": [
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.4745
+        },
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2748
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.2295
+        },
+        {
+          "feature": "recent_90_count",
+          "label": "Aktivitas 90 hari terakhir",
+          "contribution": -0.0835
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E05",
+          "title": "Digital Talks: AI & the Creator Economy – How AI Reshapes Creative Work",
+          "format": "webinar",
+          "date": "2026-02-14",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E06",
+          "title": "AI Connect: From Content to Income – AI for Monetization & Gig Readiness",
+          "format": "learning",
+          "date": "2026-02-21",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E07",
+          "title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+          "format": "webinar",
+          "date": "2026-03-01",
+          "topic": "7.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E04",
+          "title": "AI Connect: AI Coding – Build Your Best Startup",
+          "format": "workshop",
+          "date": "2026-09-07",
+          "topic": "4.1",
+          "relation": "different_parent",
+          "same_format": false
+        }
+      ]
+    },
+    {
+      "display_rank": 4,
+      "rank": 4,
+      "pid": "G0006",
+      "score": 0.216494,
+      "percentile": 0.988142,
+      "operational_rank": 1,
+      "prior_count": 14,
+      "recency_days": 126,
+      "recent_90_count": 0,
+      "same_format_count": 3,
+      "title_similarity_max": 0.142857,
+      "domicile": "Semarang",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 2,
+      "topic_same_parent": 2,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.0976
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E03",
+          "title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential",
+          "format": "webinar",
+          "date": "2025-11-07",
+          "topic": "2.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E04",
+          "title": "Digital Talks: AI & Society – How Technology Shapes Our Lives",
+          "format": "webinar",
+          "date": "2025-11-08",
+          "topic": "7.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E05",
+          "title": "Digital Talks: Demystifying AI – What It Means for Us",
+          "format": "webinar",
+          "date": "2025-11-09",
+          "topic": "1.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E03",
+          "title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+          "format": "webinar",
+          "date": "2026-02-07",
+          "topic": "6.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E05",
+          "title": "Digital Talks: AI & the Creator Economy – How AI Reshapes Creative Work",
+          "format": "webinar",
+          "date": "2026-02-14",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E07",
+          "title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+          "format": "webinar",
+          "date": "2026-03-01",
+          "topic": "7.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E08",
+          "title": "Digital Talks: Next-Gen Digital Talent – Preparing for AI-Powered Careers",
+          "format": "webinar",
+          "date": "2026-03-07",
+          "topic": "6.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E01",
+          "title": "AI Connect: AI Compass – Navigating the Future of Business",
+          "format": "workshop",
+          "date": "2026-08-22",
+          "topic": "5.3",
+          "relation": "same_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E02",
+          "title": "Digital Talks: AI Opportunity – Discovering AI Use Case",
+          "format": "webinar",
+          "date": "2026-08-29",
+          "topic": "8.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 5,
+      "rank": 5,
+      "pid": "G0004",
+      "score": 0.216494,
+      "percentile": 0.98419,
+      "operational_rank": 3,
+      "prior_count": 13,
+      "recency_days": 119,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.125,
+      "domicile": "Pekanbaru",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 2,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.0976
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E05",
+          "title": "Digital Talks: Demystifying AI – What It Means for Us",
+          "format": "webinar",
+          "date": "2025-11-09",
+          "topic": "1.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E06",
+          "title": "AI Connect – AI & The Future of Work: How AI Transforms the Way We Learn, Work, and Create Value",
+          "format": "panel",
+          "date": "2025-11-13",
+          "topic": "6.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E01",
+          "title": "AI Connect: From Zero to Idea – AI for Content Ideation & Creative Thinking",
+          "format": "workshop",
+          "date": "2026-01-29",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E06",
+          "title": "AI Connect: From Content to Income – AI for Monetization & Gig Readiness",
+          "format": "learning",
+          "date": "2026-02-21",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E07",
+          "title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+          "format": "webinar",
+          "date": "2026-03-01",
+          "topic": "7.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E01",
+          "title": "AI Connect: AI Compass – Navigating the Future of Business",
+          "format": "workshop",
+          "date": "2026-08-22",
+          "topic": "5.3",
+          "relation": "same_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E03",
+          "title": "Digital Talks: AI Forum – Where Innovation Meets Business",
+          "format": "panel",
+          "date": "2026-09-06",
+          "topic": "8.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E04",
+          "title": "AI Connect: AI Coding – Build Your Best Startup",
+          "format": "workshop",
+          "date": "2026-09-07",
+          "topic": "4.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 6,
+      "rank": 6,
+      "pid": "G0007",
+      "score": 0.216494,
+      "percentile": 0.980237,
+      "operational_rank": 4,
+      "prior_count": 13,
+      "recency_days": 124,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.142857,
+      "domicile": "Yogyakarta",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 2,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.1027
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E03",
+          "title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential",
+          "format": "webinar",
+          "date": "2025-11-07",
+          "topic": "2.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E05",
+          "title": "Digital Talks: Demystifying AI – What It Means for Us",
+          "format": "webinar",
+          "date": "2025-11-09",
+          "topic": "1.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E01",
+          "title": "AI Connect: From Zero to Idea – AI for Content Ideation & Creative Thinking",
+          "format": "workshop",
+          "date": "2026-01-29",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E03",
+          "title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+          "format": "webinar",
+          "date": "2026-02-07",
+          "topic": "6.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E08",
+          "title": "Digital Talks: Next-Gen Digital Talent – Preparing for AI-Powered Careers",
+          "format": "webinar",
+          "date": "2026-03-07",
+          "topic": "6.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E01",
+          "title": "AI Connect: AI Compass – Navigating the Future of Business",
+          "format": "workshop",
+          "date": "2026-08-22",
+          "topic": "5.3",
+          "relation": "same_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E02",
+          "title": "Digital Talks: AI Opportunity – Discovering AI Use Case",
+          "format": "webinar",
+          "date": "2026-08-29",
+          "topic": "8.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E03",
+          "title": "Digital Talks: AI Forum – Where Innovation Meets Business",
+          "format": "panel",
+          "date": "2026-09-06",
+          "topic": "8.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E04",
+          "title": "AI Connect: AI Coding – Build Your Best Startup",
+          "format": "workshop",
+          "date": "2026-09-07",
+          "topic": "4.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 7,
+      "rank": 7,
+      "pid": "G0003",
+      "score": 0.216494,
+      "percentile": 0.976285,
+      "operational_rank": 5,
+      "prior_count": 12,
+      "recency_days": 126,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.142857,
+      "domicile": "Yogyakarta",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 2,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.1027
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E03",
+          "title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential",
+          "format": "webinar",
+          "date": "2025-11-07",
+          "topic": "2.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E05",
+          "title": "Digital Talks: Demystifying AI – What It Means for Us",
+          "format": "webinar",
+          "date": "2025-11-09",
+          "topic": "1.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E06",
+          "title": "AI Connect – AI & The Future of Work: How AI Transforms the Way We Learn, Work, and Create Value",
+          "format": "panel",
+          "date": "2025-11-13",
+          "topic": "6.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E03",
+          "title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+          "format": "webinar",
+          "date": "2026-02-07",
+          "topic": "6.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E01",
+          "title": "AI Connect: AI Compass – Navigating the Future of Business",
+          "format": "workshop",
+          "date": "2026-08-22",
+          "topic": "5.3",
+          "relation": "same_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E02",
+          "title": "Digital Talks: AI Opportunity – Discovering AI Use Case",
+          "format": "webinar",
+          "date": "2026-08-29",
+          "topic": "8.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E04",
+          "title": "AI Connect: AI Coding – Build Your Best Startup",
+          "format": "workshop",
+          "date": "2026-09-07",
+          "topic": "4.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 8,
+      "rank": 8,
+      "pid": "G0002",
+      "score": 0.216494,
+      "percentile": 0.972332,
+      "operational_rank": 7,
+      "prior_count": 12,
+      "recency_days": 145,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.125,
+      "domicile": "Yogyakarta",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 2,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.0889
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E01",
+          "title": "AI Connect: From Zero to Idea – AI for Content Ideation & Creative Thinking",
+          "format": "workshop",
+          "date": "2026-01-29",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E03",
+          "title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+          "format": "webinar",
+          "date": "2026-02-07",
+          "topic": "6.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E05",
+          "title": "Digital Talks: AI & the Creator Economy – How AI Reshapes Creative Work",
+          "format": "webinar",
+          "date": "2026-02-14",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E06",
+          "title": "AI Connect: From Content to Income – AI for Monetization & Gig Readiness",
+          "format": "learning",
+          "date": "2026-02-21",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E08",
+          "title": "Digital Talks: Next-Gen Digital Talent – Preparing for AI-Powered Careers",
+          "format": "webinar",
+          "date": "2026-03-07",
+          "topic": "6.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E01",
+          "title": "AI Connect: AI Compass – Navigating the Future of Business",
+          "format": "workshop",
+          "date": "2026-08-22",
+          "topic": "5.3",
+          "relation": "same_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E02",
+          "title": "Digital Talks: AI Opportunity – Discovering AI Use Case",
+          "format": "webinar",
+          "date": "2026-08-29",
+          "topic": "8.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E03",
+          "title": "Digital Talks: AI Forum – Where Innovation Meets Business",
+          "format": "panel",
+          "date": "2026-09-06",
+          "topic": "8.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 9,
+      "rank": 9,
+      "pid": "G0069",
+      "score": 0.216494,
+      "percentile": 0.968379,
+      "operational_rank": 11,
+      "prior_count": 10,
+      "recency_days": 146,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.125,
+      "domicile": "Denpasar",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 2,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.1027
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E03",
+          "title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential",
+          "format": "webinar",
+          "date": "2025-11-07",
+          "topic": "2.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E05",
+          "title": "Digital Talks: Demystifying AI – What It Means for Us",
+          "format": "webinar",
+          "date": "2025-11-09",
+          "topic": "1.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E06",
+          "title": "AI Connect – AI & The Future of Work: How AI Transforms the Way We Learn, Work, and Create Value",
+          "format": "panel",
+          "date": "2025-11-13",
+          "topic": "6.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E01",
+          "title": "AI Connect: From Zero to Idea – AI for Content Ideation & Creative Thinking",
+          "format": "workshop",
+          "date": "2026-01-29",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E06",
+          "title": "AI Connect: From Content to Income – AI for Monetization & Gig Readiness",
+          "format": "learning",
+          "date": "2026-02-21",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E07",
+          "title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+          "format": "webinar",
+          "date": "2026-03-01",
+          "topic": "7.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E01",
+          "title": "AI Connect: AI Compass – Navigating the Future of Business",
+          "format": "workshop",
+          "date": "2026-08-22",
+          "topic": "5.3",
+          "relation": "same_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 10,
+      "rank": 10,
+      "pid": "G0009",
+      "score": 0.216494,
+      "percentile": 0.964427,
+      "operational_rank": 14,
+      "prior_count": 9,
+      "recency_days": 130,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.125,
+      "domicile": "Surabaya",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.0976
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E06",
+          "title": "AI Connect – AI & The Future of Work: How AI Transforms the Way We Learn, Work, and Create Value",
+          "format": "panel",
+          "date": "2025-11-13",
+          "topic": "6.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E05",
+          "title": "Digital Talks: AI & the Creator Economy – How AI Reshapes Creative Work",
+          "format": "webinar",
+          "date": "2026-02-14",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E07",
+          "title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+          "format": "webinar",
+          "date": "2026-03-01",
+          "topic": "7.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E02",
+          "title": "Digital Talks: AI Opportunity – Discovering AI Use Case",
+          "format": "webinar",
+          "date": "2026-08-29",
+          "topic": "8.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 11,
+      "rank": 11,
+      "pid": "G0036",
+      "score": 0.216494,
+      "percentile": 0.960474,
+      "operational_rank": 23,
+      "prior_count": 7,
+      "recency_days": 130,
+      "recent_90_count": 0,
+      "same_format_count": 3,
+      "title_similarity_max": 0.142857,
+      "domicile": "Semarang",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 2,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2184
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.1027
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E03",
+          "title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential",
+          "format": "webinar",
+          "date": "2025-11-07",
+          "topic": "2.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E02",
+          "title": "Digital Talks: AI Opportunity – Discovering AI Use Case",
+          "format": "webinar",
+          "date": "2026-08-29",
+          "topic": "8.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E03",
+          "title": "Digital Talks: AI Forum – Where Innovation Meets Business",
+          "format": "panel",
+          "date": "2026-09-06",
+          "topic": "8.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 12,
+      "rank": 12,
+      "pid": "G0049",
+      "score": 0.216494,
+      "percentile": 0.956522,
+      "operational_rank": 24,
+      "prior_count": 7,
+      "recency_days": 130,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.142857,
+      "domicile": "Jakarta",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 2,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "same_format_ratio",
+          "label": "Proporsi event berformat sama",
+          "contribution": 0.0747
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E07",
+          "title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+          "format": "webinar",
+          "date": "2026-03-01",
+          "topic": "7.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E01",
+          "title": "AI Connect: AI Compass – Navigating the Future of Business",
+          "format": "workshop",
+          "date": "2026-08-22",
+          "topic": "5.3",
+          "relation": "same_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 13,
+      "rank": 13,
+      "pid": "G0014",
+      "score": 0.216494,
+      "percentile": 0.952569,
+      "operational_rank": 29,
+      "prior_count": 7,
+      "recency_days": 152,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.125,
+      "domicile": "Jakarta",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.1027
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E05",
+          "title": "Digital Talks: Demystifying AI – What It Means for Us",
+          "format": "webinar",
+          "date": "2025-11-09",
+          "topic": "1.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E03",
+          "title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+          "format": "webinar",
+          "date": "2026-02-07",
+          "topic": "6.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E04",
+          "title": "AI Connect: From Idea to Content – AI-Assisted Content Production",
+          "format": "workshop",
+          "date": "2026-02-08",
+          "topic": "3.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E05",
+          "title": "Digital Talks: AI & the Creator Economy – How AI Reshapes Creative Work",
+          "format": "webinar",
+          "date": "2026-02-14",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E06",
+          "title": "AI Connect: From Content to Income – AI for Monetization & Gig Readiness",
+          "format": "learning",
+          "date": "2026-02-21",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 14,
+      "rank": 14,
+      "pid": "G0139",
+      "score": 0.216494,
+      "percentile": 0.948617,
+      "operational_rank": 35,
+      "prior_count": 6,
+      "recency_days": 125,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.142857,
+      "domicile": "Depok",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2124
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "same_format_ratio",
+          "label": "Proporsi event berformat sama",
+          "contribution": 0.0747
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E03",
+          "title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+          "format": "webinar",
+          "date": "2026-02-07",
+          "topic": "6.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E03",
+          "title": "Digital Talks: AI Forum – Where Innovation Meets Business",
+          "format": "panel",
+          "date": "2026-09-06",
+          "topic": "8.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E04",
+          "title": "AI Connect: AI Coding – Build Your Best Startup",
+          "format": "workshop",
+          "date": "2026-09-07",
+          "topic": "4.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 15,
+      "rank": 15,
+      "pid": "G0038",
+      "score": 0.216494,
+      "percentile": 0.944664,
+      "operational_rank": 38,
+      "prior_count": 6,
+      "recency_days": 133,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.142857,
+      "domicile": "Bandung",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2175
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.1027
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E01",
+          "title": "Digital Talks: Everyday AI – How to Work Smarter, Not Harder",
+          "format": "webinar",
+          "date": "2025-11-01",
+          "topic": "1.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E03",
+          "title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+          "format": "webinar",
+          "date": "2026-02-07",
+          "topic": "6.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E05",
+          "title": "Digital Talks: AI & the Creator Economy – How AI Reshapes Creative Work",
+          "format": "webinar",
+          "date": "2026-02-14",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 16,
+      "rank": 16,
+      "pid": "G0021",
+      "score": 0.216494,
+      "percentile": 0.940711,
+      "operational_rank": 49,
+      "prior_count": 5,
+      "recency_days": 121,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.142857,
+      "domicile": "Denpasar",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 2,
+      "topic_same_parent": 0,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2184
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.0889
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E06",
+          "title": "AI Connect: From Content to Income – AI for Monetization & Gig Readiness",
+          "format": "learning",
+          "date": "2026-02-21",
+          "topic": "3.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E04",
+          "title": "AI Connect: AI Coding – Build Your Best Startup",
+          "format": "workshop",
+          "date": "2026-09-07",
+          "topic": "4.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 17,
+      "rank": 17,
+      "pid": "G0064",
+      "score": 0.216494,
+      "percentile": 0.936759,
+      "operational_rank": 52,
+      "prior_count": 5,
+      "recency_days": 125,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.125,
+      "domicile": "Malang",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2184
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.0889
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q4E06",
+          "title": "AI Connect – AI & The Future of Work: How AI Transforms the Way We Learn, Work, and Create Value",
+          "format": "panel",
+          "date": "2025-11-13",
+          "topic": "6.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E08",
+          "title": "Digital Talks: Next-Gen Digital Talent – Preparing for AI-Powered Careers",
+          "format": "webinar",
+          "date": "2026-03-07",
+          "topic": "6.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 18,
+      "rank": 18,
+      "pid": "G0063",
+      "score": 0.216494,
+      "percentile": 0.932806,
+      "operational_rank": 60,
+      "prior_count": 5,
+      "recency_days": 146,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.142857,
+      "domicile": "Jakarta",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2134
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "same_format_ratio",
+          "label": "Proporsi event berformat sama",
+          "contribution": 0.0756
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E02",
+          "title": "Digital Talks: Creative AI – Turning Prompts into Possibilities",
+          "format": "webinar",
+          "date": "2025-11-02",
+          "topic": "3.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E03",
+          "title": "Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income",
+          "format": "webinar",
+          "date": "2026-02-07",
+          "topic": "6.4",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E08",
+          "title": "Digital Talks: Next-Gen Digital Talent – Preparing for AI-Powered Careers",
+          "format": "webinar",
+          "date": "2026-03-07",
+          "topic": "6.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 19,
+      "rank": 19,
+      "pid": "G0035",
+      "score": 0.216494,
+      "percentile": 0.928854,
+      "operational_rank": 67,
+      "prior_count": 4,
+      "recency_days": 119,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.142857,
+      "domicile": "Palembang",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 2,
+      "topic_same_parent": 0,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2184
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.0889
+        }
+      ],
+      "history": [
+        {
+          "event": "Q1E07",
+          "title": "Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value",
+          "format": "webinar",
+          "date": "2026-03-01",
+          "topic": "7.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E03",
+          "title": "Digital Talks: AI Forum – Where Innovation Meets Business",
+          "format": "panel",
+          "date": "2026-09-06",
+          "topic": "8.2",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E06",
+          "title": "AI Clinic for Business: Grow Your Business – Unlock Your Next Growth",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    },
+    {
+      "display_rank": 20,
+      "rank": 20,
+      "pid": "G0106",
+      "score": 0.216494,
+      "percentile": 0.924901,
+      "operational_rank": 70,
+      "prior_count": 4,
+      "recency_days": 129,
+      "recent_90_count": 0,
+      "same_format_count": 2,
+      "title_similarity_max": 0.125,
+      "domicile": "Yogyakarta",
+      "domicile_match": null,
+      "limited_history": false,
+      "topic_same_child": 1,
+      "topic_same_parent": 1,
+      "factors": [
+        {
+          "feature": "log_recency",
+          "label": "Jeda sejak registrasi terakhir",
+          "contribution": -0.2134
+        },
+        {
+          "feature": "title_similarity_max",
+          "label": "Kemiripan judul",
+          "contribution": 0.1541
+        },
+        {
+          "feature": "log_frequency",
+          "label": "Frekuensi registrasi",
+          "contribution": 0.1385
+        },
+        {
+          "feature": "mean_lead_days",
+          "label": "Rata-rata jarak daftar ke hari acara",
+          "contribution": 0.0976
+        }
+      ],
+      "history": [
+        {
+          "event": "Q4E03",
+          "title": "Digital Talks: Grow with GPT – Unlocking Your Professional Potential",
+          "format": "webinar",
+          "date": "2025-11-07",
+          "topic": "2.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q1E02",
+          "title": "AI Clinic for Business: Solving Real Business Problems with AI",
+          "format": "clinic",
+          "date": "2026-01-29",
+          "topic": "5.2",
+          "relation": "same_parent",
+          "same_format": true
+        },
+        {
+          "event": "Q1E08",
+          "title": "Digital Talks: Next-Gen Digital Talent – Preparing for AI-Powered Careers",
+          "format": "webinar",
+          "date": "2026-03-07",
+          "topic": "6.1",
+          "relation": "different_parent",
+          "same_format": false
+        },
+        {
+          "event": "Q3E05",
+          "title": "AI Clinic for Business: Tech for Growth – Build Smarter Solutions",
+          "format": "clinic",
+          "date": "2026-09-15",
+          "topic": "5.4",
+          "relation": "same_child",
+          "same_format": true
+        }
+      ]
+    }
+  ],
+  "operational": [
+    {
+      "pid": "G0006",
+      "rank": 1,
+      "score": 14.0
+    },
+    {
+      "pid": "G0008",
+      "rank": 2,
+      "score": 14.0
+    },
+    {
+      "pid": "G0004",
+      "rank": 3,
+      "score": 13.0
+    },
+    {
+      "pid": "G0007",
+      "rank": 4,
+      "score": 13.0
+    },
+    {
+      "pid": "G0003",
+      "rank": 5,
+      "score": 12.0
+    },
+    {
+      "pid": "G0005",
+      "rank": 6,
+      "score": 12.0
+    },
+    {
+      "pid": "G0002",
+      "rank": 7,
+      "score": 12.0
+    },
+    {
+      "pid": "G0001",
+      "rank": 8,
+      "score": 10.0
+    },
+    {
+      "pid": "G0031",
+      "rank": 9,
+      "score": 10.0
+    },
+    {
+      "pid": "G0067",
+      "rank": 10,
+      "score": 10.0
+    },
+    {
+      "pid": "G0069",
+      "rank": 11,
+      "score": 10.0
+    },
+    {
+      "pid": "G0032",
+      "rank": 12,
+      "score": 9.0
+    },
+    {
+      "pid": "G0013",
+      "rank": 13,
+      "score": 9.0
+    },
+    {
+      "pid": "G0009",
+      "rank": 14,
+      "score": 9.0
+    },
+    {
+      "pid": "G0050",
+      "rank": 15,
+      "score": 9.0
+    },
+    {
+      "pid": "G0042",
+      "rank": 16,
+      "score": 9.0
+    },
+    {
+      "pid": "G0012",
+      "rank": 17,
+      "score": 8.0
+    },
+    {
+      "pid": "G0020",
+      "rank": 18,
+      "score": 8.0
+    },
+    {
+      "pid": "G0022",
+      "rank": 19,
+      "score": 8.0
+    },
+    {
+      "pid": "G0058",
+      "rank": 20,
+      "score": 8.0
+    }
+  ],
+  "explanation": {
+    "target_summary": "Target dipahami sebagai AI Clinic / Business Consultation, topik 5.4 AI for Growth & Decision Support, segmen Business Owner, lokasi -, tanggal 2027-02-18 (batas H-40 2027-01-09). Ranking memakai XGBoost atas 253 kandidat historis; 10 teratas dijelaskan.",
+    "assumptions_and_gaps": [
+      "Format diasumsikan AI Clinic / Business Consultation dari contoh event segmen Business Owner.",
+      "Topik diasumsikan 5.4 AI for Growth & Decision Support dari contoh event segmen Business Owner.",
+      "Tanggal acara: tanggal tidak disebut -> acuan + 60 hari."
+    ],
+    "candidates": [
+      {
+        "candidate_id": "G0200",
+        "rank": 1,
+        "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, termasuk 1 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 143 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0010",
+        "rank": 2,
+        "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 350 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0025",
+        "rank": 3,
+        "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, dengan registrasi terakhir 158 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0006",
+        "rank": 4,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 3 event berformat sama, 2 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 126 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0004",
+        "rank": 5,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 119 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0007",
+        "rank": 6,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 124 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0003",
+        "rank": 7,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama, 2 event bertopik sama dan 1 event bertopik serumpun, dengan registrasi terakhir 126 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0002",
+        "rank": 8,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 145 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0069",
+        "rank": 9,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 146 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      },
+      {
+        "candidate_id": "G0009",
+        "rank": 10,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 9 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 1 event bertopik serumpun, dengan registrasi terakhir 130 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ],
+        "source": "llm"
+      }
+    ],
+    "references_used": [
+      {
+        "chunk_id": "D02-029",
+        "why": "[audience] mendefinisikan segmen Business Owner (cari audience)"
+      },
+      {
+        "chunk_id": "D02-028",
+        "why": "[audience] mendefinisikan segmen Business Owner (kategori, indikasi relevansi)"
+      },
+      {
+        "chunk_id": "D01-012",
+        "why": "[audience] mendefinisikan segmen Business Owner (segmen, kebutuhan)"
+      },
+      {
+        "chunk_id": "D08-098",
+        "why": "[format] menyebut ['ai clinic', 'clinic'] dan menjelaskan karakteristik (1-on-1, konsultatif, permasalahan)"
+      },
+      {
+        "chunk_id": "D06-078",
+        "why": "[format] menyebut ['ai clinic', 'clinic'] dan menjelaskan karakteristik (permasalahan, bisnis, usaha)"
+      },
+      {
+        "chunk_id": "D04-049",
+        "why": "[topic] memuat kode 5.4"
+      },
+      {
+        "chunk_id": "D04-035",
+        "why": "[topic] memuat kode 5.4"
+      },
+      {
+        "chunk_id": "D04-048",
+        "why": "[topic] memuat kode 5.4"
+      }
+    ],
+    "limitations": [
+      "Data hanya mencatat registrasi (bukan kehadiran, minat, atau dampak undangan).",
+      "Profesi, jabatan, tingkat keahlian, dan atribut pribadi tidak tercatat; segmen target adalah profil event, bukan label kandidat.",
+      "Skor adalah urutan relatif dalam satu event, bukan peluang kehadiran."
+    ],
+    "clarification_questions": [
+      "Konfirmasi format: apakah AI Clinic / Business Consultation sesuai?"
+    ]
+  },
+  "explanation_raw": {
+    "target_summary": "Target dipahami sebagai AI Clinic / Business Consultation, topik 5.4 AI for Growth & Decision Support, segmen Business Owner, lokasi -, tanggal 2027-02-18 (batas H-40 2027-01-09). Ranking memakai XGBoost atas 253 kandidat historis; 10 teratas dijelaskan.",
+    "assumptions_and_gaps": [
+      "Format diasumsikan AI Clinic / Business Consultation dari contoh event segmen Business Owner.",
+      "Topik diasumsikan 5.4 AI for Growth & Decision Support dari contoh event segmen Business Owner.",
+      "Tanggal acara: tanggal tidak disebut -> acuan + 60 hari."
+    ],
+    "candidates": [
+      {
+        "candidate_id": "G0200",
+        "rank": 1,
+        "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, termasuk 1 event berformat sama dan 1 event bertopik sama, dengan registrasi terakhir 143 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0010",
+        "rank": 2,
+        "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 2 event terdahulu, dengan registrasi terakhir 350 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0025",
+        "rank": 3,
+        "reason": "Skor terutama dinaikkan oleh rata-rata jarak daftar ke hari acara dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 6 event terdahulu, dengan registrasi terakhir 158 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0006",
+        "rank": 4,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 14 event terdahulu, termasuk 3 event berformat sama, 2 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 126 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0004",
+        "rank": 5,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 119 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0007",
+        "rank": 6,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 13 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 124 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0003",
+        "rank": 7,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama, 2 event bertopik sama dan 1 event bertopik serumpun, dengan registrasi terakhir 126 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0002",
+        "rank": 8,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 12 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 145 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0069",
+        "rank": 9,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 10 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 2 event bertopik serumpun, dengan registrasi terakhir 146 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      },
+      {
+        "candidate_id": "G0009",
+        "rank": 10,
+        "reason": "Skor terutama dinaikkan oleh kemiripan judul dan diturunkan oleh jeda sejak registrasi terakhir. Terdaftar pada 9 event terdahulu, termasuk 2 event berformat sama, 1 event bertopik sama dan 1 event bertopik serumpun, dengan registrasi terakhir 130 hari sebelum batas H-40.",
+        "reference_ids": [
+          "D08-098",
+          "D04-049"
+        ]
+      }
+    ],
+    "references_used": [
+      {
+        "chunk_id": "D02-029",
+        "why": "[audience] mendefinisikan segmen Business Owner (cari audience)"
+      },
+      {
+        "chunk_id": "D02-028",
+        "why": "[audience] mendefinisikan segmen Business Owner (kategori, indikasi relevansi)"
+      },
+      {
+        "chunk_id": "D01-012",
+        "why": "[audience] mendefinisikan segmen Business Owner (segmen, kebutuhan)"
+      },
+      {
+        "chunk_id": "D08-098",
+        "why": "[format] menyebut ['ai clinic', 'clinic'] dan menjelaskan karakteristik (1-on-1, konsultatif, permasalahan)"
+      },
+      {
+        "chunk_id": "D06-078",
+        "why": "[format] menyebut ['ai clinic', 'clinic'] dan menjelaskan karakteristik (permasalahan, bisnis, usaha)"
+      },
+      {
+        "chunk_id": "D04-049",
+        "why": "[topic] memuat kode 5.4"
+      },
+      {
+        "chunk_id": "D04-035",
+        "why": "[topic] memuat kode 5.4"
+      },
+      {
+        "chunk_id": "D04-048",
+        "why": "[topic] memuat kode 5.4"
+      }
+    ],
+    "limitations": [
+      "Data hanya mencatat registrasi (bukan kehadiran, minat, atau dampak undangan).",
+      "Profesi, jabatan, tingkat keahlian, dan atribut pribadi tidak tercatat; segmen target adalah profil event, bukan label kandidat.",
+      "Skor adalah urutan relatif dalam satu event, bukan peluang kehadiran."
+    ],
+    "clarification_questions": [
+      "Konfirmasi format: apakah AI Clinic / Business Consultation sesuai?"
+    ]
+  },
+  "guardrail": [],
+  "generation": {
+    "mode": "llm",
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "usage": {
+      "model": "openai/gpt-oss-120b",
+      "input_tokens": 2461,
+      "output_tokens": 1026
+    },
+    "error": null
+  },
+  "provenance": {
+    "index_version": "idx-81af1821d366",
+    "embed_model": "intfloat/multilingual-e5-base",
+    "model": "M1 XGBoost (+ Frekuensi operasional)",
+    "bundle_sha256": "491c10a95110e757",
+    "m1_protocol": "6e2bcb09c23041be",
+    "reference_date": "2026-12-20"
+  }
+}

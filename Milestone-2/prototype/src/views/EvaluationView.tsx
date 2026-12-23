@@ -10,7 +10,7 @@ export function EvaluationView({ bundle, onOpenScenario }: { bundle: DemoBundle;
   const ab = bundle.retrieval_ablation
   const best = ab.length - 1
   const rp = bundle.replay_evaluation
-  const sum = (k: 'hits_m1_terstruktur' | 'hits_dari_deskripsi' | 'hits_frekuensi' | 'pendaftar_dalam_cakupan') => rp.reduce((a, x) => a + x[k], 0)
+  const sum = (k: 'hits_m1_terstruktur' | 'hits_dari_deskripsi' | 'hits_deskripsi_berjudul' | 'hits_frekuensi' | 'pendaftar_dalam_cakupan') => rp.reduce((a, x) => a + x[k], 0)
   const count = (k: 'format_cocok' | 'topik_cocok' | 'tanggal_cocok') => `${rp.filter((x) => x[k]).length} dari ${rp.length}`
   const metrics: { key: 'prec3' | 'hit3' | 'mrr' | 'support3'; label: string; hint: string }[] = [
     { key: 'prec3', label: 'Precision@3', hint: 'porsi 3 chunk teratas yang relevan' },
@@ -166,6 +166,7 @@ export function EvaluationView({ bundle, onOpenScenario }: { bundle: DemoBundle;
         </div>
         <p className="mt-3 max-w-[72ch] text-[0.9rem] leading-relaxed text-ink-3">
           Selisih “Judul asli” dan “Dari deskripsi” berasal dari judul: deskripsi memakai nama topik, bukan judul event yang sebenarnya.
+          Bila judul ditulis dalam tanda kutip pada deskripsi, hasilnya {sum('hits_deskripsi_berjudul')}.
         </p>
       </section>
     </div>

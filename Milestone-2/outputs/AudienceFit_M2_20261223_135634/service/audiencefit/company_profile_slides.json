@@ -1,0 +1,51 @@
+{
+  "_note": "Transkripsi slide COMPANY PROFILE TELKOM AI CONNECT.pdf (5 slide, semuanya gambar). Dibuat oleh VLM (Antigravity multimodal) dari render 110 dpi, lalu diperiksa manual terhadap slide asli. Regenerate: hapus file ini dan jalankan dengan GEMINI_API_KEY (m2_ingest.load_vlm_slides).",
+  "slides": [
+    {
+      "page": 1,
+      "title": "Company Profile AI Connect",
+      "narrative": "Slide sampul Company Profile AI Connect, bagian dari Telkom AI Center of Excellence (Telkom Indonesia, Danantara Indonesia).",
+      "facts": [],
+      "provenance": {"method": "vlm_manual_review", "model": "antigravity-multimodal", "reviewed": true}
+    },
+    {
+      "page": 2,
+      "title": "Telkom AI CoE Pillars - AI Empowers Indonesia",
+      "narrative": "Telkom AI Center of Excellence membangun lima pilar di bawah tema AI Empowers Indonesia, ditopang tiga lapisan fondasi: Digital Capabilities (Develop Local AI Talent), Digital Platform and Infrastructure (DC AI, GPU, Cloud, and Platform), dan Infrastructure. AI Campus adalah komitmen Telkom untuk berkolaborasi dengan universitas sebagai tempat pengembangan talenta dan berbagi keahlian. AI Playground adalah sandbox bagi para penggiat AI untuk berkolaborasi dan melakukan riset, dengan dukungan akses ke model-model AI untuk dipelajari dan dimanfaatkan. AI Connect menghubungkan pentahelix dengan mempertemukan pelaku bisnis, talenta, serta keahlian AI Telkom dalam mendorong inovasi. AI Hub adalah fondasi penciptaan nilai, dengan Telkom menjembatani use case industri dan keahlian teknologi melalui pengembangan proof-of-concept. AI Native adalah fondasi penciptaan internal kapabilitas AI untuk menghasilkan keunggulan operasional.",
+      "facts": [
+        {"key": "Pilar AI CoE", "value": "AI Campus, AI Playground, AI Connect, AI Hub, AI Native"}
+      ],
+      "provenance": {"method": "vlm_manual_review", "model": "antigravity-multimodal", "reviewed": true}
+    },
+    {
+      "page": 3,
+      "title": "AI Connect - hub Telkom AI Center of Excellence, program, fasilitas, dan capaian",
+      "narrative": "AI Connect berperan sebagai hub Telkom AI Center of Excellence (AI CoE) yang menyatukan praktisi AI dan pelaku bisnis sambil mendorong inovasi melalui program, fasilitas, dan manfaat yang komprehensif. Lokasi AI Connect: Aceh, Padang, Jakarta, Bandung, Jogja, Malang, Makassar, Bali, dan Papua. Fasilitas: co-working space, meeting room, dan event hall. Program: AI Introductory adalah portal pertama pengembangan talenta AI melalui workshop praktis. AI Talent Certification adalah sertifikasi AI untuk komunitas bekerja sama dengan penyedia teknologi global. AI Clinic for Business adalah matchmaking yang menghubungkan bisnis dengan mentor AI ahli dari berbagai industri. University Visit adalah kunjungan universitas ternama untuk pengalaman belajar di luar kampus. Community Gathering adalah wadah beragam aktivitas komunitas lokal.",
+      "facts": [
+        {"key": "AI Talent Nurtured", "value": "19K+", "metric_id": "digital_talent"},
+        {"key": "AI Certificate Generated", "value": "4,7K+", "metric_id": "certified_talent"},
+        {"key": "AI-Themed Event", "value": "360+", "metric_id": "themes_or_events"},
+        {"key": "Kota AI Connect", "value": "Aceh, Padang, Jakarta, Bandung, Jogja, Malang, Makassar, Bali, Papua (9 kota)", "metric_id": "cities"},
+        {"key": "Program AI Connect", "value": "AI Introductory, AI Talent Certification, AI Clinic for Business, University Visit, Community Gathering"}
+      ],
+      "provenance": {"method": "vlm_manual_review", "model": "antigravity-multimodal", "reviewed": true}
+    },
+    {
+      "page": 4,
+      "title": "AI Connect: solusi pengembangan talenta dan bisnis berbasis komunitas",
+      "narrative": "AI Connect hadir sebagai solusi pengembangan talenta dan bisnis berbasis komunitas. Kerangka event AI Connect (event framework) terdiri dari Talkshow dan Workshop yang bermuara pada Connect. Elemen inti program AI Connect (core element) adalah Inspiring, Practical, Interactive, dan Measurable Impact.",
+      "facts": [
+        {"key": "Event framework AI Connect", "value": "Talkshow, Workshop, Connect"},
+        {"key": "Core element program AI Connect", "value": "Inspiring, Practical, Interactive, Measurable Impact"}
+      ],
+      "provenance": {"method": "vlm_manual_review", "model": "antigravity-multimodal", "reviewed": true}
+    },
+    {
+      "page": 5,
+      "title": "Inclusive AI Empowerment nationwide",
+      "narrative": "Slide penutup: Inclusive AI Empowerment nationwide. Informasi lebih lanjut tersedia di ai-connect.id.",
+      "facts": [{"key": "Situs resmi AI Connect", "value": "ai-connect.id"}],
+      "provenance": {"method": "vlm_manual_review", "model": "antigravity-multimodal", "reviewed": true}
+    }
+  ]
+}

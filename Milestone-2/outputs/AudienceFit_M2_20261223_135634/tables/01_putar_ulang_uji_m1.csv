@@ -1,0 +1,3 @@
+method,hits,precision,recall,m1_report_hits,identical_to_m1
+Frekuensi,50,0.4166666666666667,0.22133553580922002,50,True
+XGBoost,45,0.37500000000000006,0.19858452950558214,45,True

@@ -1,0 +1,6 @@
+segmen,contoh_event,format_contoh,topik_primary,chunk
+Student,"Q1E08 (Next-Gen Digital Talent), Q4E01 (Everyday AI)",{'webinar': 2},"{'6.1': 1, '1.2': 1}",D02-024
+Creator,"Q4E02 (Creative AI), Q1E01 (AI for Content Ideation), Q1E04 (AI-Assisted Content Production), Q1E05 (Creator Economy)","{'webinar': 2, 'workshop': 2}","{'3.1': 2, '3.2': 1, '3.4': 1}","D02-024, D02-025"
+Developer / Technical,Q3E04 (AI Coding),{'workshop': 1},{'4.1': 1},D02-025
+Business Owner,"Q1E02 (AI Clinic for Business), Q3E05 (AI Clinic for Business), Q3E06 (AI Clinic for Business)",{'clinic': 3},"{'5.2': 1, '5.4': 2}",D02-025
+Professional,"Q4E01 (Everyday AI), Q4E03 (Grow with GPT), Q4E06 (AI & The Future of Work), Q1E07 (Ethical & Responsible AI)","{'webinar': 3, 'panel': 1}","{'1.2': 1, '2.1': 1, '6.2': 1, '7.1': 1}",D02-026

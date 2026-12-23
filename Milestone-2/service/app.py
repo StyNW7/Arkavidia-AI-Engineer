@@ -2,7 +2,7 @@
 
 Jalankan dari folder service:
     pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=...        # opsional; tanpa kunci dipakai template deterministik
+    export GROQ_API_KEY=...             # opsional (gratis), atau ANTHROPIC_API_KEY; tanpa kunci = template deterministik
     uvicorn app:app --reload --port 8000
 
 Endpoint:
@@ -55,7 +55,7 @@ def health():
     r = rag()
     return dict(status="ok", index_version=r.index_config["index_version"], embed_model=r.index_config["embed_model"],
                 model=f"M1 {r.bundle['trained']} + {r.bundle['choice']}", bundle_sha256=r.bundle_sha[:16],
-                llm_available=bool(os.environ.get("ANTHROPIC_API_KEY")))
+                llm_available=r.provider() is not None)
 
 
 @app.get("/api/meta")

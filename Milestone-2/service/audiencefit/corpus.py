@@ -5,6 +5,7 @@ Tahap ini HANYA menyiapkan sumber rujukan. Tidak ada nilai input model yang diub
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import unicodedata
 from dataclasses import dataclass, field, asdict
@@ -194,9 +195,32 @@ def chunk_section(sec: Section, max_chars=900, min_chars=220, overlap_sentences=
     return chunks
 
 
-def build_corpus(corpus_dir: Path, max_chars=900, min_chars=220):
-    """Proses seluruh PDF. Mengembalikan (inventory, chunks, excluded_sections, page_stats)."""
-    inventory, chunks, excluded, pages = [], [], [], []
+SLIDES_FILE = Path(__file__).with_name("company_profile_slides.json")
+
+
+def slide_chunks(doc_id, file, dtype, title, slides_file=SLIDES_FILE):
+    """Satu chunk per slide untuk PDF tanpa lapisan teks, dari transkripsi VLM yang sudah ditinjau manual."""
+    out = []
+    for s in json.loads(Path(slides_file).read_text(encoding="utf-8"))["slides"]:
+        facts = [f"{f['key']}: {f['value']}" for f in s["facts"]]
+        text = s["narrative"]
+        if any("metric_id" in f for f in s["facts"]):
+            text += " Capaian & ringkasan: " + "; ".join(facts) + "."
+        elif facts:
+            text += " " + ". ".join(facts) + "."
+        text, n_pii = redact(text)
+        out.append(dict(chunk_id=f"{doc_id}-{s['page']:03d}", doc_id=doc_id, file=file, doc_type=dtype, doc_title=title,
+                        section=s["title"], page_start=s["page"], page_end=s["page"], part=1, text=text, chars=len(text),
+                        pii_redacted=n_pii, duplicate_of=None, canonical=False, source="vlm_cache"))
+    return out
+
+
+def build_corpus(corpus_dir: Path, max_chars=900, min_chars=220, slides_file=SLIDES_FILE):
+    """Proses seluruh PDF. Mengembalikan (inventory, chunks, excluded_sections, page_stats).
+
+    PDF berisi gambar (company profile versi slide) memakai transkripsi VLM; chunk-nya diletakkan di akhir
+    dan ditandai `canonical=False` karena versi teks tetap menjadi acuan utama."""
+    inventory, chunks, excluded, pages, slides = [], [], [], [], []
     seen_text = {}
     files = sorted(Path(corpus_dir).glob("*.pdf"))
     for i, pdf in enumerate(files, 1):
@@ -207,10 +231,17 @@ def build_corpus(corpus_dir: Path, max_chars=900, min_chars=220):
         for st in stats:
             pages.append(dict(doc_id=doc_id, file=pdf.name, **st))
         text_pages = sum(s["has_text"] for s in stats)
-        status = "diindeks" if text_pages else "tidak diindeks (tanpa lapisan teks)"
+        status = "diindeks"
+        deck = []
+        if not text_pages:
+            status = "tidak diindeks (tanpa lapisan teks)"
+            if dtype == "profile_deck" and Path(slides_file).exists():
+                deck = slide_chunks(doc_id, pdf.name, dtype, title, slides_file)
+                slides += deck
+                status = "diindeks (transkripsi VLM, ditinjau manual)"
         inventory.append(dict(doc_id=doc_id, file=pdf.name, doc_type=dtype, group=group, role=role,
                               pages=len(stats), text_pages=text_pages,
-                              chars=sum(s["chars"] for s in stats), sha256=hashlib.sha256(raw_bytes).hexdigest(),
+                              chars=sum(x["chars"] for x in (deck or stats)), sha256=hashlib.sha256(raw_bytes).hexdigest(),
                               status=status, title=title))
         if not text_pages:
             continue
@@ -234,7 +265,7 @@ def build_corpus(corpus_dir: Path, max_chars=900, min_chars=220):
                                    section=sec.path, page_start=sec.page_start, page_end=sec.page_end,
                                    part=j, text=body, chars=len(body), pii_redacted=n_pii,
                                    duplicate_of=duplicate_of))
-    return inventory, chunks, excluded, pages
+    return inventory, chunks + slides, excluded, pages
 
 
 def page_label(c):

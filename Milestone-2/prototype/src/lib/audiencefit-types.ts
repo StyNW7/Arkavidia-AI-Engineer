@@ -27,7 +27,7 @@ export interface RecommendResult {
   scoring: Record<string, unknown> & { primary_method: string; provisional: boolean; n_candidates: number; cutoff: string };
   ranking: RankingRow[]; operational: { pid: string; rank: number; score: number }[];
   explanation: Explanation; guardrail: GuardrailIssue[];
-  generation: { mode: "llm" | "template"; model: string | null; error: string | null };
+  generation: { mode: "llm" | "template"; provider: "groq" | "anthropic" | null; model: string | null; error: string | null };
   provenance: { index_version: string; embed_model: string; model: string; bundle_sha256: string; m1_protocol: string;
                 reference_date: string };
 }

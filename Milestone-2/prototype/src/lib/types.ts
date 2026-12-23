@@ -103,6 +103,7 @@ export interface ReplayRow {
   tanggal_cocok: boolean
   hits_m1_terstruktur: number
   hits_dari_deskripsi: number
+  hits_deskripsi_berjudul: number
   hits_frekuensi: number
   pendaftar_dalam_cakupan: number
 }
@@ -157,7 +158,7 @@ export interface Health {
   model: string
   bundle_sha256: string
   llm_available: boolean
-  /** Hanya dikirim layanan hosted (Milestone-2/api); layanan notebook memakai Claude. */
+  /** Hanya dikirim layanan hosted (Milestone-2/api). */
   llm_provider?: string
   llm_model?: string | null
   llm_key_name?: string

@@ -17,7 +17,8 @@ import numpy as np
 import pandas as pd
 
 from .corpus import citation, page_label
-from .generation import call_claude, evidence_pack, template_explain, validate
+from .generation import SYSTEM_PROMPT, call_claude, evidence_pack, template_explain, validate
+from .llm_groq import call_groq
 from .mapping import map_target
 from .retrieval import Embedder, Retriever
 from .scoring import score_target
@@ -84,24 +85,36 @@ class AudienceFitRAG:
                             topic=f["topic"]["value"], location=location, location_policy=policy,
                             top_k=top_k or mapping["model_input"]["top_k"])
 
+    @staticmethod
+    def provider():
+        """LLM yang siap dipakai menurut kunci di variabel lingkungan: Claude bila ada, lalu Groq (gratis)."""
+        for name, env in (("anthropic", "ANTHROPIC_API_KEY"), ("groq", "GROQ_API_KEY")):
+            if os.environ.get(env, "").strip():
+                return name
+        return None
+
+    def call_llm(self, pack, provider, system):
+        if provider == "anthropic":
+            return call_claude(pack, model=self.config["llm_model"], effort=self.config["llm_effort"], system=system)
+        return call_groq(pack, os.environ["GROQ_API_KEY"].strip(), system=system)
+
     def explain(self, mapping, scored, use_llm=None, system=None):
         pack = evidence_pack(mapping, scored, self.by_id, citation, self.config["n_explain"])
         use_llm = self.config["use_llm"] if use_llm is None else use_llm
-        meta = dict(mode="template", model=None, usage=None, error=None)
-        raw = None
-        if use_llm and os.environ.get("ANTHROPIC_API_KEY"):
-            try:
-                kwargs = dict(model=self.config["llm_model"], effort=self.config["llm_effort"])
-                if system:
-                    kwargs["system"] = system
-                raw, usage = call_claude(pack, **kwargs)
-                meta.update(mode="llm", model=usage["model"], usage=usage)
-            except Exception as exc:                      # jaringan, kuota, atau penolakan -> template
-                meta["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
-        elif use_llm:
-            meta["error"] = "ANTHROPIC_API_KEY tidak tersedia; memakai template deterministik."
-        if raw is None:
-            raw = template_explain(pack)
+        meta = dict(mode="template", model=None, provider=None, usage=None, error=None)
+        raw = template_explain(pack)
+        provider = self.provider()
+        if use_llm and pack["candidates"]:
+            if provider is None:
+                meta["error"] = "API key LLM tidak diatur; memakai template deterministik."
+            else:
+                try:
+                    llm, usage = self.call_llm(pack, provider, system or SYSTEM_PROMPT)
+                    # Groq hanya menulis alasan; ringkasan, asumsi, keterbatasan, dan klarifikasi tetap dari bukti.
+                    raw = llm if provider == "anthropic" else dict(raw, candidates=llm["candidates"])
+                    meta.update(mode="llm", provider=provider, model=usage["model"], usage=usage)
+                except Exception as exc:                  # jaringan, kuota, atau penolakan -> template
+                    meta["error"] = f"LLM gagal, memakai template. {type(exc).__name__}: {str(exc)[:200]}"
         final, issues, summary_claims = validate(raw, pack, origin=meta["mode"])
         if summary_claims:
             issues.append(dict(stage="generation", check="ringkasan_target", detail=" | ".join(summary_claims)))

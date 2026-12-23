@@ -1,0 +1,21 @@
+event,primary,secondary,title,fmt,primary_name
+Q4E01,1.2,['5.1'],"Digital Talks: Everyday AI – How to Work Smarter, Not Harder",webinar,Everyday AI & AI Literacy
+Q4E02,3.1,"['2.2', '3.3']",Digital Talks: Creative AI – Turning Prompts into Possibilities,webinar,AI for Content Ideation
+Q4E03,2.1,"['6.3', '5.1']",Digital Talks: Grow with GPT – Unlocking Your Professional Potential,webinar,Large Language Models & GPT
+Q4E04,7.4,['7.2'],Digital Talks: AI & Society – How Technology Shapes Our Lives,webinar,AI & Society
+Q4E05,1.1,['1.2'],Digital Talks: Demystifying AI – What It Means for Us,webinar,AI Concepts & Capabilities
+Q4E06,6.2,"['6.1', '5.1']","AI Connect – AI & The Future of Work: How AI Transforms the Way We Learn, Work, and Create Value",panel,AI & Future of Work
+Q1E01,3.1,"['3.3', '2.2']",AI Connect: From Zero to Idea – AI for Content Ideation & Creative Thinking,workshop,AI for Content Ideation
+Q1E02,5.2,"['8.1', '8.4']",AI Clinic for Business: Solving Real Business Problems with AI,clinic,AI Business Use Cases
+Q1E03,6.4,"['3.4', '6.3']",Digital Talks: Gig Economy 101 for Creators – From Skill to Sustainable Income,webinar,AI & Gig Economy
+Q1E04,3.2,"['3.3', '2.3']",AI Connect: From Idea to Content – AI-Assisted Content Production,workshop,AI-Assisted Content Production
+Q1E05,3.4,"['3.3', '6.4']",Digital Talks: AI & the Creator Economy – How AI Reshapes Creative Work,webinar,AI & Creator Economy
+Q1E06,3.4,"['6.4', '6.3']",AI Connect: From Content to Income – AI for Monetization & Gig Readiness,learning,AI & Creator Economy
+Q1E07,7.1,"['7.2', '7.3']",Digital Talks: Ethical & Responsible AI – Using AI Without Losing Human Value,webinar,AI Ethics & Responsible Use
+Q1E08,6.1,"['6.2', '6.3']",Digital Talks: Next-Gen Digital Talent – Preparing for AI-Powered Careers,webinar,AI-Powered Careers & Skills
+Q3E01,5.3,"['5.4', '8.4']",AI Connect: AI Compass – Navigating the Future of Business,workshop,AI Strategy & Transformation
+Q3E02,8.1,"['5.2', '5.3']",Digital Talks: AI Opportunity – Discovering AI Use Case,webinar,AI Opportunity Discovery
+Q3E03,8.2,"['5.2', '8.3']",Digital Talks: AI Forum – Where Innovation Meets Business,panel,AI Product Ideation
+Q3E04,4.1,"['4.4', '8.3']",AI Connect: AI Coding – Build Your Best Startup,workshop,AI-Assisted Coding
+Q3E05,5.4,"['5.2', '8.4']",AI Clinic for Business: Tech for Growth – Build Smarter Solutions,clinic,AI for Growth & Decision Support
+Q3E06,5.4,"['5.2', '8.4']",AI Clinic for Business: Grow Your Business – Unlock Your Next Growth,clinic,AI for Growth & Decision Support

@@ -94,7 +94,7 @@ TOPIC_LEXICON = {
     "9.3": ["decision intelligence"],
     "9.4": ["eksperimen ai", "experimentation", "evaluasi model"],
 }
-GENERIC_TERMS = set("""ai artificial intelligence kegiatan acara event audience peserta orang tertarik ingin bikin
+GENERIC_TERMS = set("""berjudul judul memakai menggunakan session sesi ai artificial intelligence kegiatan acara event audience peserta orang tertarik ingin bikin
 mengadakan membuat adakan untuk cocok undang undangan carikan tolong mohon kami saya bulan depan minggu tahun
 target sasaran yang dengan praktik memanfaatkan manfaat menggunakan belajar tentang terkait mau kandidat kuota
 daftar prioritas paling relevan baru sebuah suatu buat agar bisa dapat lebih hanya""".split())
@@ -229,7 +229,11 @@ def map_target(description, retriever, kb, reference_date, embedder=None, topic_
         fields["audience_segment"] = _field(None, "tidak_diketahui", "segmen tidak disebut", label="-")
 
     # (b) Format
+    title = parse_title(text)
     found, unsup_fmt = explicit_format(text)
+    if title and len({f for f, *_ in found}) > 1:         # nama seri di dalam judul kalah dari format yang ditulis di luar judul
+        outside = explicit_format(text.replace(title, " "))[0]
+        found = outside or found
     fmts = list(dict.fromkeys(f for f, *_ in found))
     seg_info = kb["segments"].get(segs[0]) if segs else None
     if len(fmts) == 1:
@@ -318,7 +322,6 @@ def map_target(description, retriever, kb, reference_date, embedder=None, topic_
                               "AI untuk bisnis, etika AI).")
 
     # (d) Judul
-    title = parse_title(text)
     if title:
         fields["event_title"] = _field(title, "eksplisit", "judul dalam tanda kutip", (), "tinggi", title, True)
     elif topic:
@@ -370,7 +373,8 @@ def map_target(description, retriever, kb, reference_date, embedder=None, topic_
     # (h) Istilah yang tidak punya rujukan di korpus
     vocab = set(kb["vocab"])
     known = {w for pats in TOPIC_LEXICON.values() for p in pats for w in p.split()}
-    content = [w for w in tokenize(text) if len(w) > 3 and not w.isdigit() and w not in GENERIC_TERMS
+    named = text.replace(title, " ") if title else text        # judul adalah nama acara, bukan istilah yang perlu rujukan
+    content = [w for w in tokenize(named) if len(w) > 3 and not w.isdigit() and w not in GENERIC_TERMS
                and w not in MONTHS and not re.fullmatch(r"20\d\d", w)]
     city_tokens = {w.lower() for c in kb["cities"] for w in c.split()}
     attr_tokens = {w for u in unsupported for w in tokenize(u["span"])} | {"berprofesi", "profesinya"}

@@ -1,4 +1,4 @@
-"""Titik masuk Vercel Function: aplikasi FastAPI notebook M2 + embedding dan LLM versi hosted."""
+"""Titik masuk Vercel Function: aplikasi FastAPI notebook M2 + embedding versi hosted."""
 import os
 import sys
 from pathlib import Path
@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "service")]
 
 import app as service  # noqa: E402  (service/app.py, disalin dari notebook)
-from hosted.groq import models  # noqa: E402
+from audiencefit.llm_groq import models  # noqa: E402
 from hosted.rag import HostedRAG  # noqa: E402
 
 app = service.app

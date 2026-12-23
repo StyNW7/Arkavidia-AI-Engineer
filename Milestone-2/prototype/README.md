@@ -38,10 +38,9 @@ Periksa `https://<domain>/api/health`: `llm_available` harus `true`. Panggilan p
 
 ### Apa yang berbeda dari notebook
 
-`../api/index.py` menjalankan `../service/audiencefit` (hasil notebook) tanpa perubahan. Hanya dua komponen di `../hosted/` yang diganti:
+`../api/index.py` menjalankan `../service/audiencefit` (hasil notebook) tanpa perubahan, termasuk klien Groq dan guardrail. Hanya embedding di `../hosted/` yang diganti: model E5 (± 1,1 GB) tidak dimuat. Kueri baku per facet memakai vektor E5 yang dihitung di muka (`query_vectors.npz`); teks bebas di luar itu memakai BM25 (dicatat di `target.notes` pada respons API). Bila index atau aturan pemetaan berubah: `python -m hosted.build_query_vectors`.
 
-- **Embedding.** Model E5 (± 1,1 GB) tidak dimuat. Kueri baku per facet memakai vektor E5 yang dihitung di muka (`query_vectors.npz`); teks bebas di luar itu memakai BM25 (dicatat di `target.notes` pada respons API). Bila index atau aturan pemetaan berubah: `python -m hosted.build_query_vectors`.
-- **LLM.** Groq hanya menulis alasan kandidat; ringkasan target, asumsi, dan keterbatasan tetap deterministik. Guardrail notebook memulihkan urutan model dan menolak klaim profesi, angka, atau rujukan di luar bukti. Lapisan hosted juga menolak kalimat yang menyiratkan kehadiran, membaca kontribusi faktor sebagai nilai, atau menyebut riwayat sebagai sebab skor.
+Groq hanya menulis alasan kandidat; ringkasan target, asumsi, dan keterbatasan disusun dari data. Guardrail memulihkan urutan model dan mengganti alasan yang menyebut profesi, kehadiran, faktor di luar bukti, atau angka yang tidak cocok dengan labelnya. Pengujian tanpa jaringan: `python -m pytest tests -q` dari `Milestone-2`.
 
 ## Menjalankan lokal
 
@@ -58,7 +57,7 @@ npm install
 npm run dev                       # http://localhost:5173 (proksi /api → 127.0.0.1:8000)
 ```
 
-Layanan notebook asli dengan model E5 penuh dan Claude tetap tersedia di `../service` (`uvicorn app:app --port 8000`).
+Layanan notebook asli dengan model E5 penuh (LLM: Groq atau Claude) tetap tersedia di `../service` (`uvicorn app:app --port 8000`).
 
 | Perintah | Fungsi |
 |---|---|
@@ -76,7 +75,7 @@ Variabel lingkungan (opsional): `API_PROXY_TARGET` (target proksi dev/preview, b
 Halaman hanya menampilkan yang dibutuhkan penyelenggara. Temuan guardrail, `generation.error`, dan versi index tetap ada di respons `/api/recommend` dan log notebook. Skenario tersimpan dan alasan non-LLM ditulis ulang dari data ranking oleh `src/lib/text.ts`; label Groq hanya muncul bila teks memang disusun Groq.
 
 - **Evaluasi** — skenario uji, kualitas retrieval, uji pada 6 event terdahulu.
-- **Korpus** — 10 PDF, pencarian 127 chunk, taksonomi topik, karakteristik yang dikenali.
+- **Korpus** — 10 PDF, pencarian 132 chunk (termasuk 5 slide company profile hasil transkripsi VLM), taksonomi topik, karakteristik yang dikenali.
 
 Glyph asal nilai: ● eksplisit · ◉ pemetaan dokumen · ◌ (putus-putus jingga) asumsi · ◌ (titik abu) tidak diketahui.
 
