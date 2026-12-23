@@ -21,7 +21,7 @@ export function EvaluationView({ bundle, onOpenScenario }: { bundle: DemoBundle;
 
   return (
     <div className="mx-auto max-w-[1280px] space-y-12 pb-20">
-      <header className="-mb-5 pt-2">
+      <header className="mb-7 pt-2">
         <h1 className="text-[1.6rem] font-extrabold tracking-[-0.015em]">Evaluasi</h1>
       </header>
 
